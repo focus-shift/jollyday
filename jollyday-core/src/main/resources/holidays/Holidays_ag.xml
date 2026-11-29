@@ -20,9 +20,13 @@
     </Fixed>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="BOXING_DAY"/>
 
+    <!-- Public Holidays (Amendment) Act, 2005: "The Tuesday following the First Monday in August",
+         not the first Tuesday in August. -->
+    <RelativeToWeekdayInMonth weekday="TUESDAY" when="AFTER" descriptionPropertiesKey="CARNIVAL_TUESDAY">
+      <FixedWeekday which="FIRST" weekday="MONDAY" month="AUGUST"/>
+    </RelativeToWeekdayInMonth>
     <FixedWeekday which="FIRST" weekday="MONDAY" month="MAY" descriptionPropertiesKey="LABOUR_DAY"/>
     <FixedWeekday which="FIRST" weekday="MONDAY" month="AUGUST" descriptionPropertiesKey="CARNIVAL_MONDAY"/>
-    <FixedWeekday which="FIRST" weekday="TUESDAY" month="AUGUST" descriptionPropertiesKey="CARNIVAL_TUESDAY"/>
     <FixedWeekday which="SECOND" weekday="THURSDAY" month="SEPTEMBER" descriptionPropertiesKey="NATIONAL_DAY_OF_PRAYER"/>
 
     <ChristianHoliday type="GOOD_FRIDAY"/>
@@ -31,6 +35,7 @@
   </Holidays>
 
   <Sources>
+    <Source of="Public Holidays (Amendment) Act, 2005">https://web.archive.org/web/20250103221834/https://laws.gov.ag/wp-content/uploads/2018/08/a2005-8.pdf</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Antigua_and_Barbuda</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:AG</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:AG</Source>
