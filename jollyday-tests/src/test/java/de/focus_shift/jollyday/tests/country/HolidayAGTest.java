@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import static de.focus_shift.jollyday.core.HolidayCalendar.ANTIGUA_AND_BARBUDA;
 import static de.focus_shift.jollyday.core.spi.Occurrence.FIRST;
 import static de.focus_shift.jollyday.core.spi.Occurrence.SECOND;
+import static de.focus_shift.jollyday.core.spi.Relation.AFTER;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.DayOfWeek.MONDAY;
 import static java.time.DayOfWeek.SATURDAY;
@@ -36,7 +37,7 @@ class HolidayAGTest {
       .hasFixedHoliday("BOXING_DAY", DECEMBER, 26).and()
       .hasFixedWeekdayHoliday("LABOUR_DAY", FIRST, MONDAY, MAY).and()
       .hasFixedWeekdayHoliday("CARNIVAL_MONDAY", FIRST, MONDAY, AUGUST).and()
-      .hasFixedWeekdayHoliday("CARNIVAL_TUESDAY", FIRST, TUESDAY, AUGUST).and()
+      .hasRelativeToWeekdayInMonthHoliday("CARNIVAL_TUESDAY", TUESDAY, AFTER, FIRST, MONDAY, AUGUST).and()
       .hasFixedWeekdayHoliday("NATIONAL_DAY_OF_PRAYER", SECOND, THURSDAY, SEPTEMBER).and()
       .hasChristianHoliday("GOOD_FRIDAY").and()
       .hasChristianHoliday("EASTER_MONDAY").and()
