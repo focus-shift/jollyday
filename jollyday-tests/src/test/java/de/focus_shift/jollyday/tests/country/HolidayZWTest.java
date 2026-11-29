@@ -6,11 +6,14 @@ import java.time.Year;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.ZIMBABWE;
 import static de.focus_shift.jollyday.core.HolidayType.OBSERVANCE;
+import static de.focus_shift.jollyday.core.spi.Occurrence.SECOND;
+import static de.focus_shift.jollyday.core.spi.Relation.AFTER;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.DayOfWeek.MONDAY;
 import static java.time.DayOfWeek.SUNDAY;
 import static java.time.DayOfWeek.TUESDAY;
 import static java.time.Month.APRIL;
+import static java.time.Month.AUGUST;
 import static java.time.Month.DECEMBER;
 import static java.time.Month.FEBRUARY;
 import static java.time.Month.JANUARY;
@@ -57,6 +60,8 @@ class HolidayZWTest {
         .canBeMovedFrom(SUNDAY, MONDAY)
         .canBeMovedFrom(MONDAY, TUESDAY)
       .and()
+      .hasFixedWeekdayHoliday("HEROES", SECOND, MONDAY, AUGUST).and()
+      .hasRelativeToWeekdayInMonthHoliday("DEFENCE_FORCES_DAY", TUESDAY, AFTER, SECOND, MONDAY, AUGUST).and()
       .hasChristianHoliday("GOOD_FRIDAY").and()
       .hasChristianHoliday("EASTER_SATURDAY").and()
       .hasChristianHoliday("EASTER", OBSERVANCE).and()
