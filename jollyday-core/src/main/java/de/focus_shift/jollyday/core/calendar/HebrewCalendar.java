@@ -20,7 +20,22 @@ import static de.focus_shift.jollyday.core.calendar.HebrewMonth.ADAR_II;
  *   <li>Four postponement rules (dehiyyot) move 1 Tishrei by a day or two, and the lengths of Cheshvan and Kislev
  *   absorb the difference, so a year has 353, 354 or 355 days (383, 384 or 385 in a leap year).</li>
  * </ul>
- * Supported years are {@value #MIN_YEAR} to {@value #MAX_YEAR}.
+ * <p>
+ * Conventions:
+ * <ul>
+ *   <li>A Hebrew day begins at sunset, but this class maps civil days, midnight to midnight: a Hebrew date
+ *   corresponds to the {@link LocalDate} that holds its daytime. A holiday on 1 Tishrei begins on the evening
+ *   before the returned date.</li>
+ *   <li>{@link LocalDate} uses the proleptic gregorian calendar with astronomical year numbering. 1 Tishrei of year
+ *   1 is {@code -3760-09-07} as a {@link LocalDate}, which is 7 October 3761 BCE in the proleptic Julian calendar.</li>
+ *   <li>Supported years are {@value #MIN_YEAR} to {@value #MAX_YEAR}, from {@link #MIN_DATE} to {@link #MAX_DATE}.
+ *   The Hebrew year is slightly longer on average than the gregorian one, so 1 Tishrei drifts through the gregorian
+ *   year over that range: it is in September or October today, but in December by Hebrew year 20000.</li>
+ * </ul>
+ *
+ * @see <a href="https://en.wikipedia.org/wiki/Hebrew_calendar">Hebrew calendar (Wikipedia), for the molad and the
+ * rules of postponement</a>
+ * @see "Reingold and Dershowitz, Calendrical Calculations: The Ultimate Edition (2018), chapter 8"
  */
 public final class HebrewCalendar {
 
@@ -30,10 +45,35 @@ public final class HebrewCalendar {
   private static final long PARTS_PER_HOUR = 1080;
   private static final long HOURS_PER_DAY = 24;
   /**
-   * Added to a {@link #newYearDayNumber day number} to get the epoch day. Day 1 is 1 Tishrei of year 1, which was
-   * Monday, 7 October 3761 BCE in the proleptic Julian calendar.
+   * Hours are counted from 6 pm, the start of the day, so a molad at noon or later is at 18 hours or more.
+   */
+  private static final long MOLAD_ZAKEN_PARTS = 18 * PARTS_PER_HOUR;
+  /**
+   * Tuesday 9 hours 204 parts: a later molad in a common year would make the year 356 days long (GaTaRaD).
+   */
+  private static final long GATARAD_PARTS = 9 * PARTS_PER_HOUR + 204;
+  /**
+   * Monday 15 hours 589 parts: a later molad after a leap year would leave that year 382 days long (BeTUTaKPaT).
+   */
+  private static final long BETUTAKPAT_PARTS = 15 * PARTS_PER_HOUR + 589;
+  private static final long SUNDAY = 0;
+  private static final long MONDAY = 1;
+  private static final long TUESDAY = 2;
+  private static final long WEDNESDAY = 3;
+  private static final long FRIDAY = 5;
+  /**
+   * Added to a {@link #newYearDayNumber day number} to get the epoch day. Day 1 is 1 Tishrei of year 1.
    */
   private static final long EPOCH_DAY_OFFSET = -2_092_591;
+
+  /**
+   * 1 Tishrei of {@value #MIN_YEAR}, the first supported date.
+   */
+  public static final LocalDate MIN_DATE = LocalDate.ofEpochDay(newYearEpochDay(MIN_YEAR));
+  /**
+   * 29 Elul of {@value #MAX_YEAR}, the last supported date.
+   */
+  public static final LocalDate MAX_DATE = LocalDate.ofEpochDay(newYearEpochDay(MAX_YEAR + 1L) - 1);
 
   private HebrewCalendar() {
   }
@@ -111,16 +151,21 @@ public final class HebrewCalendar {
   /**
    * @param date a gregorian date
    * @return the same day in the Hebrew calendar
-   * @throws DateTimeException if the date is outside the supported years
+   * @throws DateTimeException if the date is before {@link #MIN_DATE} or after {@link #MAX_DATE}
    */
   public static @NonNull HebrewDate toHebrew(@NonNull final LocalDate date) {
+    if (date.isBefore(MIN_DATE) || date.isAfter(MAX_DATE)) {
+      throw new DateTimeException("Date out of the supported range " + MIN_DATE + " to " + MAX_DATE + ": " + date);
+    }
     final long epochDay = date.toEpochDay();
-    // 1 Tishrei always falls in September or October, so the year is one of these two.
-    int year = date.getYear() + 3760;
-    if (newYearEpochDay(year + 1) <= epochDay) {
+    // 1 Tishrei of year y + 3760 falls in or near gregorian year y; correct the guess for the drift.
+    int year = Math.max(MIN_YEAR, Math.min(MAX_YEAR, date.getYear() + 3760));
+    while (newYearEpochDay(year) > epochDay) {
+      year--;
+    }
+    while (newYearEpochDay(year + 1L) <= epochDay) {
       year++;
     }
-    checkYear(year);
 
     int dayOfYear = (int) (epochDay - newYearEpochDay(year));
     for (final HebrewMonth month : HebrewMonth.values()) {
@@ -151,18 +196,17 @@ public final class HebrewCalendar {
     final long moladParts = PARTS_PER_HOUR * (hoursElapsed % HOURS_PER_DAY) + partsElapsed % PARTS_PER_HOUR;
     long day = 1 + 29 * monthsElapsed + hoursElapsed / HOURS_PER_DAY;
 
-    // Molad zaken: a molad at or after noon (18 hours from the 6 pm start of the day) moves the new year a day.
-    final boolean moladAfterNoon = moladParts >= 18 * PARTS_PER_HOUR;
-    // GaTaRaD: in a common year, a molad on Tuesday at or after 9 hours 204 parts would make the year 356 days long.
-    final boolean gatarad = day % 7 == 2 && moladParts >= 9 * PARTS_PER_HOUR + 204 && !isLeapYear((int) year);
-    // BeTUTaKPaT: after a leap year, a molad on Monday at or after 15 hours 589 parts would leave that year 382 days.
-    final boolean betutakpat = day % 7 == 1 && moladParts >= 15 * PARTS_PER_HOUR + 589 && isLeapYear((int) year - 1);
-    if (moladAfterNoon || gatarad || betutakpat) {
+    // The first three postponements look at the weekday of the molad itself.
+    final long moladWeekday = day % 7;
+    final boolean moladZaken = moladParts >= MOLAD_ZAKEN_PARTS;
+    final boolean gatarad = moladWeekday == TUESDAY && moladParts >= GATARAD_PARTS && !isLeapYear((int) year);
+    final boolean betutakpat = moladWeekday == MONDAY && moladParts >= BETUTAKPAT_PARTS && isLeapYear((int) year - 1);
+    if (moladZaken || gatarad || betutakpat) {
       day++;
     }
     // Lo ADU Rosh: 1 Tishrei never falls on Sunday, Wednesday or Friday.
     final long weekday = day % 7;
-    if (weekday == 0 || weekday == 3 || weekday == 5) {
+    if (weekday == SUNDAY || weekday == WEDNESDAY || weekday == FRIDAY) {
       day++;
     }
     return day;
