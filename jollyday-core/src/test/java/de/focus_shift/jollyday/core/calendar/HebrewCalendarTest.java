@@ -245,6 +245,35 @@ class HebrewCalendarTest {
     assertThatThrownBy(() -> new HebrewDate(0, TISHREI, 1)).isInstanceOf(DateTimeException.class);
   }
 
+  @Test
+  void ensureSupportedRangeIsEnforced() {
+    assertThat(HebrewCalendar.MIN_DATE).isEqualTo(LocalDate.of(-3760, 9, 7));
+    assertThat(HebrewDate.from(HebrewCalendar.MIN_DATE)).isEqualTo(new HebrewDate(1, TISHREI, 1));
+    assertThat(HebrewDate.from(HebrewCalendar.MAX_DATE)).isEqualTo(new HebrewDate(100_000, ELUL, 29));
+    assertThatThrownBy(() -> HebrewDate.from(HebrewCalendar.MIN_DATE.minusDays(1))).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> HebrewDate.from(HebrewCalendar.MAX_DATE.plusDays(1))).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> HebrewDate.from(LocalDate.MIN)).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> HebrewDate.from(LocalDate.MAX)).isInstanceOf(DateTimeException.class);
+  }
+
+  /**
+   * 1 Tishrei drifts through the gregorian year over the supported range, so the year boundary has to be found
+   * without assuming it is in September or October.
+   */
+  @Property
+  void ensureYearBoundariesAcrossTheWholeRange(@ForAll @IntRange(min = 2, max = 100_000) final int year) {
+    final LocalDate newYear = HebrewCalendar.toGregorian(year, TISHREI, 1);
+    assertThat(HebrewDate.from(newYear)).isEqualTo(new HebrewDate(year, TISHREI, 1));
+    assertThat(HebrewDate.from(newYear.minusDays(1))).isEqualTo(new HebrewDate(year - 1, ELUL, 29));
+  }
+
+  @Test
+  void ensureYearBoundariesWhereNewYearIsFarFromSeptember() {
+    assertThat(HebrewCalendar.toGregorian(30_000, TISHREI, 1)).isEqualTo(LocalDate.of(26_240, 1, 9));
+    assertThat(HebrewDate.from(LocalDate.of(26_240, 1, 8))).isEqualTo(new HebrewDate(29_999, ELUL, 29));
+    assertThat(HebrewDate.from(LocalDate.of(26_240, 1, 9))).isEqualTo(new HebrewDate(30_000, TISHREI, 1));
+  }
+
   @Property
   void ensureConversionRoundTrips(@ForAll @DateRange(min = "1600-01-01", max = "2600-12-31") final LocalDate date) {
     assertThat(HebrewDate.from(date).toLocalDate()).isEqualTo(date);
@@ -262,20 +291,20 @@ class HebrewCalendarTest {
   }
 
   @Property
-  void ensureEveryYearIsOfAValidType(@ForAll @IntRange(min = 5000, max = 7000) final int year) {
+  void ensureEveryYearIsOfAValidType(@ForAll @IntRange(min = 1, max = 99_999) final int year) {
     final DayOfWeek roshHashanah = HebrewCalendar.toGregorian(year, TISHREI, 1).getDayOfWeek();
     assertThat(roshHashanah + "/" + HebrewCalendar.lengthOfYear(year)).isIn(YEAR_TYPES);
     assertThat(HebrewCalendar.isLeapYear(year)).isEqualTo(HebrewCalendar.lengthOfYear(year) > 380);
   }
 
   @Property
-  void ensureYearsFollowEachOther(@ForAll @IntRange(min = 5000, max = 7000) final int year) {
+  void ensureYearsFollowEachOther(@ForAll @IntRange(min = 1, max = 99_999) final int year) {
     final LocalDate newYear = HebrewCalendar.toGregorian(year, TISHREI, 1);
     assertThat(HebrewCalendar.toGregorian(year + 1, TISHREI, 1)).isEqualTo(newYear.plusDays(HebrewCalendar.lengthOfYear(year)));
   }
 
   @Property
-  void ensurePesachNeverFallsOnMondayWednesdayOrFriday(@ForAll @IntRange(min = 5000, max = 7000) final int year) {
+  void ensurePesachNeverFallsOnMondayWednesdayOrFriday(@ForAll @IntRange(min = 1, max = 99_999) final int year) {
     assertThat(HebrewCalendar.toGregorian(year, NISAN, 15).getDayOfWeek()).isIn(SUNDAY, TUESDAY, THURSDAY, SATURDAY);
   }
 }
