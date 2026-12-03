@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration hierarchy="il" description="Israel"
+               xmlns="https://focus_shift.de/jollyday/schema/holiday"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
+  <Holidays>
+    <!-- Days of rest (Law and Administration Ordinance, 1948), on fixed dates of the Hebrew calendar -->
+    <HebrewHoliday type="ROSH_HASHANAH" validFrom="1948"/>
+    <HebrewHoliday type="ROSH_HASHANAH_2" validFrom="1948"/>
+    <HebrewHoliday type="YOM_KIPPUR" validFrom="1948"/>
+    <HebrewHoliday type="SUKKOT" validFrom="1948"/>
+    <HebrewHoliday type="SHEMINI_ATZERET" validFrom="1948"/>
+    <HebrewHoliday type="PESACH" validFrom="1949"/>
+    <HebrewHoliday type="PESACH_7" validFrom="1949"/>
+    <HebrewHoliday type="SHAVUOT" validFrom="1949"/>
+
+    <!-- Independence Day (5 Iyar) moves to Thursday when it falls on Friday or Saturday, and since 2004 to Tuesday
+         when it falls on Monday, so that Memorial Day, the day before, doesn't follow Shabbat directly. -->
+    <HebrewHoliday type="INDEPENDENCE_DAY" validFrom="1949" validTo="2003">
+      <MovingCondition substitute="FRIDAY" with="PREVIOUS" weekday="THURSDAY"/>
+      <MovingCondition substitute="SATURDAY" with="PREVIOUS" weekday="THURSDAY"/>
+    </HebrewHoliday>
+    <HebrewHoliday type="INDEPENDENCE_DAY" validFrom="2004">
+      <MovingCondition substitute="FRIDAY" with="PREVIOUS" weekday="THURSDAY"/>
+      <MovingCondition substitute="SATURDAY" with="PREVIOUS" weekday="THURSDAY"/>
+      <MovingCondition substitute="MONDAY" with="NEXT" weekday="TUESDAY"/>
+    </HebrewHoliday>
+
+    <!-- Memorial days and fasts: working days, but places of entertainment close -->
+    <!-- Memorial Day (4 Iyar) is always the day before Independence Day, so it moves with it. -->
+    <HebrewHoliday type="MEMORIAL_DAY" validFrom="1951" validTo="2003" localizedType="OBSERVANCE">
+      <MovingCondition substitute="THURSDAY" with="PREVIOUS" weekday="WEDNESDAY"/>
+      <MovingCondition substitute="FRIDAY" with="PREVIOUS" weekday="WEDNESDAY"/>
+    </HebrewHoliday>
+    <HebrewHoliday type="MEMORIAL_DAY" validFrom="2004" localizedType="OBSERVANCE">
+      <MovingCondition substitute="THURSDAY" with="PREVIOUS" weekday="WEDNESDAY"/>
+      <MovingCondition substitute="FRIDAY" with="PREVIOUS" weekday="WEDNESDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </HebrewHoliday>
+    <!-- Holocaust Remembrance Day (27 Nisan) moves away from Friday and Sunday, so it doesn't touch Shabbat. -->
+    <HebrewHoliday type="HOLOCAUST_REMEMBRANCE_DAY" validFrom="1951" localizedType="OBSERVANCE">
+      <MovingCondition substitute="FRIDAY" with="PREVIOUS" weekday="THURSDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </HebrewHoliday>
+    <!-- Tisha B'Av (9 Av): the fast is postponed to Sunday when 9 Av falls on Shabbat. -->
+    <HebrewHoliday type="TISHA_BAV" validFrom="1948" localizedType="OBSERVANCE">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="SUNDAY"/>
+    </HebrewHoliday>
+  </Holidays>
+
+  <Sources>
+    <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Israel</Source>
+    <Source>https://en.wikipedia.org/wiki/Yom_Ha%27atzmaut</Source>
+    <Source>https://en.wikipedia.org/wiki/Yom_HaShoah</Source>
+    <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:IL</Source>
+  </Sources>
+</Configuration>

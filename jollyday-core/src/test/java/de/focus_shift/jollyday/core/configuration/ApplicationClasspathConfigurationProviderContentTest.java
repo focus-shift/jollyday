@@ -18,6 +18,7 @@ class ApplicationClasspathConfigurationProviderContentTest {
                 "parser.impl.de.focus_shift.jollyday.core.spi.FixedHolidayConfiguration",
                 "parser.impl.de.focus_shift.jollyday.core.spi.FixedWeekdayInMonthHolidayConfiguration",
                 "parser.impl.de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration",
+                "parser.impl.de.focus_shift.jollyday.core.spi.HebrewHolidayConfiguration",
                 "parser.impl.de.focus_shift.jollyday.core.spi.ChristianHolidayConfiguration",
                 "parser.impl.de.focus_shift.jollyday.core.spi.RelativeToFixedHolidayConfiguration",
                 "parser.impl.de.focus_shift.jollyday.core.spi.RelativeToWeekdayInMonthHolidayConfiguration",

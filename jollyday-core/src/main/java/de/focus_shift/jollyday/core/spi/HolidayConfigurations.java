@@ -80,4 +80,14 @@ public interface HolidayConfigurations {
    */
   @NonNull List<RelativeToEasterSundayHolidayConfiguration> relativeToEasterSunday();
 
+  /**
+   * see {@link HebrewHolidayConfiguration}
+   * <p>
+   * A default method, so that implementations outside this library keep compiling.
+   *
+   * @return list of all hebrewHolidays configurations
+   */
+  default @NonNull List<HebrewHolidayConfiguration> hebrewHolidays() {
+    return List.of();
+  }
 }

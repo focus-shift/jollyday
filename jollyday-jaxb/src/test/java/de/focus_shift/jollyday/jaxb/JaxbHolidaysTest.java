@@ -6,6 +6,7 @@ import de.focus_shift.jollyday.core.spi.FixedHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.FixedWeekdayBetweenFixedHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.FixedWeekdayInMonthHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.FixedWeekdayRelativeToFixedHolidayConfiguration;
+import de.focus_shift.jollyday.core.spi.HebrewHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.RelativeToEasterSundayHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.RelativeToFixedHolidayConfiguration;
@@ -17,6 +18,7 @@ import de.focus_shift.jollyday.jaxb.mapping.FixedWeekdayBetweenFixed;
 import de.focus_shift.jollyday.jaxb.mapping.FixedWeekdayInMonth;
 import de.focus_shift.jollyday.jaxb.mapping.FixedWeekdayRelativeToFixed;
 import de.focus_shift.jollyday.jaxb.mapping.Holidays;
+import de.focus_shift.jollyday.jaxb.mapping.HebrewHoliday;
 import de.focus_shift.jollyday.jaxb.mapping.IslamicHoliday;
 import de.focus_shift.jollyday.jaxb.mapping.RelativeToEasterSunday;
 import de.focus_shift.jollyday.jaxb.mapping.RelativeToFixed;
@@ -97,6 +99,15 @@ class JaxbHolidaysTest {
     final List<IslamicHolidayConfiguration> result = jaxbHolidays.islamicHolidays();
     assertThat(result).hasSize(1);
     assertThat(result.get(0)).isInstanceOf(JaxbIslamicHoliday.class);
+  }
+
+  @Test
+  void testHebrewHolidays() {
+    final HebrewHoliday holiday = mock(HebrewHoliday.class);
+    when(mappingHolidays.getHebrewHoliday()).thenReturn(List.of(holiday));
+    final List<HebrewHolidayConfiguration> result = jaxbHolidays.hebrewHolidays();
+    assertThat(result).hasSize(1);
+    assertThat(result.get(0)).isInstanceOf(JaxbHebrewHoliday.class);
   }
 
   @Test
