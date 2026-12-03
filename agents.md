@@ -63,6 +63,7 @@ jollyday/
 | **ChristianHoliday**         | Easter-based moving holidays         | Good Friday, Easter Monday, Ascension           |
 | **IslamicHoliday**           | Islamic calendar holidays            | Eid al-Fitr, Eid al-Adha                        |
 | **EthiopianOrthodoxHoliday** | Ethiopian Orthodox holidays          | Timkat, Meskel                                  |
+| **HebrewHoliday**            | Fixed dates of the Hebrew calendar   | Rosh Hashanah, Pesach, Israeli Independence Day |
 | **RelativeToFixed**          | Relative to a fixed date             | German Repentance Day (Wednesday before Nov 23) |
 | **RelativeToWeekdayInMonth** | Relative to a moving holiday         | Various country-specific holidays               |
 
@@ -131,6 +132,15 @@ jollyday/
 <IslamicHoliday type="ID_UL_ADHA"/>
 <IslamicHoliday type="NEWYEAR"/>
 ```
+
+#### Hebrew Calendar
+```xml
+<HebrewHoliday type="ROSH_HASHANAH"/>
+<HebrewHoliday type="INDEPENDENCE_DAY">
+  <MovingCondition substitute="SATURDAY" with="PREVIOUS" weekday="THURSDAY"/>
+</HebrewHoliday>
+```
+The JDK has no Hebrew chronology; dates are converted by `de.focus_shift.jollyday.core.calendar.HebrewCalendar`.
 
 #### Relative to Fixed Date
 ```xml

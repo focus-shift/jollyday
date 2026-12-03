@@ -138,6 +138,23 @@ public interface CalendarCheckerApi {
     Properties hasIslamicHoliday(final String propertyKey, final HolidayType type, boolean overriddenPropertiesKey);
 
     /**
+     * Checks for a holiday on a fixed date of the Hebrew calendar with the given property key.
+     *
+     * @param propertyKey the property key of the holiday
+     * @return properties for further assertions
+     */
+    Properties hasHebrewHoliday(final String propertyKey);
+
+    /**
+     * Checks for a holiday on a fixed date of the Hebrew calendar with the given property key and holiday type.
+     *
+     * @param propertyKey the property key of the holiday
+     * @param type        the type of the holiday
+     * @return properties for further assertions
+     */
+    Properties hasHebrewHoliday(final String propertyKey, final HolidayType type);
+
+    /**
      * Checks for an Ethiopian Orthodox holiday with the given property key.
      *
      * @param propertyKey the property key of the holiday
