@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration hierarchy="id" description="Indonesia"
+               xmlns="https://focus_shift.de/jollyday/schema/holiday"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
+  <!-- National public holidays (hari libur nasional) set by presidential decree (Keppres) and confirmed
+       each year by a joint decree of three ministers (SKB 3 Menteri). Collective leave days
+       (cuti bersama) are not public holidays and are not modelled. -->
+  <Holidays>
+    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
+    <!-- Labour Day: Keppres No. 24 of 2013, a holiday again from 2014 -->
+    <Fixed month="MAY" day="1" validFrom="2014" descriptionPropertiesKey="LABOUR_DAY"/>
+    <!-- Pancasila Day: Keppres No. 24 of 2016 -->
+    <Fixed month="JUNE" day="1" validFrom="2016" descriptionPropertiesKey="PANCASILA_DAY"/>
+    <Fixed month="AUGUST" day="17" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
+    <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
+
+    <!-- ==================================================================================
+         Lunar-calendar holidays: Chinese New Year (Imlek), Isra Mi'raj, Nyepi, Vesak, Eid al-Fitr
+         (two days), Eid al-Adha, Islamic New Year and Mawlid, plus election days declared
+         national holidays. The government sets their dates each year in the SKB 3 Menteri,
+         sometimes on a different day than the astronomical calculation, so they are defined
+         per year, the same way Holidays_kr.xml and Holidays_mn.xml do it.
+         Covered: 2020-2027. Not yet covered: all years before 2020 and from 2028.
+         ================================================================================== -->
+    <!-- 2020 -->
+    <Fixed month="JANUARY" day="25" validFrom="2020" validTo="2020" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="22" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MARCH" day="25" validFrom="2020" validTo="2020" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="7" validFrom="2020" validTo="2020" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="MAY" day="24" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="MAY" day="25" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="JULY" day="31" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="AUGUST" day="20" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="OCTOBER" day="29" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="DECEMBER" day="9" validFrom="2020" validTo="2020" descriptionPropertiesKey="ELECTION_DAY"/> <!-- regional elections -->
+    <!-- 2021 -->
+    <Fixed month="FEBRUARY" day="12" validFrom="2021" validTo="2021" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="11" validFrom="2021" validTo="2021" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MARCH" day="14" validFrom="2021" validTo="2021" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="13" validFrom="2021" validTo="2021" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="MAY" day="14" validFrom="2021" validTo="2021" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="MAY" day="26" validFrom="2021" validTo="2021" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="20" validFrom="2021" validTo="2021" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="AUGUST" day="11" validFrom="2021" validTo="2021" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="OCTOBER" day="20" validFrom="2021" validTo="2021" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2022 -->
+    <Fixed month="FEBRUARY" day="1" validFrom="2022" validTo="2022" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="28" validFrom="2022" validTo="2022" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MARCH" day="3" validFrom="2022" validTo="2022" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="2" validFrom="2022" validTo="2022" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="MAY" day="3" validFrom="2022" validTo="2022" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="MAY" day="16" validFrom="2022" validTo="2022" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="10" validFrom="2022" validTo="2022" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="JULY" day="30" validFrom="2022" validTo="2022" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="OCTOBER" day="8" validFrom="2022" validTo="2022" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2023 -->
+    <Fixed month="JANUARY" day="22" validFrom="2023" validTo="2023" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="18" validFrom="2023" validTo="2023" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MARCH" day="22" validFrom="2023" validTo="2023" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="22" validFrom="2023" validTo="2023" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="APRIL" day="23" validFrom="2023" validTo="2023" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="JUNE" day="4" validFrom="2023" validTo="2023" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="29" validFrom="2023" validTo="2023" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="JULY" day="19" validFrom="2023" validTo="2023" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="SEPTEMBER" day="28" validFrom="2023" validTo="2023" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2024 -->
+    <Fixed month="FEBRUARY" day="8" validFrom="2024" validTo="2024" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="FEBRUARY" day="10" validFrom="2024" validTo="2024" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="14" validFrom="2024" validTo="2024" descriptionPropertiesKey="ELECTION_DAY"/> <!-- general election -->
+    <Fixed month="MARCH" day="11" validFrom="2024" validTo="2024" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="10" validFrom="2024" validTo="2024" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="APRIL" day="11" validFrom="2024" validTo="2024" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="MAY" day="23" validFrom="2024" validTo="2024" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="17" validFrom="2024" validTo="2024" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="JULY" day="7" validFrom="2024" validTo="2024" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="SEPTEMBER" day="16" validFrom="2024" validTo="2024" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="NOVEMBER" day="27" validFrom="2024" validTo="2024" descriptionPropertiesKey="ELECTION_DAY"/> <!-- regional elections -->
+    <!-- 2025 -->
+    <Fixed month="JANUARY" day="27" validFrom="2025" validTo="2025" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="JANUARY" day="29" validFrom="2025" validTo="2025" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="29" validFrom="2025" validTo="2025" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MARCH" day="31" validFrom="2025" validTo="2025" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="APRIL" day="1" validFrom="2025" validTo="2025" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="MAY" day="12" validFrom="2025" validTo="2025" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="6" validFrom="2025" validTo="2025" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="JUNE" day="27" validFrom="2025" validTo="2025" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="SEPTEMBER" day="5" validFrom="2025" validTo="2025" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2026 -->
+    <Fixed month="JANUARY" day="16" validFrom="2026" validTo="2026" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="FEBRUARY" day="17" validFrom="2026" validTo="2026" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="19" validFrom="2026" validTo="2026" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MARCH" day="21" validFrom="2026" validTo="2026" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="MARCH" day="22" validFrom="2026" validTo="2026" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="MAY" day="27" validFrom="2026" validTo="2026" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="MAY" day="31" validFrom="2026" validTo="2026" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="16" validFrom="2026" validTo="2026" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="AUGUST" day="25" validFrom="2026" validTo="2026" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2027 -->
+    <Fixed month="JANUARY" day="5" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="FEBRUARY" day="6" validFrom="2027" validTo="2027" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="8" validFrom="2027" validTo="2027" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MARCH" day="10" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="MARCH" day="11" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="MAY" day="17" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="MAY" day="20" validFrom="2027" validTo="2027" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="6" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="AUGUST" day="15" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="DECEMBER" day="26" validFrom="2027" validTo="2027" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+
+    <!-- Good Friday: national again by Keppres No. 10 of 1971 -->
+    <ChristianHoliday type="GOOD_FRIDAY" validFrom="1971"/>
+    <!-- Easter Sunday: Keppres No. 8 of 2024 -->
+    <ChristianHoliday type="EASTER" validFrom="2024"/>
+    <!-- Ascension Day: national again by Keppres No. 251 of 1967 -->
+    <ChristianHoliday type="ASCENSION_DAY" validFrom="1968"/>
+  </Holidays>
+
+  <Sources>
+    <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia</Source>
+    <Source>https://id.wikipedia.org/wiki/Hari_libur_di_Indonesia</Source>
+    <Source of="SKB 3 Menteri 2020 (amended)">https://web.archive.org/web/20250413193142/https://setkab.go.id/pemerintah-keluarkan-skb-3-menteri-hapus-tiga-hari-cuti-bersama-2020/</Source>
+    <Source of="SKB 3 Menteri 2021 (amended)">https://web.archive.org/web/20250413193249/https://setkab.go.id/inilah-perubahan-hari-libur-nasional-dan-cuti-bersama-tahun-2021/</Source>
+    <Source of="SKB 3 Menteri 2025">https://web.archive.org/web/20250413193349/https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2025/</Source>
+    <Source of="SKB 3 Menteri 2027">https://web.archive.org/web/20260917182154/https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027</Source>
+    <Source of="Keppres No. 22 of 2020 (regional elections 2020)">https://web.archive.org/web/20241226224121/https://peraturan.bpk.go.id/Details/152704/keppres-no-22-tahun-2020</Source>
+    <Source of="Keppres No. 10 of 2024 (general election 2024)">https://web.archive.org/web/20250413192801/https://peraturan.bpk.go.id/Details/277337/keppres-no-10-tahun-2024</Source>
+    <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:ID</Source>
+    <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:ID</Source>
+  </Sources>
+</Configuration>
