@@ -243,6 +243,7 @@ class HebrewCalendarTest {
     assertThatThrownBy(() -> new HebrewDate(5786, NISAN, 0)).isInstanceOf(DateTimeException.class);
     assertThatThrownBy(() -> new HebrewDate(5786, IYAR, 30)).isInstanceOf(DateTimeException.class);
     assertThatThrownBy(() -> new HebrewDate(0, TISHREI, 1)).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> new HebrewDate(5786, null, 1)).isInstanceOf(DateTimeException.class);
   }
 
   @Test
