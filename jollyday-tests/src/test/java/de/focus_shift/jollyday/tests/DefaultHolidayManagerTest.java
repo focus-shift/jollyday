@@ -114,6 +114,15 @@ class DefaultHolidayManagerTest {
   }
 
   @Test
+  void ensureCachedHolidaysCannotBeChangedByCallers() {
+    final HolidayManager sut = HolidayManager.getInstance(create("test"));
+    final Set<Holiday> holidays = sut.getHolidays(Year.of(2010));
+
+    assertThatThrownBy(holidays::clear).isInstanceOf(UnsupportedOperationException.class);
+    assertThat(sut.isHoliday(LocalDate.of(2010, Month.FEBRUARY, 17))).isTrue();
+  }
+
+  @Test
   void ensureIsHolidayMethodReturnsTrueFalseForLocalDate() {
     final HolidayManager sut = HolidayManager.getInstance(create("test"));
     assertThat(sut.isHoliday(LocalDate.of(2010, Month.FEBRUARY, 16))).isFalse();

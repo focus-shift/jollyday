@@ -19,7 +19,6 @@ import java.lang.reflect.Type;
 import java.time.LocalDate;
 import java.time.Year;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -103,9 +102,10 @@ public class DefaultHolidayManager extends HolidayManager {
 
       @Override
       public @NonNull Set<Holiday> createValue() {
-        final Set<Holiday> holidaySet = Collections.synchronizedSet(new HashSet<>());
+        final Set<Holiday> holidaySet = new HashSet<>();
         getHolidays(year, holidayCalendarConfiguration, holidaySet, args);
-        return holidaySet;
+        // every caller gets this cached set, so nobody may change it
+        return Set.copyOf(holidaySet);
       }
     };
 
