@@ -47,6 +47,19 @@ class ManagerParametersTest {
   }
 
   @Test
+  void ensureToLowercaseCalendarPartIndependentOfTurkishDefaultLocale() {
+    final Locale originalDefaultLocale = Locale.getDefault();
+    try {
+      // Turkish lowercases "I" to a dotless "ı", which would look for Holidays_ıt.xml
+      Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+
+      assertThat(ManagerParameters.create(HolidayCalendar.ITALY).getDisplayName()).isEqualTo("it");
+    } finally {
+      Locale.setDefault(originalDefaultLocale);
+    }
+  }
+
+  @Test
   void ensureToCreateCalendarPartManagerParameterWithLocale() {
     final ManagerParameter managerParameter = ManagerParameters.create(Locale.GERMANY);
     assertThat(managerParameter).isInstanceOf(CalendarPartManagerParameter.class);

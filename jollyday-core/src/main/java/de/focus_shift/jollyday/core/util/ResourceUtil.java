@@ -94,7 +94,7 @@ public final class ResourceUtil {
    */
   public static @NonNull String getCountryDescription(@NonNull final Locale locale, @Nullable final String key) {
     if (key != null) {
-      return getDescription(COUNTRY_PROPERTY_PREFIX + "." + key.toLowerCase(), getCountryDescriptions(locale));
+      return getDescription(COUNTRY_PROPERTY_PREFIX + "." + key.toLowerCase(Locale.ROOT), getCountryDescriptions(locale));
     }
     return UNDEFINED;
   }
