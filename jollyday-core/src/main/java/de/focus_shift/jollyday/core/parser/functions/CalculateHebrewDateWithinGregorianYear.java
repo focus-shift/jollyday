@@ -1,7 +1,6 @@
 package de.focus_shift.jollyday.core.parser.functions;
 
 import de.focus_shift.jollyday.core.calendar.HebrewCalendar;
-import de.focus_shift.jollyday.core.calendar.HebrewDate;
 import de.focus_shift.jollyday.core.calendar.HebrewMonth;
 import org.jspecify.annotations.NonNull;
 
@@ -38,7 +37,7 @@ public class CalculateHebrewDateWithinGregorianYear implements Function<Year, St
     if (first.isAfter(last)) {
       return Stream.empty();
     }
-    return IntStream.rangeClosed(HebrewDate.from(first).year(), HebrewDate.from(last).year())
+    return IntStream.rangeClosed(HebrewCalendar.toHebrew(first).year(), HebrewCalendar.toHebrew(last).year())
       .mapToObj(hebrewYear -> HebrewCalendar.toGregorian(hebrewYear, month, day))
       .filter(date -> !date.isBefore(first) && !date.isAfter(last));
   }
