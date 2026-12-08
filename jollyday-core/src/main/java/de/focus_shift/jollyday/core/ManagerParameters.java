@@ -134,9 +134,9 @@ public final class ManagerParameters {
 
   private static @NonNull String prepareCalendarName(@Nullable final String calendar) {
     if (calendar == null || calendar.trim().isEmpty()) {
-      return Locale.getDefault().getCountry().toLowerCase();
+      return Locale.getDefault().getCountry().toLowerCase(Locale.ROOT);
     } else {
-      return calendar.trim().toLowerCase();
+      return calendar.trim().toLowerCase(Locale.ROOT);
     }
   }
 }

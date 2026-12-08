@@ -49,6 +49,14 @@ class ResourceUtilTest {
   }
 
   @Test
+  void ensureCountryDescriptionIsFoundWithTurkishDefaultLocale() {
+    // Turkish lowercases "I" to a dotless "ı", which would look up "country.description.ıt"
+    Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+
+    assertThat(ResourceUtil.getCountryDescription(Locale.ENGLISH, "IT")).isEqualTo("Italy");
+  }
+
+  @Test
   void ensureEnglishHolidayDescriptionIsReturnedWithGermanDefaultLocale() {
     // Clear caches to ensure fresh bundle loading
     clearCaches();
