@@ -3,7 +3,6 @@ package de.focus_shift.jollyday.core.calendar;
 import org.jspecify.annotations.NonNull;
 
 import java.time.DateTimeException;
-import java.time.LocalDate;
 
 /**
  * A date in the Hebrew calendar.
@@ -18,32 +17,11 @@ import java.time.LocalDate;
 public record HebrewDate(int year, @NonNull HebrewMonth month, int day) {
 
   public HebrewDate {
-    if (year < HebrewCalendar.MIN_YEAR || year > HebrewCalendar.MAX_YEAR) {
-      throw new DateTimeException("Hebrew year out of range: " + year);
-    }
     if (month == null) {
       throw new DateTimeException("Hebrew month must not be null");
-    }
-    if (month == HebrewMonth.ADAR_II && !HebrewCalendar.isLeapYear(year)) {
-      throw new DateTimeException("Adar II does not exist in the common year " + year);
     }
     if (day < 1 || day > HebrewCalendar.lengthOfMonth(year, month)) {
       throw new DateTimeException("Invalid day " + day + " for " + month + " " + year);
     }
-  }
-
-  /**
-   * @param date a gregorian date
-   * @return the same day in the Hebrew calendar
-   */
-  public static @NonNull HebrewDate from(@NonNull final LocalDate date) {
-    return HebrewCalendar.toHebrew(date);
-  }
-
-  /**
-   * @return the same day in the gregorian calendar
-   */
-  public @NonNull LocalDate toLocalDate() {
-    return HebrewCalendar.toGregorian(this);
   }
 }

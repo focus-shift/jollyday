@@ -43,7 +43,7 @@ class HebrewCalendarTest {
   @CsvFileSource(resources = "/de/focus_shift/jollyday/core/calendar/rosh-hashanah.csv", numLinesToSkip = 1)
   void ensureRoshHashanahForEachYear(final int year, final LocalDate expected) {
     assertThat(HebrewCalendar.toGregorian(year, TISHREI, 1)).isEqualTo(expected);
-    assertThat(HebrewDate.from(expected)).isEqualTo(new HebrewDate(year, TISHREI, 1));
+    assertThat(HebrewCalendar.toHebrew(expected)).isEqualTo(new HebrewDate(year, TISHREI, 1));
   }
 
   /**
@@ -181,7 +181,7 @@ class HebrewCalendarTest {
   })
   void ensureDatesInEachYearType(final int year, final HebrewMonth month, final int day, final LocalDate expected) {
     assertThat(HebrewCalendar.toGregorian(year, month, day)).isEqualTo(expected);
-    assertThat(HebrewDate.from(expected)).isEqualTo(new HebrewDate(year, month, day));
+    assertThat(HebrewCalendar.toHebrew(expected)).isEqualTo(new HebrewDate(year, month, day));
   }
 
   @Test
@@ -191,10 +191,10 @@ class HebrewCalendarTest {
 
   @Test
   void ensureYearAndGregorianYearBoundaries() {
-    assertThat(HebrewDate.from(LocalDate.of(2025, 9, 22))).isEqualTo(new HebrewDate(5785, ELUL, 29));
-    assertThat(HebrewDate.from(LocalDate.of(2025, 9, 23))).isEqualTo(new HebrewDate(5786, TISHREI, 1));
-    assertThat(HebrewDate.from(LocalDate.of(2025, 12, 31)).year()).isEqualTo(5786);
-    assertThat(HebrewDate.from(LocalDate.of(2026, 1, 1)).year()).isEqualTo(5786);
+    assertThat(HebrewCalendar.toHebrew(LocalDate.of(2025, 9, 22))).isEqualTo(new HebrewDate(5785, ELUL, 29));
+    assertThat(HebrewCalendar.toHebrew(LocalDate.of(2025, 9, 23))).isEqualTo(new HebrewDate(5786, TISHREI, 1));
+    assertThat(HebrewCalendar.toHebrew(LocalDate.of(2025, 12, 31)).year()).isEqualTo(5786);
+    assertThat(HebrewCalendar.toHebrew(LocalDate.of(2026, 1, 1)).year()).isEqualTo(5786);
   }
 
   @ParameterizedTest
@@ -248,12 +248,12 @@ class HebrewCalendarTest {
   @Test
   void ensureSupportedRangeIsEnforced() {
     assertThat(HebrewCalendar.MIN_DATE).isEqualTo(LocalDate.of(-3760, 9, 7));
-    assertThat(HebrewDate.from(HebrewCalendar.MIN_DATE)).isEqualTo(new HebrewDate(1, TISHREI, 1));
-    assertThat(HebrewDate.from(HebrewCalendar.MAX_DATE)).isEqualTo(new HebrewDate(100_000, ELUL, 29));
-    assertThatThrownBy(() -> HebrewDate.from(HebrewCalendar.MIN_DATE.minusDays(1))).isInstanceOf(DateTimeException.class);
-    assertThatThrownBy(() -> HebrewDate.from(HebrewCalendar.MAX_DATE.plusDays(1))).isInstanceOf(DateTimeException.class);
-    assertThatThrownBy(() -> HebrewDate.from(LocalDate.MIN)).isInstanceOf(DateTimeException.class);
-    assertThatThrownBy(() -> HebrewDate.from(LocalDate.MAX)).isInstanceOf(DateTimeException.class);
+    assertThat(HebrewCalendar.toHebrew(HebrewCalendar.MIN_DATE)).isEqualTo(new HebrewDate(1, TISHREI, 1));
+    assertThat(HebrewCalendar.toHebrew(HebrewCalendar.MAX_DATE)).isEqualTo(new HebrewDate(100_000, ELUL, 29));
+    assertThatThrownBy(() -> HebrewCalendar.toHebrew(HebrewCalendar.MIN_DATE.minusDays(1))).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> HebrewCalendar.toHebrew(HebrewCalendar.MAX_DATE.plusDays(1))).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> HebrewCalendar.toHebrew(LocalDate.MIN)).isInstanceOf(DateTimeException.class);
+    assertThatThrownBy(() -> HebrewCalendar.toHebrew(LocalDate.MAX)).isInstanceOf(DateTimeException.class);
   }
 
   /**
@@ -263,26 +263,26 @@ class HebrewCalendarTest {
   @Property
   void ensureYearBoundariesAcrossTheWholeRange(@ForAll @IntRange(min = 2, max = 100_000) final int year) {
     final LocalDate newYear = HebrewCalendar.toGregorian(year, TISHREI, 1);
-    assertThat(HebrewDate.from(newYear)).isEqualTo(new HebrewDate(year, TISHREI, 1));
-    assertThat(HebrewDate.from(newYear.minusDays(1))).isEqualTo(new HebrewDate(year - 1, ELUL, 29));
+    assertThat(HebrewCalendar.toHebrew(newYear)).isEqualTo(new HebrewDate(year, TISHREI, 1));
+    assertThat(HebrewCalendar.toHebrew(newYear.minusDays(1))).isEqualTo(new HebrewDate(year - 1, ELUL, 29));
   }
 
   @Test
   void ensureYearBoundariesWhereNewYearIsFarFromSeptember() {
     assertThat(HebrewCalendar.toGregorian(30_000, TISHREI, 1)).isEqualTo(LocalDate.of(26_240, 1, 9));
-    assertThat(HebrewDate.from(LocalDate.of(26_240, 1, 8))).isEqualTo(new HebrewDate(29_999, ELUL, 29));
-    assertThat(HebrewDate.from(LocalDate.of(26_240, 1, 9))).isEqualTo(new HebrewDate(30_000, TISHREI, 1));
+    assertThat(HebrewCalendar.toHebrew(LocalDate.of(26_240, 1, 8))).isEqualTo(new HebrewDate(29_999, ELUL, 29));
+    assertThat(HebrewCalendar.toHebrew(LocalDate.of(26_240, 1, 9))).isEqualTo(new HebrewDate(30_000, TISHREI, 1));
   }
 
   @Property
   void ensureConversionRoundTrips(@ForAll @DateRange(min = "1600-01-01", max = "2600-12-31") final LocalDate date) {
-    assertThat(HebrewDate.from(date).toLocalDate()).isEqualTo(date);
+    assertThat(HebrewCalendar.toGregorian(HebrewCalendar.toHebrew(date))).isEqualTo(date);
   }
 
   @Property
   void ensureConsecutiveDaysAreConsecutive(@ForAll @DateRange(min = "1600-01-01", max = "2600-12-31") final LocalDate date) {
-    final HebrewDate today = HebrewDate.from(date);
-    final HebrewDate tomorrow = HebrewDate.from(date.plusDays(1));
+    final HebrewDate today = HebrewCalendar.toHebrew(date);
+    final HebrewDate tomorrow = HebrewCalendar.toHebrew(date.plusDays(1));
     if (tomorrow.day() == 1) {
       assertThat(today.day()).isEqualTo(HebrewCalendar.lengthOfMonth(today.year(), today.month()));
     } else {
