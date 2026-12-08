@@ -17,7 +17,7 @@ public class UrlManagerParameter extends BaseManagerParameter {
 
   @Override
   public @NonNull String createCacheKey() {
-    return calendarFileUrl.toString();
+    return calendarFileUrl + propertiesCacheKey();
   }
 
   @Override
