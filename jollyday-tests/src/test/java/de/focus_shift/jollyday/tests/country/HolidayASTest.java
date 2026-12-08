@@ -30,19 +30,16 @@ import static java.time.Month.SEPTEMBER;
 
 class HolidayASTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(AMERICAN_SAMOA)
       // Falls on a weekend -> observed the previous Friday / following Monday
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       // American Samoa Flag Day: commemorates the 1900 Deed of Cession of Tutuila
-      .hasFixedHoliday("FLAG_DAY", APRIL, 17).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("FLAG_DAY", APRIL, 17)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
@@ -50,7 +47,7 @@ class HolidayASTest {
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", JULY, 4).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("INDEPENDENCE_DAY", JULY, 4)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
@@ -60,18 +57,18 @@ class HolidayASTest {
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("VETERANS_DAY", NOVEMBER, 11).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("VETERANS_DAY", NOVEMBER, 11)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       // Not codified in 1.0501, but consistently granted to ASG employees alongside the federal calendar.
       .hasFixedWeekdayHoliday("MARTIN_LUTHER_KING", THIRD, MONDAY, JANUARY)
         .validFrom(Year.of(1986))
-        .notValidBetween(YEAR_FROM, Year.of(1985))
+        .notValidBetween(Year.of(1900), Year.of(1985))
       .and()
       // Fixed 22 February in 1.0501's text, but conforms to the federal third-Monday-in-February date since 1971.
       .hasFixedWeekdayHoliday("WASHINGTONS_BIRTHDAY", THIRD, MONDAY, FEBRUARY).validFrom(Year.of(1971)).and()
@@ -84,7 +81,7 @@ class HolidayASTest {
       // White Sunday: a longstanding Samoan Christian tradition honouring children -
       // not substituted even though it always falls on a Sunday.
       .hasFixedWeekdayHoliday("WHITE_SUNDAY", SECOND, SUNDAY, OCTOBER).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO)
+      .hasChristianHoliday("GOOD_FRIDAY")
       .check();
   }
 }

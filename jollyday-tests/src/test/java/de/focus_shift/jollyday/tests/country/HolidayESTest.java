@@ -1028,7 +1028,7 @@ class HolidayESTest {
       .and()
       .hasIslamicHoliday("ID_UL_ADHA")
         .inSubdivision("ml")
-        .validBetween(Year.of(2010), Year.of(2173))
+        .validFrom(Year.of(2010))
       .and()
 
       // Region of Murcia

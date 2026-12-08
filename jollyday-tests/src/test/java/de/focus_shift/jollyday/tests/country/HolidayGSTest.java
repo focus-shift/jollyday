@@ -20,9 +20,6 @@ import static java.time.Year.of;
 
 class HolidayGSTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
@@ -30,46 +27,41 @@ class HolidayGSTest {
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("POSSESSION_DAY", JANUARY, 17)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       // one-off UK-wide coronation holiday, also observed in SGSSI
       .hasFixedHoliday("KINGS_CORONATION", MAY, 8).validBetween(of(2023), of(2023)).and()
       // does not follow a simple weekend-substitution rule (see Holidays_gs.xml); the confirmed
       // 2023 exception (Saturday 20 May observed Friday 19 May) is modeled explicitly, the base
       // rule (unshifted) applies otherwise
-      .hasFixedHoliday("SHACKLETON_DAY", MAY, 20).validBetween(YEAR_FROM, of(2022)).and()
+      .hasFixedHoliday("SHACKLETON_DAY", MAY, 20).validTo(of(2022)).and()
       .hasFixedHoliday("SHACKLETON_DAY", MAY, 19).validBetween(of(2023), of(2023)).and()
-      .hasFixedHoliday("SHACKLETON_DAY", MAY, 20).validBetween(of(2024), YEAR_TO).and()
+      .hasFixedHoliday("SHACKLETON_DAY", MAY, 20).validFrom(of(2024)).and()
       // one-off holiday for King Charles III's birthday, only observed in SGSSI in 2023
       .hasFixedHoliday("KINGS_BIRTHDAY", NOVEMBER, 14).validBetween(of(2023), of(2023)).and()
       .hasFixedHoliday("LIBERATION_DAY", APRIL, 25)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       // does not follow a simple weekend-substitution rule (see Holidays_gs.xml); the confirmed
       // 2025 (Saturday -> preceding Friday) and 2026 (Sunday -> following Monday) exceptions are
       // modeled explicitly, the base rule (unshifted) applies otherwise
-      .hasFixedHoliday("MID_WINTER_DAY", JUNE, 21).validBetween(YEAR_FROM, of(2024)).and()
+      .hasFixedHoliday("MID_WINTER_DAY", JUNE, 21).validTo(of(2024)).and()
       .hasFixedHoliday("MID_WINTER_DAY", JUNE, 20).validBetween(of(2025), of(2025)).and()
       .hasFixedHoliday("MID_WINTER_DAY", JUNE, 22).validBetween(of(2026), of(2026)).and()
-      .hasFixedHoliday("MID_WINTER_DAY", JUNE, 21).validBetween(of(2027), YEAR_TO).and()
+      .hasFixedHoliday("MID_WINTER_DAY", JUNE, 21).validFrom(of(2027)).and()
       // replaced Toothfish Day (4 September) by 2023 at the latest; earliest year confirmed via a
       // primary-source SGSSI Gazette is used as validFrom rather than guessing an earlier year
-      .hasFixedHoliday("ENVIRONMENT_DAY", OCTOBER, 30).validBetween(of(2023), YEAR_TO)
-      .and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("ENVIRONMENT_DAY", OCTOBER, 30).validFrom(of(2023)).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
       .hasFixedHoliday("BOXING_DAY", DECEMBER, 26)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO)
+      .hasChristianHoliday("GOOD_FRIDAY")
       .check();
   }
 }

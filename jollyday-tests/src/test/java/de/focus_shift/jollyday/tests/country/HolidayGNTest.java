@@ -2,7 +2,6 @@ package de.focus_shift.jollyday.tests.country;
 
 import org.junit.jupiter.api.Test;
 
-import java.time.Year;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.GUINEA;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
@@ -14,23 +13,20 @@ import static java.time.Month.OCTOBER;
 
 class HolidayGNTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(GUINEA)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("AFRICA_DAY", MAY, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ASSUMPTION_DAY", AUGUST, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", OCTOBER, 2).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("MAWLID_AN_NABI").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("LAILAT_AL_QADR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("AFRICA_DAY", MAY, 25).and()
+      .hasFixedHoliday("ASSUMPTION_DAY", AUGUST, 15).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", OCTOBER, 2).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasIslamicHoliday("MAWLID_AN_NABI").and()
+      .hasIslamicHoliday("LAILAT_AL_QADR").and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_UL_ADHA")
       .check();
   }
 }

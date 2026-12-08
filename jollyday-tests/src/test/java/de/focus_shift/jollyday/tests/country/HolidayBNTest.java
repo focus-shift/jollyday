@@ -23,30 +23,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayBNTest {
 
-  // Java's HijrahChronology (Umm al-Qura) only covers roughly 1882-2174, so Islamic holidays
-  // are asserted within this window (see HolidayKWTest).
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(BRUNEI)
       // Fixed Gregorian holidays
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("NATIONAL_DAY", FEBRUARY, 23).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ARMED_FORCES_DAY", MAY, 31).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("SULTANS_BIRTHDAY", JULY, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("NATIONAL_DAY", FEBRUARY, 23).and()
+      .hasFixedHoliday("ARMED_FORCES_DAY", MAY, 31).and()
+      .hasFixedHoliday("SULTANS_BIRTHDAY", JULY, 15).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
       // Islamic (Hijri) holidays
-      .hasIslamicHoliday("NEWYEAR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("MAWLID_AN_NABI").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("LAILAT_AL_MIRAJ").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("RAMADAN").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("NUZUL_AL_QURAN").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR_2").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR_3").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO)
+      .hasIslamicHoliday("NEWYEAR").and()
+      .hasIslamicHoliday("MAWLID_AN_NABI").and()
+      .hasIslamicHoliday("LAILAT_AL_MIRAJ").and()
+      .hasIslamicHoliday("RAMADAN").and()
+      .hasIslamicHoliday("NUZUL_AL_QURAN").and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_AL_FITR_2").and()
+      .hasIslamicHoliday("ID_AL_FITR_3").and()
+      .hasIslamicHoliday("ID_UL_ADHA")
       .check();
   }
 

@@ -29,28 +29,25 @@ import static java.time.Year.of;
 
 class HolidayTCTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(TURKS_AND_CAICOS_ISLANDS)
       // Falls on a weekend -> observed the following Monday
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("EMANCIPATION_DAY", AUGUST, 1).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("EMANCIPATION_DAY", AUGUST, 1)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       // Boxing Day is bumped to Tuesday instead of Monday when it would otherwise collide
       // with a Christmas Day substitute
-      .hasFixedHoliday("BOXING_DAY", DECEMBER, 26).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("BOXING_DAY", DECEMBER, 26)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, NEXT, TUESDAY)
         .canBeMovedFrom(MONDAY, NEXT, TUESDAY)
@@ -62,11 +59,11 @@ class HolidayTCTest {
       // Renamed from National Heroes Day to JAGS McCartney Day in 2020; last Monday in May
       .hasFixedWeekdayHoliday("NATIONAL_HEROES_DAY", LAST, MONDAY, MAY)
         .validTo(Year.of(2019))
-        .notValidBetween(Year.of(2020), YEAR_TO)
+        .notValidBetween(Year.of(2020), Year.of(2500))
       .and()
       .hasFixedWeekdayHoliday("JAGS_MCCARTNEY_DAY", LAST, MONDAY, MAY)
         .validFrom(Year.of(2020))
-        .notValidBetween(YEAR_FROM, Year.of(2019))
+        .notValidBetween(Year.of(1900), Year.of(2019))
       .and()
       // Sovereign's official birthday: second Monday in June 2018-2021 and 2023-2024,
       // third Monday in June from 2025 (no reliable formula outside verified windows)
@@ -76,7 +73,7 @@ class HolidayTCTest {
       // New holiday introduced from 2026, marking the 1976 Constitution
       .hasFixedWeekdayHoliday("CONSTITUTION_DAY", LAST, MONDAY, AUGUST)
         .validFrom(Year.of(2026))
-        .notValidBetween(YEAR_FROM, Year.of(2025))
+        .notValidBetween(Year.of(1900), Year.of(2025))
       .and()
       // Moved from the fourth Friday in November to the Sunday before Constitution Day from 2026
       .hasFixedWeekdayHoliday("NATIONAL_DAY_OF_PRAYER_AND_THANKSGIVING", LAST, SUNDAY, AUGUST).validFrom(Year.of(2026)).and()
@@ -85,8 +82,8 @@ class HolidayTCTest {
       // National Heritage Day replaced Columbus Day in 2014; second Monday in October
       .hasFixedWeekdayHoliday("COLUMBUS_DAY", SECOND, MONDAY, OCTOBER).validTo(Year.of(2013)).and()
       .hasFixedWeekdayHoliday("NATIONAL_HERITAGE_DAY", SECOND, MONDAY, OCTOBER).validFrom(Year.of(2014)).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO)
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_MONDAY")
       .check();
   }
 }

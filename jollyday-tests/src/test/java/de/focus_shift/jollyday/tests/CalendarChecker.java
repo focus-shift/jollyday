@@ -31,6 +31,7 @@ import static de.focus_shift.jollyday.core.ManagerParameters.create;
 import static de.focus_shift.jollyday.core.spi.Occurrence.LAST;
 import static de.focus_shift.jollyday.tests.CalendarChecker.Adjuster.NEXT;
 import static de.focus_shift.jollyday.tests.CalendarChecker.Category.BY_DAY;
+import static de.focus_shift.jollyday.tests.CalendarChecker.Category.BY_ISLAMIC_KEY;
 import static de.focus_shift.jollyday.tests.CalendarChecker.Category.BY_KEY;
 import static de.focus_shift.jollyday.tests.CalendarChecker.Category.BY_RELATIVE_TO_FIXED_DAYS;
 import static de.focus_shift.jollyday.tests.CalendarChecker.Category.BY_RELATIVE_TO_FIXED_WEEKDAY;
@@ -55,6 +56,7 @@ public class CalendarChecker implements
   enum Category {
     BY_DAY,
     BY_KEY,
+    BY_ISLAMIC_KEY,
     BY_WEEKDAY_IN_MONTH,
     BY_WEEKDAY_BETWEEN_FIXED,
     BY_WEEKDAY_RELATIVE_TO_FIXED,
@@ -84,6 +86,10 @@ public class CalendarChecker implements
   private YearCycle cycle = YearCycle.EVERY_YEAR;
   private Year cycleReferenceYear;
   private String[] subdivisions = new String[]{};
+  private static final YearRange ALL_YEARS = new YearRange(Year.of(Year.MIN_VALUE), Year.of(Year.MAX_VALUE));
+  // the gregorian years fully covered by the HijrahChronology of the JDK (1882-11-12 to 2174-11-25)
+  private static final YearRange HIJRAH_YEARS = new YearRange(Year.of(1883), Year.of(2173));
+
   private List<YearRange> validRanges = new ArrayList<>();
   private List<YearRange> invalidRanges = new ArrayList<>();
   private List<WeekDayFromTo> validShifts = new ArrayList<>();
@@ -141,7 +147,7 @@ public class CalendarChecker implements
     Objects.requireNonNull(propertyKey, "propertyKey is required");
     Objects.requireNonNull(type, "holiday type is required");
 
-    this.category = BY_KEY;
+    this.category = BY_ISLAMIC_KEY;
     this.propertyKey = overriddenPropertiesKey ? propertyKey : "islamic." + propertyKey;
     this.type = type;
 
@@ -486,7 +492,10 @@ public class CalendarChecker implements
           checkByDate(check, holidayManager);
           break;
         case BY_KEY:
-          checkByKey(check, holidayManager);
+          checkByKey(check, holidayManager, ALL_YEARS);
+          break;
+        case BY_ISLAMIC_KEY:
+          checkByKey(check, holidayManager, HIJRAH_YEARS);
           break;
         case BY_WEEKDAY_IN_MONTH:
           checkByWeekdayInMonth(check, holidayManager);
@@ -720,7 +729,7 @@ public class CalendarChecker implements
     return shiftedDate;
   }
 
-  private void checkByKey(final HolidayCalendarCheck check, final HolidayManager holidayManager) {
+  private void checkByKey(final HolidayCalendarCheck check, final HolidayManager holidayManager, final YearRange supportedYears) {
     final YearArbitrary yearArbitrary = createYearArbitrary();
 
     for (final YearRange invalidRange : check.invalidRanges()) {
@@ -739,8 +748,13 @@ public class CalendarChecker implements
     }
 
     for (final YearRange validRange : check.validRanges()) {
+      final int from = Math.max(validRange.from().getValue(), supportedYears.from().getValue());
+      final int to = Math.min(validRange.to().getValue(), supportedYears.to().getValue());
+      if (from > to) {
+        continue;
+      }
       yearArbitrary
-        .between(validRange.from().getValue(), validRange.to().getValue())
+        .between(from, to)
         .forEachValue(year -> {
             final Set<Holiday> holidays = holidayManager.getHolidays(year, check.subdivisions());
             if (matchesCycle(check.cycle(), year, check.cycleReferenceYear())) {

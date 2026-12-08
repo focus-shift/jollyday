@@ -20,40 +20,35 @@ import static java.time.Month.OCTOBER;
 
 class HolidayCWTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(CURACAO)
       // Arbeidsregeling Curaçao: only King's Day and Labour Day have a codified substitution
       // rule; every other fixed holiday below is observed on its literal date, weekend or not.
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
       // Dutch royal tradition: moves BACKWARD to the preceding Saturday, not forward
       .hasFixedHoliday("KINGS_DAY", APRIL, 27)
         .canBeMovedFrom(SUNDAY, PREVIOUS, SATURDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
-      .hasFixedHoliday("CURACAO_NATIONAL_FLAG_AND_ANTHEM_DAY", JULY, 2).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("CURACAO_NATIONAL_FLAG_AND_ANTHEM_DAY", JULY, 2).and()
       // Curaçao became an autonomous country within the Kingdom on 10 October 2010
       .hasFixedHoliday("CURACAO_DAY", OCTOBER, 10)
-        .validBetween(Year.of(2010), YEAR_TO)
-        .notValidBetween(YEAR_FROM, Year.of(2009))
+        .validFrom(Year.of(2010))
+        .notValidBetween(Year.of(1900), Year.of(2009))
       .and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("SECOND_CHRISTMAS_DAY", DECEMBER, 26).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasFixedHoliday("SECOND_CHRISTMAS_DAY", DECEMBER, 26).and()
       // Listed by the government as "a number of hours", not a full day off, unlike every other entry
-      .hasFixedHoliday("NEW_YEARS_EVE", DECEMBER, 31, OBSERVANCE).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEARS_EVE", DECEMBER, 31, OBSERVANCE).and()
       // Christian holidays (Easter-based)
-      .hasChristianHoliday("CARNIVAL_MONDAY", true).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO)
+      .hasChristianHoliday("CARNIVAL_MONDAY", true).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY")
       .check();
   }
 }

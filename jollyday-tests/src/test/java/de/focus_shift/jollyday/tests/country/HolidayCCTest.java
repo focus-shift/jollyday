@@ -28,9 +28,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayCCTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
@@ -45,16 +42,16 @@ class HolidayCCTest {
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
 
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
 
       // Act of Self Determination Day - individually gazetted each year, no stable formula, see
       // Holidays_cc.xml. 2024 is a one-off ceremonial override (40th anniversary); 2026 is an Easter
       // Monday collision, not a weekend substitution.
-      .hasFixedHoliday("ACT_OF_SELF_DETERMINATION_DAY", APRIL, 6).validBetween(YEAR_FROM, of(2023)).and()
+      .hasFixedHoliday("ACT_OF_SELF_DETERMINATION_DAY", APRIL, 6).validTo(of(2023)).and()
       .hasFixedHoliday("ACT_OF_SELF_DETERMINATION_DAY", APRIL, 29).validBetween(of(2024), of(2024)).and()
       .hasFixedHoliday("ACT_OF_SELF_DETERMINATION_DAY", APRIL, 7).validBetween(of(2025), of(2026)).and()
-      .hasFixedHoliday("ACT_OF_SELF_DETERMINATION_DAY", APRIL, 6).validBetween(of(2027), YEAR_TO).and()
+      .hasFixedHoliday("ACT_OF_SELF_DETERMINATION_DAY", APRIL, 6).validFrom(of(2027)).and()
 
       .hasFixedHoliday("ANZAC", APRIL, 25)
         .canBeMovedFrom(SATURDAY, MONDAY)
@@ -101,13 +98,13 @@ class HolidayCCTest {
 
       // King's/Queen's Birthday - 6 June, weekend moved to Monday; 2025 one-off on 9 June because
       // 6 June 2025 was Hari Raya Haji, see Holidays_cc.xml
-      .hasFixedHoliday("QUEENS_BIRTHDAY", JUNE, 6).validBetween(YEAR_FROM, of(2023))
+      .hasFixedHoliday("QUEENS_BIRTHDAY", JUNE, 6).validTo(of(2023))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("KINGS_BIRTHDAY", JUNE, 6).validBetween(of(2024), of(2024)).and()
       .hasFixedHoliday("KINGS_BIRTHDAY", JUNE, 9).validBetween(of(2025), of(2025)).and()
-      .hasFixedHoliday("KINGS_BIRTHDAY", JUNE, 6).validBetween(of(2026), YEAR_TO)
+      .hasFixedHoliday("KINGS_BIRTHDAY", JUNE, 6).validFrom(of(2026))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .check();

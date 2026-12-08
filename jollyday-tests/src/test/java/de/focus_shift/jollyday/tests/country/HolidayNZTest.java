@@ -41,9 +41,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayNZTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
@@ -73,9 +70,9 @@ class HolidayNZTest {
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("QUEEN_ELIZABETH_II_MEMORIAL_DAY", SEPTEMBER, 26)
-        .notValidBetween(YEAR_FROM, Year.of(2021))
+        .notValidBetween(Year.of(1900), Year.of(2021))
         .validBetween(Year.of(2022), Year.of(2022))
-        .notValidBetween(Year.of(2023), YEAR_TO)
+        .notValidBetween(Year.of(2023), Year.of(2500))
       .and()
       .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SATURDAY, MONDAY)

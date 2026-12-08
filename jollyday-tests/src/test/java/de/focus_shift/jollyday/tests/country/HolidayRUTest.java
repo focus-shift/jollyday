@@ -32,11 +32,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayRUTest {
 
-  // Tatarstan and Bashkortostan carry Islamic holidays, and the Hijrah calendar does
-  // not span the checker's full default range, so the regional checks are bounded
-  private static final Year CHECK_FROM = Year.of(1900);
-  private static final Year CHECK_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(RUSSIA)
@@ -104,51 +99,49 @@ class HolidayRUTest {
   void ensuresRegionalHolidays() {
     assertFor(RUSSIA)
       // Tatarstan - law 1448-XII, no substitute day off
-      .hasFixedHoliday("REPUBLIC_DAY", AUGUST, 30).inSubdivision("ta").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasFixedHoliday("CONSTITUTION_DAY", NOVEMBER, 6).inSubdivision("ta").validBetween(CHECK_FROM, CHECK_TO).and()
+      .hasFixedHoliday("REPUBLIC_DAY", AUGUST, 30).inSubdivision("ta").and()
+      .hasFixedHoliday("CONSTITUTION_DAY", NOVEMBER, 6).inSubdivision("ta").and()
       // Bashkortostan - law VS-10/21
-      .hasFixedHoliday("REPUBLIC_DAY", OCTOBER, 11).inSubdivision("ba").validBetween(CHECK_FROM, CHECK_TO)
+      .hasFixedHoliday("REPUBLIC_DAY", OCTOBER, 11).inSubdivision("ba")
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       // Chuvashia - law N 4
-      .hasFixedHoliday("REPUBLIC_DAY", JUNE, 24).inSubdivision("cu").validBetween(CHECK_FROM, CHECK_TO)
+      .hasFixedHoliday("REPUBLIC_DAY", JUNE, 24).inSubdivision("cu")
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       // Kalmykia - law 156-III-Z
-      .hasFixedHoliday("REPUBLIC_DAY", JULY, 5).inSubdivision("kl").validBetween(CHECK_FROM, CHECK_TO)
+      .hasFixedHoliday("REPUBLIC_DAY", JULY, 5).inSubdivision("kl")
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("DEPORTATION_VICTIMS_MEMORIAL_DAY", DECEMBER, 28).inSubdivision("kl").validBetween(CHECK_FROM, CHECK_TO)
+      .hasFixedHoliday("DEPORTATION_VICTIMS_MEMORIAL_DAY", DECEMBER, 28).inSubdivision("kl")
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       // Belgorod Oblast - law N 462
-      .hasFixedHoliday("PROKHOROVKA_FIELD_DAY", JULY, 12).inSubdivision("bel").validBetween(CHECK_FROM, CHECK_TO)
+      .hasFixedHoliday("PROKHOROVKA_FIELD_DAY", JULY, 12).inSubdivision("bel")
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       // North Ossetia-Alania - law 61-RZ, Monday of the last full week within November
       .hasFixedWeekdayRelativeToFixedHoliday("DJEORGUYBA", FIRST, MONDAY, BEFORE, MonthDay.of(NOVEMBER, 25))
-        .inSubdivision("se").validBetween(CHECK_FROM, CHECK_TO).and()
+        .inSubdivision("se").and()
       // Radonitsa, Orthodox Easter + 9 days, fixed by standing law in five regions
-      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("kda").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("sta").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("sar").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("pnz").validBetween(CHECK_FROM, CHECK_TO)
+      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("kda").and()
+      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("sta").and()
+      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("sar").and()
+      .hasRelativeToEasterSundayHoliday("RADONITSA").inSubdivision("pnz")
       .check();
   }
 
   /**
    * Eid is non-working by standing law in Tatarstan (1448-XII) and Bashkortostan
    * (VS-10/21 Article 3.1); the annual government resolution only announces the date.
-   * Checked over a bounded range because the Hijrah calendar does not span the
-   * checker's full default range.
    */
   @Test
   void ensuresRegionalIslamicHolidays() {
     assertFor(RUSSIA)
-      .hasIslamicHoliday("ID_AL_FITR").inSubdivision("ta").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").inSubdivision("ta").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR").inSubdivision("ba").validBetween(CHECK_FROM, CHECK_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").inSubdivision("ba").validBetween(CHECK_FROM, CHECK_TO)
+      .hasIslamicHoliday("ID_AL_FITR").inSubdivision("ta").and()
+      .hasIslamicHoliday("ID_UL_ADHA").inSubdivision("ta").and()
+      .hasIslamicHoliday("ID_AL_FITR").inSubdivision("ba").and()
+      .hasIslamicHoliday("ID_UL_ADHA").inSubdivision("ba")
       .check();
   }
 
