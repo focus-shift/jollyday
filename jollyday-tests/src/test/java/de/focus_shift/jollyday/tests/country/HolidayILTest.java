@@ -24,25 +24,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayILTest {
 
-  private static final Year YEAR_TO = Year.of(2173);
-
   private final HolidayManager holidayManager = HolidayManager.getInstance(ManagerParameters.create(ISRAEL));
 
   @Test
   void ensuresHolidays() {
     assertFor(ISRAEL)
-      .hasHebrewHoliday("ROSH_HASHANAH").validBetween(Year.of(1948), YEAR_TO).and()
-      .hasHebrewHoliday("ROSH_HASHANAH_2").validBetween(Year.of(1948), YEAR_TO).and()
-      .hasHebrewHoliday("YOM_KIPPUR").validBetween(Year.of(1948), YEAR_TO).and()
-      .hasHebrewHoliday("SUKKOT").validBetween(Year.of(1948), YEAR_TO).and()
-      .hasHebrewHoliday("SHEMINI_ATZERET").validBetween(Year.of(1948), YEAR_TO).and()
-      .hasHebrewHoliday("PESACH").validBetween(Year.of(1949), YEAR_TO).and()
-      .hasHebrewHoliday("PESACH_7").validBetween(Year.of(1949), YEAR_TO).and()
-      .hasHebrewHoliday("SHAVUOT").validBetween(Year.of(1949), YEAR_TO).and()
-      .hasHebrewHoliday("INDEPENDENCE_DAY").validBetween(Year.of(1949), YEAR_TO).and()
-      .hasHebrewHoliday("MEMORIAL_DAY", OBSERVANCE).validBetween(Year.of(1951), YEAR_TO).and()
-      .hasHebrewHoliday("HOLOCAUST_REMEMBRANCE_DAY", OBSERVANCE).validBetween(Year.of(1951), YEAR_TO).and()
-      .hasHebrewHoliday("TISHA_BAV", OBSERVANCE).validBetween(Year.of(1948), YEAR_TO)
+      .hasHebrewHoliday("ROSH_HASHANAH").validFrom(Year.of(1948)).and()
+      .hasHebrewHoliday("ROSH_HASHANAH_2").validFrom(Year.of(1948)).and()
+      .hasHebrewHoliday("YOM_KIPPUR").validFrom(Year.of(1948)).and()
+      .hasHebrewHoliday("SUKKOT").validFrom(Year.of(1948)).and()
+      .hasHebrewHoliday("SHEMINI_ATZERET").validFrom(Year.of(1948)).and()
+      .hasHebrewHoliday("PESACH").validFrom(Year.of(1949)).and()
+      .hasHebrewHoliday("PESACH_7").validFrom(Year.of(1949)).and()
+      .hasHebrewHoliday("SHAVUOT").validFrom(Year.of(1949)).and()
+      .hasHebrewHoliday("INDEPENDENCE_DAY").validFrom(Year.of(1949)).and()
+      .hasHebrewHoliday("MEMORIAL_DAY", OBSERVANCE).validFrom(Year.of(1951)).and()
+      .hasHebrewHoliday("HOLOCAUST_REMEMBRANCE_DAY", OBSERVANCE).validFrom(Year.of(1951)).and()
+      .hasHebrewHoliday("TISHA_BAV", OBSERVANCE).validFrom(Year.of(1948))
       .check();
   }
 
@@ -193,13 +191,13 @@ class HolidayILTest {
 
   @Test
   void ensuresTwelveHolidaysEachYear() {
-    IntStream.rangeClosed(1951, 2173).forEach(year ->
+    IntStream.rangeClosed(1951, 2500).forEach(year ->
       assertThat(holidayManager.getHolidays(Year.of(year))).as("holidays in %d", year).hasSize(12));
   }
 
   @Test
   void ensuresIndependenceDayMovesAwayFromShabbatAndSinceTwoThousandFourFromMonday() {
-    IntStream.rangeClosed(1949, 2173).forEach(year -> {
+    IntStream.rangeClosed(1949, 2500).forEach(year -> {
       final DayOfWeek weekday = dateOf("INDEPENDENCE_DAY", year).getDayOfWeek();
       assertThat(weekday).as("Independence Day %d", year).isNotIn(FRIDAY, SATURDAY);
       if (year >= 2004) {
@@ -216,13 +214,13 @@ class HolidayILTest {
 
   @Test
   void ensuresMemorialDayIsTheDayBeforeIndependenceDay() {
-    IntStream.rangeClosed(1951, 2173).forEach(year ->
+    IntStream.rangeClosed(1951, 2500).forEach(year ->
       assertThat(dateOf("MEMORIAL_DAY", year)).as("Memorial Day %d", year).isEqualTo(dateOf("INDEPENDENCE_DAY", year).minusDays(1)));
   }
 
   @Test
   void ensuresHolocaustRemembranceDayAndTishaBavStayOffShabbat() {
-    IntStream.rangeClosed(1951, 2173).forEach(year -> {
+    IntStream.rangeClosed(1951, 2500).forEach(year -> {
       assertThat(dateOf("HOLOCAUST_REMEMBRANCE_DAY", year).getDayOfWeek()).as("Holocaust Remembrance Day %d", year).isNotIn(FRIDAY, SATURDAY, SUNDAY);
       assertThat(dateOf("TISHA_BAV", year).getDayOfWeek()).as("Tisha B'Av %d", year).isNotEqualTo(SATURDAY);
     });
@@ -230,7 +228,7 @@ class HolidayILTest {
 
   @Test
   void ensuresRoshHashanahNeverFallsOnSundayWednesdayOrFriday() {
-    IntStream.rangeClosed(1948, 2173).forEach(year ->
+    IntStream.rangeClosed(1948, 2500).forEach(year ->
       assertThat(dateOf("ROSH_HASHANAH", year).getDayOfWeek()).as("Rosh Hashanah %d", year)
         .isIn(MONDAY, DayOfWeek.TUESDAY, THURSDAY, SATURDAY));
   }

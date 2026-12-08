@@ -27,9 +27,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayGDTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
@@ -37,20 +34,17 @@ class HolidayGDTest {
       // Bank Holidays Act, Chapter 25: falls on a Sunday -> observed the following Monday
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("INDEPENDENCE_DAY", FEBRUARY, 7)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       // Fixed to 1 August from 2025 onward; previously the first Monday in August (see ensuresFloatingHolidays)
       .hasFixedHoliday("EMANCIPATION_DAY", AUGUST, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(Year.of(2025), YEAR_TO)
+        .validFrom(Year.of(2025))
       .and()
       // Superseded by the fixed 1 August date from 2025 onward (above).
       .hasFixedWeekdayHoliday("EMANCIPATION_DAY", FIRST, MONDAY, AUGUST)
@@ -62,21 +56,18 @@ class HolidayGDTest {
       // Introduced 2023, commemorating the killing of PM Maurice Bishop on 19 October 1983
       .hasFixedHoliday("NATIONAL_HEROES_DAY", OCTOBER, 19)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(Year.of(2023), YEAR_TO)
-        .notValidBetween(YEAR_FROM, Year.of(2022))
+        .validFrom(Year.of(2023))
+        .notValidBetween(Year.of(1900), Year.of(2022))
       .and()
       .hasFixedHoliday("THANKSGIVING", OCTOBER, 25)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       // Christmas on a Sunday: Monday is Boxing Day, so Tuesday 27 December is the Bank Holiday
       .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SUNDAY, TUESDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("BOXING_DAY", DECEMBER, 26)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       // one-off Bank Holidays by proclamation
       .hasFixedHoliday("BANK_HOLIDAY", JUNE, 24)
@@ -89,10 +80,10 @@ class HolidayGDTest {
         .notValidBetween(Year.of(2022), Year.of(2022))
         .notValidBetween(Year.of(2024), Year.of(2024))
       .and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("WHIT_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("CORPUS_CHRISTI").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("WHIT_MONDAY").and()
+      .hasChristianHoliday("CORPUS_CHRISTI").and()
       // Spicemas: modeled as two full-day holidays, matching how it's actually observed.
       .hasFixedWeekdayHoliday("CARNIVAL_MONDAY", SECOND, MONDAY, AUGUST).and()
       .hasRelativeToWeekdayInMonthHoliday("CARNIVAL_TUESDAY", TUESDAY, AFTER, SECOND, MONDAY, AUGUST)

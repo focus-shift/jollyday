@@ -35,9 +35,6 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 class HolidaySGTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void testManagerSGInterval() {
     assertDoesNotThrow(() -> {
@@ -87,7 +84,6 @@ class HolidaySGTest {
     assertFor(SINGAPORE)
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
       // CHINESE_NEW_YEAR: two consecutive fixed dates per year, hardcoded per year since the lunar-calendar date shifts
@@ -124,7 +120,6 @@ class HolidaySGTest {
 
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
       // VESAK_DAY: full moon of the 4th lunar month, hardcoded per year
@@ -148,7 +143,6 @@ class HolidaySGTest {
 
       .hasFixedHoliday("NATIONAL_DAY", AUGUST, 9)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
       .hasFixedHoliday("POLLING_DAY", SEPTEMBER, 11).validBetween(Year.of(2015), Year.of(2015)).and()
@@ -175,20 +169,14 @@ class HolidaySGTest {
 
       .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
-      .hasChristianHoliday("GOOD_FRIDAY")
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
 
       // HARI_RAYA_PUASA/HARI_RAYA_HAJI: descriptionPropertiesKey is overridden to a plain name in the XML,
       // regardless of which IslamicHoliday type (ID_AL_FITR/_2, ID_UL_ADHA/_2) applies in a given validity window
-      .hasIslamicHoliday("HARI_RAYA_PUASA", true)
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
+      .hasIslamicHoliday("HARI_RAYA_PUASA", true).and()
       .hasIslamicHoliday("HARI_RAYA_HAJI", true)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .check();
   }
 }

@@ -15,28 +15,25 @@ import static java.time.Month.NOVEMBER;
 
 class HolidayGPTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(GUADELOUPE)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("VICTORY_DAY", MAY, 8).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ABOLITION_OF_SLAVERY", MAY, 27).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("NATIONAL_DAY", JULY, 14).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ARMISTICE", NOVEMBER, 11).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("VICTORY_DAY", MAY, 8).and()
+      .hasFixedHoliday("ABOLITION_OF_SLAVERY", MAY, 27).and()
+      .hasFixedHoliday("NATIONAL_DAY", JULY, 14).and()
+      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).and()
+      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).and()
+      .hasFixedHoliday("ARMISTICE", NOVEMBER, 11).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY").and()
       // Whit Monday was not a day off from 2004 to 2007 (Journée de solidarité)
       .hasChristianHoliday("WHIT_MONDAY")
-        .validBetween(YEAR_FROM, Year.of(2003))
+        .validTo(Year.of(2003))
         .notValidBetween(Year.of(2004), Year.of(2007))
-        .validBetween(Year.of(2008), YEAR_TO)
+        .validFrom(Year.of(2008))
       .check();
   }
 }

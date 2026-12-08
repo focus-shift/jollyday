@@ -15,37 +15,34 @@ import static java.time.Month.NOVEMBER;
 
 class HolidayMFTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(SAINT_MARTIN)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("VICTORY_DAY", MAY, 8).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("VICTORY_DAY", MAY, 8).and()
       // Code du travail Art. L3422-2 designates 27 May, inherited from Guadeloupe; superseded
       // in practice by an interministerial circular of 4 May 2018 which authorized 28 May instead
       .hasFixedHoliday("ABOLITION_OF_SLAVERY", MAY, 27)
-        .validBetween(YEAR_FROM, Year.of(2017))
-        .notValidBetween(Year.of(2018), YEAR_TO)
+        .validTo(Year.of(2017))
+        .notValidBetween(Year.of(2018), Year.of(2500))
       .and()
       .hasFixedHoliday("ABOLITION_OF_SLAVERY", MAY, 28)
-        .notValidBetween(YEAR_FROM, Year.of(2017))
-        .validBetween(Year.of(2018), YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(2017))
+        .validFrom(Year.of(2018))
       .and()
-      .hasFixedHoliday("NATIONAL_DAY", JULY, 14).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ARMISTICE", NOVEMBER, 11).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NATIONAL_DAY", JULY, 14).and()
+      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).and()
+      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).and()
+      .hasFixedHoliday("ARMISTICE", NOVEMBER, 11).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY").and()
       // Whit Monday was not a day off from 2004 to 2007 (Journée de solidarité)
       .hasChristianHoliday("WHIT_MONDAY")
-        .validBetween(YEAR_FROM, Year.of(2003))
+        .validTo(Year.of(2003))
         .notValidBetween(Year.of(2004), Year.of(2007))
-        .validBetween(Year.of(2008), YEAR_TO)
+        .validFrom(Year.of(2008))
       .check();
   }
 }

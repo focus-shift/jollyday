@@ -17,36 +17,33 @@ import static java.time.Month.NOVEMBER;
 
 class HolidayPFTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(FRENCH_POLYNESIA)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("GOSPEL_DAY", MARCH, 5).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("VICTORY_DAY", MAY, 8).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("GOSPEL_DAY", MARCH, 5).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("VICTORY_DAY", MAY, 8).and()
       // Fête de l'autonomie: instituted in 1985, repealed from 2026 by Loi du Pays n° 2025-12
       .hasFixedHoliday("AUTONOMY_DAY", JUNE, 29)
-        .notValidBetween(YEAR_FROM, Year.of(1984))
+        .notValidBetween(Year.of(1900), Year.of(1984))
         .validBetween(Year.of(1985), Year.of(2025))
-        .notValidBetween(Year.of(2026), YEAR_TO)
+        .notValidBetween(Year.of(2026), Year.of(2500))
       .and()
-      .hasFixedHoliday("NATIONAL_DAY", JULY, 14).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ARMISTICE", NOVEMBER, 11).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NATIONAL_DAY", JULY, 14).and()
+      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).and()
+      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).and()
+      .hasFixedHoliday("ARMISTICE", NOVEMBER, 11).and()
       // Matari'i: replaces AUTONOMY_DAY as jour férié from 2026 by Loi du Pays n° 2025-12
       .hasFixedHoliday("MATARII", NOVEMBER, 20)
-        .notValidBetween(YEAR_FROM, Year.of(2025))
-        .validBetween(Year.of(2026), YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(2025))
+        .validFrom(Year.of(2026))
       .and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("WHIT_MONDAY").validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY").and()
+      .hasChristianHoliday("WHIT_MONDAY")
       .check();
   }
 }

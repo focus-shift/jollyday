@@ -15,29 +15,26 @@ import static java.time.Month.NOVEMBER;
 
 class HolidayGATest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
     assertFor(GABON)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("WOMENS_DAY", APRIL, 17).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 16).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 17).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("WOMENS_DAY", APRIL, 17).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("ASSUMPTION_MARY", AUGUST, 15).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 16).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 17).and()
       .hasFixedHoliday("LIBERATION", AUGUST, 30)
-        .notValidBetween(YEAR_FROM, Year.of(2023))
-        .validBetween(Year.of(2024), YEAR_TO).and()
-      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("WHIT_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(2023))
+        .validFrom(Year.of(2024)).and()
+      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY").and()
+      .hasChristianHoliday("WHIT_MONDAY").and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_UL_ADHA")
       .check();
   }
 }

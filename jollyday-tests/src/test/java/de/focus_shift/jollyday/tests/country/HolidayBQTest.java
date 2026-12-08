@@ -24,48 +24,41 @@ import static java.time.Month.SEPTEMBER;
 
 class HolidayBQTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(BONAIRE_SINT_EUSTATIUS_AND_SABA)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
       // Dutch royal tradition: moves backward to the preceding Saturday, not forward
       .hasFixedHoliday("KINGS_DAY", APRIL, 27)
         .canBeMovedFrom(SUNDAY, PREVIOUS, SATURDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("SECOND_CHRISTMAS_DAY", DECEMBER, 26).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasFixedHoliday("SECOND_CHRISTMAS_DAY", DECEMBER, 26).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY").and()
       // Whit Monday is explicitly NOT a recognized public holiday in the Caribbean Netherlands
-      .hasChristianHoliday("PENTECOST").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasChristianHoliday("PENTECOST").and()
 
       /* Bonaire */
       // Regeling feestdagen ambtenaren BES, Art. 1
       .hasFixedHoliday("RINCON_DAY", APRIL, 30)
         .inSubdivision("bo")
-        .notValidBetween(YEAR_FROM, Year.of(2019))
-        .validBetween(Year.of(2020), YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(2019))
+        .validFrom(Year.of(2020))
       .and()
       .hasFixedHoliday("BONAIRE_DAY", SEPTEMBER, 6)
         .inSubdivision("bo")
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
       /* Sint Eustatius */
       .hasFixedHoliday("EMANCIPATION_DAY", JULY, 1)
         .inSubdivision("se")
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("STATIA_DAY", NOVEMBER, 16)
         .inSubdivision("se")
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
       /* Saba */
@@ -74,26 +67,26 @@ class HolidayBQTest {
       // taken from sabagov.nl; up to 2023 the earlier last-Monday-of-July rule is kept.
       .hasFixedWeekdayHoliday("CARNIVAL_MONDAY", LAST, MONDAY, JULY)
         .inSubdivision("sa")
-        .validBetween(YEAR_FROM, Year.of(2023))
-        .notValidBetween(Year.of(2024), YEAR_TO)
+        .validTo(Year.of(2023))
+        .notValidBetween(Year.of(2024), Year.of(2500))
       .and()
       .hasFixedHoliday("CARNIVAL_MONDAY", JULY, 22)
         .inSubdivision("sa")
-        .notValidBetween(YEAR_FROM, Year.of(2023))
+        .notValidBetween(Year.of(1900), Year.of(2023))
         .validBetween(Year.of(2024), Year.of(2024))
-        .notValidBetween(Year.of(2025), YEAR_TO)
+        .notValidBetween(Year.of(2025), Year.of(2500))
       .and()
       .hasFixedHoliday("CARNIVAL_MONDAY", AUGUST, 4)
         .inSubdivision("sa")
-        .notValidBetween(YEAR_FROM, Year.of(2024))
+        .notValidBetween(Year.of(1900), Year.of(2024))
         .validBetween(Year.of(2025), Year.of(2025))
-        .notValidBetween(Year.of(2026), YEAR_TO)
+        .notValidBetween(Year.of(2026), Year.of(2500))
       .and()
       .hasFixedHoliday("CARNIVAL_MONDAY", AUGUST, 3)
         .inSubdivision("sa")
-        .notValidBetween(YEAR_FROM, Year.of(2025))
+        .notValidBetween(Year.of(1900), Year.of(2025))
         .validBetween(Year.of(2026), Year.of(2026))
-        .notValidBetween(Year.of(2027), YEAR_TO)
+        .notValidBetween(Year.of(2027), Year.of(2500))
       .and()
       // "de eerste vrijdag van december" (Regeling feestdagen ambtenaren BES, Art. 3) - a floating
       // first-Friday-of-December rule, NOT the fixed 6 December date that Wikipedia's "Public

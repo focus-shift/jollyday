@@ -30,17 +30,14 @@ import static org.assertj.core.api.Assertions.tuple;
 
 class HolidayMUTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
     assertFor(MAURITIUS)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).validBetween(Year.of(2023), Year.of(2023)).and()
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).validBetween(YEAR_FROM, Year.of(2026)).validBetween(Year.of(2023), Year.of(2023)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(Year.of(1900), Year.of(2500)).validBetween(Year.of(2023), Year.of(2023)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).validTo(Year.of(2026)).validBetween(Year.of(2023), Year.of(2023)).and()
       // Public Holidays Act, s. 3(3) (Act No. 13 of 2026, in force 13 August 2026): Sunday holiday -> following Monday
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).validBetween(Year.of(2027), YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).validFrom(Year.of(2027)).canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("PUBLIC_HOLIDAY", JANUARY, 3).validBetween(Year.of(2023), Year.of(2023)).and()
 
       // CHINESE_SPRING_FESTIVAL: lunar-calendar date, hardcoded per year
@@ -77,8 +74,8 @@ class HolidayMUTest {
       .hasFixedHoliday("THAIPOOSAM_CAVEDEE", FEBRUARY, 1).validBetween(Year.of(2026), Year.of(2026)).and()
       .hasFixedHoliday("THAIPOOSAM_CAVEDEE", JANUARY, 22).validBetween(Year.of(2027), Year.of(2027)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
-      .hasFixedHoliday("ABOLITION_OF_SLAVERY", FEBRUARY, 1).validBetween(YEAR_FROM, Year.of(2026)).and()
-      .hasFixedHoliday("ABOLITION_OF_SLAVERY", FEBRUARY, 1).validBetween(Year.of(2027), YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("ABOLITION_OF_SLAVERY", FEBRUARY, 1).validTo(Year.of(2026)).and()
+      .hasFixedHoliday("ABOLITION_OF_SLAVERY", FEBRUARY, 1).validFrom(Year.of(2027)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
       // MAHA_SHIVRATREE: lunar-calendar date, hardcoded per year
       .hasFixedHoliday("MAHA_SHIVRATREE", MARCH, 10).validBetween(Year.of(2013), Year.of(2013)).and()
@@ -99,7 +96,7 @@ class HolidayMUTest {
 
       .hasFixedHoliday("NATIONAL_DAY", MARCH, 12).validTo(Year.of(2016)).and()
       .hasFixedHoliday("INDEPENDENCE_AND_REPUBLIC_DAY", MARCH, 12).validBetween(Year.of(2017), Year.of(2026)).and()
-      .hasFixedHoliday("INDEPENDENCE_AND_REPUBLIC_DAY", MARCH, 12).validBetween(Year.of(2027), YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("INDEPENDENCE_AND_REPUBLIC_DAY", MARCH, 12).validFrom(Year.of(2027)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
       // UGAADI: lunar-calendar date, hardcoded per year
       .hasFixedHoliday("UGAADI", APRIL, 11).validBetween(Year.of(2013), Year.of(2013)).and()
@@ -118,17 +115,17 @@ class HolidayMUTest {
       .hasFixedHoliday("UGAADI", MARCH, 19).validBetween(Year.of(2026), Year.of(2026)).and()
       .hasFixedHoliday("UGAADI", APRIL, 7).validBetween(Year.of(2027), Year.of(2027)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, Year.of(2026)).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(Year.of(2027), YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validTo(Year.of(2026)).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validFrom(Year.of(2027)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
       // ASSUMPTION_BLESSED_VIRGIN_MARY only occurs every even year
       .hasFixedHoliday("ASSUMPTION_BLESSED_VIRGIN_MARY", AUGUST, 15)
         .every(EVEN_YEARS)
-        .validBetween(YEAR_FROM, Year.of(2025))
+        .validTo(Year.of(2025))
       .and()
       .hasFixedHoliday("ASSUMPTION_BLESSED_VIRGIN_MARY", AUGUST, 15)
         .every(EVEN_YEARS)
-        .validBetween(Year.of(2026), YEAR_TO)
+        .validFrom(Year.of(2026))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
 
@@ -169,21 +166,19 @@ class HolidayMUTest {
       // ALL_SAINTS only occurs every odd year
       .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1)
         .every(ODD_YEARS)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
 
-      .hasFixedHoliday("ARRIVAL_OF_INDENTURED_LABORERS", NOVEMBER, 2).validBetween(YEAR_FROM, Year.of(2025)).validBetween(Year.of(2022), Year.of(2022)).and()
-      .hasFixedHoliday("ARRIVAL_OF_INDENTURED_LABORERS", NOVEMBER, 2).validBetween(Year.of(2026), YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("ARRIVAL_OF_INDENTURED_LABORERS", NOVEMBER, 2).validTo(Year.of(2025)).validBetween(Year.of(2022), Year.of(2022)).and()
+      .hasFixedHoliday("ARRIVAL_OF_INDENTURED_LABORERS", NOVEMBER, 2).validFrom(Year.of(2026)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, Year.of(2025)).validBetween(Year.of(2022), Year.of(2022)).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(Year.of(2026), YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validTo(Year.of(2025)).validBetween(Year.of(2022), Year.of(2022)).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validFrom(Year.of(2026)).canBeMovedFrom(SUNDAY, MONDAY).and()
 
       // ID_AL_FITR: 5 overlapping Fixed-weekday/cycle entries in the XML (some typed ID_AL_FITR, some
       // ID_AL_FITR_2, an artifact of a historical day-shift quirk), but they collectively tile every
       // single year from 1900 onward with no gaps, so the observable behaviour is simply "every year"
       // (verified against the real HolidayManager output, not just derived from the XML by hand).
       .hasIslamicHoliday("ID_AL_FITR")
-        .validBetween(YEAR_FROM, YEAR_TO)
       .check();
   }
 

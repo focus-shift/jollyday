@@ -29,52 +29,49 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayAZTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(AZERBAIJAN)
       // New Year's Day (2 days)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).and()
       // Martyrs' Day - Black January 1990
-      .hasFixedHoliday("MARTYRS_DAY", JANUARY, 20).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("MARTYRS_DAY", JANUARY, 20).and()
       // Women's Day
-      .hasFixedHoliday("INTERNATIONAL_WOMAN", MARCH, 8).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("INTERNATIONAL_WOMAN", MARCH, 8).and()
       // Nowruz: two days until 2006, five days since 2007
-      .hasFixedHoliday("NOWRUZ", MARCH, 20).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("NOWRUZ", MARCH, 21).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("NOWRUZ", MARCH, 22).validBetween(Year.of(2007), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2006)).and()
-      .hasFixedHoliday("NOWRUZ", MARCH, 23).validBetween(Year.of(2007), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2006)).and()
-      .hasFixedHoliday("NOWRUZ", MARCH, 24).validBetween(Year.of(2007), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2006)).and()
+      .hasFixedHoliday("NOWRUZ", MARCH, 20).and()
+      .hasFixedHoliday("NOWRUZ", MARCH, 21).and()
+      .hasFixedHoliday("NOWRUZ", MARCH, 22).validFrom(Year.of(2007)).notValidBetween(Year.of(1900), Year.of(2006)).and()
+      .hasFixedHoliday("NOWRUZ", MARCH, 23).validFrom(Year.of(2007)).notValidBetween(Year.of(1900), Year.of(2006)).and()
+      .hasFixedHoliday("NOWRUZ", MARCH, 24).validFrom(Year.of(2007)).notValidBetween(Year.of(1900), Year.of(2006)).and()
       // Victory Day over Fascism
-      .hasFixedHoliday("DAY_OF_VICTORY_OVER_FASCISM", MAY, 9).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("DAY_OF_VICTORY_OVER_FASCISM", MAY, 9).and()
       // Independence Day
-      .hasFixedHoliday("INDEPENDENCE_DAY", MAY, 28).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", MAY, 28).and()
       // National Salvation Day
-      .hasFixedHoliday("NATIONAL_SALVATION_DAY", JUNE, 15).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NATIONAL_SALVATION_DAY", JUNE, 15).and()
       // Azerbaijan Armed Forces Day
-      .hasFixedHoliday("ARMED_FORCES_DAY", JUNE, 26).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("ARMED_FORCES_DAY", JUNE, 26).and()
       // Non-working days under the Labour Code of 1999 until 2006
       .hasFixedHoliday("RESTORATION_OF_INDEPENDENCE", OCTOBER, 18).validBetween(Year.of(1999), Year.of(2006))
-        .notValidBetween(YEAR_FROM, Year.of(1998)).notValidBetween(Year.of(2007), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1998)).notValidBetween(Year.of(2007), Year.of(2500)).and()
       .hasFixedHoliday("CONSTITUTION_DAY", NOVEMBER, 12).validBetween(Year.of(1999), Year.of(2006))
-        .notValidBetween(YEAR_FROM, Year.of(1998)).notValidBetween(Year.of(2007), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1998)).notValidBetween(Year.of(2007), Year.of(2500)).and()
       .hasFixedHoliday("NATIONAL_REVIVAL_DAY", NOVEMBER, 17).validBetween(Year.of(1999), Year.of(2006))
-        .notValidBetween(YEAR_FROM, Year.of(1998)).notValidBetween(Year.of(2007), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1998)).notValidBetween(Year.of(2007), Year.of(2500)).and()
       // Victory Day (2020 Nagorno-Karabakh war)
-      .hasFixedHoliday("VICTORY_DAY", NOVEMBER, 8).validBetween(Year.of(2021), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2020)).and()
+      .hasFixedHoliday("VICTORY_DAY", NOVEMBER, 8).validFrom(Year.of(2021)).notValidBetween(Year.of(1900), Year.of(2020)).and()
       // State Flag Day
-      .hasFixedHoliday("STATE_FLAG_DAY", NOVEMBER, 9).validBetween(Year.of(2010), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2009)).and()
+      .hasFixedHoliday("STATE_FLAG_DAY", NOVEMBER, 9).validFrom(Year.of(2010)).notValidBetween(Year.of(1900), Year.of(2009)).and()
       // International Solidarity Day of Azerbaijanis
-      .hasFixedHoliday("INTERNATIONAL_SOLIDARITY_DAY", DECEMBER, 31).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("INTERNATIONAL_SOLIDARITY_DAY", DECEMBER, 31).and()
       // Eid al-Fitr (2 days)
-      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR_2").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_AL_FITR_2").and()
       // Eid al-Adha: one day until 2006, two days since 2007
-      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA_2").validBetween(Year.of(2007), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2006))
+      .hasIslamicHoliday("ID_UL_ADHA").and()
+      .hasIslamicHoliday("ID_UL_ADHA_2").validFrom(Year.of(2007)).notValidBetween(Year.of(1900), Year.of(2006))
       .check();
   }
 

@@ -30,25 +30,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidaySBTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(SOLOMON_ISLANDS)
       // National public holidays
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", JULY, 7).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("INDEPENDENCE_DAY", JULY, 7)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("NATIONAL_DAY_OF_THANKSGIVING", DECEMBER, 26).validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("NATIONAL_DAY_OF_THANKSGIVING", DECEMBER, 26)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_SATURDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("WHIT_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_SATURDAY").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("WHIT_MONDAY").and()
       .hasRelativeToWeekdayInMonthHoliday("QUEENS_BIRTHDAY", FRIDAY, BEFORE, SECOND, SATURDAY, JUNE).validTo(Year.of(2022)).and()
       .hasRelativeToWeekdayInMonthHoliday("KINGS_BIRTHDAY", FRIDAY, BEFORE, THIRD, SATURDAY, JUNE).validFrom(Year.of(2023)).and()
       // Provincial Province Days (Saturday -> preceding Friday, Sunday -> following Monday)

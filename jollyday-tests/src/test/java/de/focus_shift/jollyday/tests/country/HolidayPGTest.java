@@ -26,24 +26,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayPGTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(PAPUA_NEW_GUINEA)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("SOMARE_REMEMBRANCE_DAY", FEBRUARY, 26).validFrom(Year.of(2022)).and()
       .hasFixedHoliday("KINGS_BIRTHDAY", JUNE, 17).validFrom(Year.of(2026)).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("REMEMBRANCE", JULY, 23).validBetween(YEAR_FROM, YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("REPENTANCE_DAY", AUGUST, 26).validBetween(YEAR_FROM, YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", SEPTEMBER, 16).validBetween(YEAR_FROM, YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).canBeMovedFrom(SUNDAY, TUESDAY).and()
-      .hasFixedHoliday("BOXING_DAY", DECEMBER, 26).validBetween(YEAR_FROM, YEAR_TO).canBeMovedFrom(SUNDAY, MONDAY).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_SATURDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("REMEMBRANCE", JULY, 23).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("REPENTANCE_DAY", AUGUST, 26).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", SEPTEMBER, 16).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).canBeMovedFrom(SUNDAY, TUESDAY).and()
+      .hasFixedHoliday("BOXING_DAY", DECEMBER, 26).canBeMovedFrom(SUNDAY, MONDAY).and()
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_SATURDAY").and()
+      .hasChristianHoliday("EASTER").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
       .hasFixedWeekdayHoliday("QUEENS_BIRTHDAY", SECOND, MONDAY, JUNE).validTo(Year.of(2022)).and()
       .hasFixedWeekdayHoliday("KINGS_BIRTHDAY", SECOND, MONDAY, JUNE).validBetween(Year.of(2023), Year.of(2025))
       .check();

@@ -18,57 +18,40 @@ import static java.time.Month.OCTOBER;
 
 class HolidayALTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
     assertFor(ALBANIA)
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
-        .validBetween(YEAR_FROM, YEAR_TO)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
-        .validBetween(YEAR_FROM, YEAR_TO)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 2)
-        .validBetween(YEAR_FROM, YEAR_TO)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("SPRING_DAY", MARCH, 14)
-        .validBetween(Year.of(2004), YEAR_TO)
+        .validFrom(Year.of(2004))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
-        .validBetween(YEAR_FROM, YEAR_TO)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("MOTHER_TERESA", OCTOBER, 19)
-        .validBetween(Year.of(2003), YEAR_TO)
+        .validFrom(Year.of(2003))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", NOVEMBER, 28)
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasFixedHoliday("LIBERATION", NOVEMBER, 29)
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasChristianHoliday("EASTER")
-        .validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY")
-        .validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA")
-        .validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", NOVEMBER, 28).and()
+      .hasFixedHoliday("LIBERATION", NOVEMBER, 29).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("EASTER").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasIslamicHoliday("ID_UL_ADHA").and()
       .hasIslamicHoliday("ID_AL_FITR")
-        .validBetween(YEAR_FROM, YEAR_TO)
       .check();
   }
 }

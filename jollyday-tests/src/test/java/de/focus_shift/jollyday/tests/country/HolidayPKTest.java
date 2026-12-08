@@ -22,9 +22,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayPKTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   private static final String FITR = "islamic.ID_AL_FITR";
   private static final String ADHA = "islamic.ID_UL_ADHA";
   private static final String ASHURA = "islamic.ASCHURA";
@@ -33,20 +30,20 @@ class HolidayPKTest {
   @Test
   void ensuresHolidays() {
     assertFor(PAKISTAN)
-      .hasFixedHoliday("KASHMIR_DAY", FEBRUARY, 5).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("PAKISTAN_DAY", MARCH, 23).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("KASHMIR_DAY", FEBRUARY, 5).and()
+      .hasFixedHoliday("PAKISTAN_DAY", MARCH, 23).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
       .hasFixedHoliday("YEOM_E_TAKBEER", MAY, 28)
-        .notValidBetween(YEAR_FROM, Year.of(2023))
-        .validBetween(Year.of(2024), YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(2023))
+        .validFrom(Year.of(2024))
       .and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 14).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("IQBAL_DAY", NOVEMBER, 9).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("QUAID_E_AZAM_DAY", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ASCHURA").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("MAWLID_AN_NABI").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO)
+      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 14).and()
+      .hasFixedHoliday("IQBAL_DAY", NOVEMBER, 9).and()
+      .hasFixedHoliday("QUAID_E_AZAM_DAY", DECEMBER, 25).and()
+      .hasIslamicHoliday("ASCHURA").and()
+      .hasIslamicHoliday("MAWLID_AN_NABI").and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_UL_ADHA")
       .check();
   }
 

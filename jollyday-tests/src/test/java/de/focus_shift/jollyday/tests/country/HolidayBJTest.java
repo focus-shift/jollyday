@@ -34,53 +34,50 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class HolidayBJTest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
     assertFor(BENIN)
       // Legal holidays (Law 90-019, art. 1)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("NATIONAL_DAY", AUGUST, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ASSUMPTION_DAY", AUGUST, 15).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("ASCENSION_DAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("WHIT_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasIslamicHoliday("MAWLID_AN_NABI").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
+      .hasFixedHoliday("NATIONAL_DAY", AUGUST, 1).and()
+      .hasFixedHoliday("ASSUMPTION_DAY", AUGUST, 15).and()
+      .hasFixedHoliday("ALL_SAINTS", NOVEMBER, 1).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("ASCENSION_DAY").and()
+      .hasChristianHoliday("WHIT_MONDAY").and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_UL_ADHA").and()
+      .hasIslamicHoliday("MAWLID_AN_NABI").and()
       // Vodoun Festival: 10 January from 1998 (Law 97-031), then the second Friday of January
       // and the Thursday before it from 2025 (Law 2024-32, art. 3)
       .hasFixedHoliday("VODOUN_FESTIVAL", JANUARY, 10)
-        .notValidBetween(YEAR_FROM, Year.of(1997))
+        .notValidBetween(Year.of(1900), Year.of(1997))
         .validBetween(Year.of(1998), Year.of(2024)).and()
       .hasFixedWeekdayHoliday("VODOUN_FESTIVAL", SECOND, FRIDAY, JANUARY)
-        .notValidBetween(YEAR_FROM, Year.of(1997))
-        .validBetween(Year.of(2025), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1997))
+        .validFrom(Year.of(2025)).and()
       .hasRelativeToWeekdayInMonthHoliday("VODOUN_FESTIVAL", THURSDAY, BEFORE, SECOND, FRIDAY, JANUARY)
-        .notValidBetween(YEAR_FROM, Year.of(1997))
-        .validBetween(Year.of(2025), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1997))
+        .validFrom(Year.of(2025)).and()
       // National Days (Law 90-019, art. 3) are working days
       .hasFixedHoliday("REMEMBRANCE", JANUARY, 16, OBSERVANCE)
-        .notValidBetween(YEAR_FROM, Year.of(1989))
-        .validBetween(Year.of(1990), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1989))
+        .validFrom(Year.of(1990)).and()
       .hasFixedHoliday("PEOPLES_SOVEREIGNTY_DAY", FEBRUARY, 28, OBSERVANCE)
-        .notValidBetween(YEAR_FROM, Year.of(1989))
-        .validBetween(Year.of(1990), YEAR_TO).and()
+        .notValidBetween(Year.of(1900), Year.of(1989))
+        .validFrom(Year.of(1990)).and()
       .hasFixedHoliday("WOMENS_DAY", MARCH, 8, OBSERVANCE)
-        .notValidBetween(YEAR_FROM, Year.of(1989))
-        .validBetween(Year.of(1990), YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(1989))
+        .validFrom(Year.of(1990))
       .check();
   }
 
   @Test
   void ensuresThatDaysNotListedByLaw90019AreNoHolidays() {
     final HolidayManager holidayManager = HolidayManager.getInstance(create(BENIN));
-    for (int year = YEAR_FROM.getValue(); year <= YEAR_TO.getValue(); year++) {
+    for (int year = 1900; year <= 2500; year++) {
       final Set<Holiday> holidays = holidayManager.getHolidays(Year.of(year));
       assertThat(holidays)
         .extracting(Holiday::getPropertiesKey)

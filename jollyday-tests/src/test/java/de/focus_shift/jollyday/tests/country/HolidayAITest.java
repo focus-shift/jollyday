@@ -28,9 +28,6 @@ import static java.time.Year.of;
 
 class HolidayAITest {
 
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
@@ -39,22 +36,19 @@ class HolidayAITest {
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("JAMES_RONALD_WEBSTER_DAY", MARCH, 2)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(Year.of(2010), YEAR_TO)
+        .validFrom(Year.of(2010))
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("ANGUILLA_DAY", MAY, 30)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       // 2022 Platinum Jubilee one-off; 2026 breaks the "third Monday" pattern; no formula could be
       // confirmed for 2023 (per the official circular) or 2027 onward, so both are left unmodeled
@@ -77,28 +71,26 @@ class HolidayAITest {
       .hasFixedHoliday("NATIONAL_HEROES_AND_HEROINES_DAY", DECEMBER, 19)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, PREVIOUS, FRIDAY)
-        .validBetween(Year.of(2011), YEAR_TO)
-        .notValidBetween(YEAR_FROM, Year.of(2010))
+        .validFrom(Year.of(2011))
+        .notValidBetween(Year.of(1900), Year.of(2010))
       .and()
       .hasFixedHoliday("SEPARATION", DECEMBER, 19)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, PREVIOUS, FRIDAY)
-        .validBetween(YEAR_FROM, Year.of(2010))
-        .notValidBetween(Year.of(2011), YEAR_TO)
+        .validTo(Year.of(2010))
+        .notValidBetween(Year.of(2011), Year.of(2500))
       .and()
       .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, TUESDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
       .hasFixedHoliday("BOXING_DAY", DECEMBER, 26)
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, TUESDAY)
-        .validBetween(YEAR_FROM, YEAR_TO)
       .and()
-      .hasChristianHoliday("GOOD_FRIDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("EASTER_MONDAY").validBetween(YEAR_FROM, YEAR_TO).and()
-      .hasChristianHoliday("WHIT_MONDAY").validBetween(YEAR_FROM, YEAR_TO)
+      .hasChristianHoliday("GOOD_FRIDAY").and()
+      .hasChristianHoliday("EASTER_MONDAY").and()
+      .hasChristianHoliday("WHIT_MONDAY")
       .check();
   }
 }

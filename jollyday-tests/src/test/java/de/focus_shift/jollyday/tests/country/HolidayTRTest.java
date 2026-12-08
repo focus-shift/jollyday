@@ -23,60 +23,40 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayTRTest {
 
-  // Java's HijrahChronology (Umm al-Qura) only covers roughly 1882-2174, so Islamic holidays
-  // are asserted within this window.
-  private static final Year YEAR_FROM = Year.of(1900);
-  private static final Year YEAR_TO = Year.of(2173);
-
   @Test
   void ensuresHolidays() {
 
     assertFor(TURKEY)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasFixedHoliday("TURKEY_CHILDRENS_DAY", APRIL, 23)
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
+      .hasFixedHoliday("TURKEY_CHILDRENS_DAY", APRIL, 23).and()
       .hasFixedHoliday("SPRING_DAY", MAY, 1)
         .validBetween(Year.of(1936), Year.of(1980))
-        .notValidBetween(YEAR_FROM, Year.of(1935))
-        .notValidBetween(Year.of(1981), YEAR_TO)
+        .notValidBetween(Year.of(1900), Year.of(1935))
+        .notValidBetween(Year.of(1981), Year.of(2500))
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
-        .validBetween(Year.of(2009), YEAR_TO)
-        .notValidBetween(YEAR_FROM, Year.of(2008))
+        .validFrom(Year.of(2009))
+        .notValidBetween(Year.of(1900), Year.of(2008))
       .and()
       .hasFixedHoliday("TURKEY_COMMEMORATION_OF_ATATURK", MAY, 19)
-        .validBetween(Year.of(2004), YEAR_TO)
+        .validFrom(Year.of(2004))
       .and()
       .hasFixedHoliday("TURKEY_DEMOCRATIC_UNITY_DAY", JULY, 15)
-        .validBetween(Year.of(2017), YEAR_TO)
-        .notValidBetween(YEAR_FROM, Year.of(2016))
+        .validFrom(Year.of(2017))
+        .notValidBetween(Year.of(1900), Year.of(2016))
       .and()
       .hasFixedHoliday("TURKEY_VICTORY_DAY", AUGUST, 30)
-        .validBetween(Year.of(2003), YEAR_TO)
+        .validFrom(Year.of(2003))
       .and()
       .hasFixedHoliday("TURKEY_REPUBLIC_DAY", OCTOBER, 29)
-        .validBetween(Year.of(2003), YEAR_TO)
+        .validFrom(Year.of(2003))
       .and()
-      .hasIslamicHoliday("ID_AL_FITR")
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasIslamicHoliday("ID_AL_FITR_2")
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasIslamicHoliday("ID_AL_FITR_3")
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasIslamicHoliday("ID_UL_ADHA")
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
-      .hasIslamicHoliday("ID_UL_ADHA_2")
-        .validBetween(YEAR_FROM, YEAR_TO)
-      .and()
+      .hasIslamicHoliday("ID_AL_FITR").and()
+      .hasIslamicHoliday("ID_AL_FITR_2").and()
+      .hasIslamicHoliday("ID_AL_FITR_3").and()
+      .hasIslamicHoliday("ID_UL_ADHA").and()
+      .hasIslamicHoliday("ID_UL_ADHA_2").and()
       .hasIslamicHoliday("ID_UL_ADHA_3")
-        .validBetween(YEAR_FROM, YEAR_TO)
       .check();
   }
 
