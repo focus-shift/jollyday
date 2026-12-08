@@ -6,6 +6,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.Properties;
+import java.util.TreeMap;
 
 public abstract class BaseManagerParameter implements ManagerParameter {
 
@@ -26,6 +27,15 @@ public abstract class BaseManagerParameter implements ManagerParameter {
       this.properties.putAll(properties);
       this.properties.putAll(currentProperties);
     }
+  }
+
+  /**
+   * The properties in a stable order, so that managers created with different properties are cached separately.
+   *
+   * @return the sorted properties as string
+   */
+  protected @NonNull String propertiesCacheKey() {
+    return new TreeMap<>(properties).toString();
   }
 
   @Override

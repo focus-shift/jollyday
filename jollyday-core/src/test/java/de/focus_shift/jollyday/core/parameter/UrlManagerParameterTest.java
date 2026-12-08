@@ -23,7 +23,7 @@ class UrlManagerParameterTest {
 
   @Test
   void ensureToGetUrlAsCacheKey() {
-    assertThat(sut.createCacheKey()).isEqualTo("https://www.example.org");
+    assertThat(sut.createCacheKey()).isEqualTo("https://www.example.org{}");
   }
 
   @Test

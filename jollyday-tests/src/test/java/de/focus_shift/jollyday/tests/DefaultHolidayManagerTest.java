@@ -6,6 +6,8 @@ import de.focus_shift.jollyday.core.HolidayCalendar;
 import de.focus_shift.jollyday.core.HolidayManager;
 import de.focus_shift.jollyday.core.ManagerParameter;
 import de.focus_shift.jollyday.core.ManagerParameters;
+import de.focus_shift.jollyday.core.impl.DefaultHolidayManager;
+import de.focus_shift.jollyday.core.impl.JapaneseBridgingHolidayManager;
 import de.focus_shift.jollyday.core.util.CalendarUtil;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -111,6 +113,19 @@ class DefaultHolidayManagerTest {
     calendar.set(DAY_OF_MONTH, 4);
     assertThat(sut.isHoliday(calendar, OBSERVANCE)).isTrue();
     assertThat(sut.isHoliday(calendar, PUBLIC_HOLIDAY)).isFalse();
+  }
+
+  @Test
+  void ensureManagersWithDifferentPropertiesAreCachedSeparately() {
+    final Properties properties = new Properties();
+    properties.setProperty("manager.impl", JapaneseBridgingHolidayManager.class.getName());
+
+    final HolidayManager defaultManager = HolidayManager.getInstance(create("test"));
+    final HolidayManager japaneseManager = HolidayManager.getInstance(create("test", properties));
+
+    assertThat(defaultManager).isExactlyInstanceOf(DefaultHolidayManager.class);
+    assertThat(japaneseManager).isExactlyInstanceOf(JapaneseBridgingHolidayManager.class);
+    assertThat(HolidayManager.getInstance(create("test", properties))).isSameAs(japaneseManager);
   }
 
   @Test

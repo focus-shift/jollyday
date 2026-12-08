@@ -23,7 +23,7 @@ class CalendarPartManagerParameterTest {
 
   @Test
   void ensureToGetCalendarPartAsCacheKey() {
-    assertThat(sut.createCacheKey()).isEqualTo("de");
+    assertThat(sut.createCacheKey()).isEqualTo("de{manager.impl=managerImplClassName, somebody=just told me}");
   }
 
   @Test

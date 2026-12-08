@@ -22,7 +22,7 @@ public class CalendarPartManagerParameter extends BaseManagerParameter {
 
   @Override
   public @NonNull String createCacheKey() {
-    return calendarPart;
+    return calendarPart + propertiesCacheKey();
   }
 
   @Override

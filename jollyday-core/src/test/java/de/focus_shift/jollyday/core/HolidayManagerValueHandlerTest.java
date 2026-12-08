@@ -32,7 +32,7 @@ class HolidayManagerValueHandlerTest {
     final HolidayManagerValueHandler sut = new HolidayManagerValueHandler(create("de"), managerImplClassName, configurationServiceImplClassName, configurationServiceManager);
 
     final String key = sut.getKey();
-    assertThat(key).isEqualTo("de");
+    assertThat(key).isEqualTo("de{}");
   }
 
   private static Stream<Arguments> provideHolidayManagers() {
