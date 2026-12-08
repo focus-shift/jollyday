@@ -8,6 +8,7 @@ import java.time.chrono.ChronoLocalDate;
 import java.time.chrono.Chronology;
 import java.time.temporal.ChronoField;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.ValueRange;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -49,8 +50,20 @@ public class CalculateRelativeDatesFromChronologyWithinGregorianYear implements 
     final LocalDate firstGregorianDate = LocalDate.of(gregorianYear.getValue(), JANUARY, 1);
     final LocalDate lastGregorianDate = LocalDate.of(gregorianYear.getValue(), DECEMBER, 31);
 
-    final ChronoLocalDate firstTargetDate = targetChronology.date(firstGregorianDate.minusDays(absoluteShift));
-    final ChronoLocalDate lastTargetDate = targetChronology.date(lastGregorianDate.plusDays(absoluteShift));
+    // calendars like the Hijrah one only support a limited range of years, so only look at the part they support
+    final ValueRange supportedYears = targetChronology.range(ChronoField.YEAR);
+    final LocalDate firstSupportedDate = LocalDate.from(targetChronology.date((int) supportedYears.getMinimum(), 1, 1));
+    final ChronoLocalDate lastSupportedYear = targetChronology.date((int) supportedYears.getMaximum(), 1, 1);
+    final LocalDate lastSupportedDate = LocalDate.from(lastSupportedYear.plus(lastSupportedYear.lengthOfYear() - 1L, ChronoUnit.DAYS));
+
+    final LocalDate from = firstGregorianDate.minusDays(absoluteShift);
+    final LocalDate to = lastGregorianDate.plusDays(absoluteShift);
+    if (to.isBefore(firstSupportedDate) || from.isAfter(lastSupportedDate)) {
+      return Stream.empty();
+    }
+
+    final ChronoLocalDate firstTargetDate = targetChronology.date(from.isBefore(firstSupportedDate) ? firstSupportedDate : from);
+    final ChronoLocalDate lastTargetDate = targetChronology.date(to.isAfter(lastSupportedDate) ? lastSupportedDate : to);
 
     int targetYear = firstTargetDate.get(ChronoField.YEAR);
     final int lastYear = lastTargetDate.get(ChronoField.YEAR);
