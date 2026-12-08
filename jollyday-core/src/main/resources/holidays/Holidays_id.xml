@@ -22,7 +22,9 @@
          national holidays. The government sets their dates each year in the SKB 3 Menteri,
          sometimes on a different day than the astronomical calculation, so they are defined
          per year, the same way Holidays_kr.xml and Holidays_mn.xml do it.
-         Covered: 2020-2027. Not yet covered: all years before 2020 and from 2028.
+         Covered: 2020-2027. Outside these years the Islamic holidays are calculated (see the
+         IslamicHoliday elements below); Chinese New Year, Nyepi and Vesak can't be calculated and
+         are not yet covered before 2020 and from 2028.
          ================================================================================== -->
     <!-- 2020 -->
     <Fixed month="JANUARY" day="25" validFrom="2020" validTo="2020" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
@@ -115,6 +117,21 @@
     <ChristianHoliday type="EASTER" validFrom="2024"/>
     <!-- Ascension Day: national again by Keppres No. 251 of 1967 -->
     <ChristianHoliday type="ASCENSION_DAY" validFrom="1968"/>
+
+    <!-- Calculated dates outside the years the SKB 3 Menteri covers above; the government date can differ
+         by a day. When the next year is added above, move validFrom on. -->
+    <IslamicHoliday type="LAILAT_AL_MIRAJ" validTo="2019"/>
+    <IslamicHoliday type="LAILAT_AL_MIRAJ" validFrom="2028"/>
+    <IslamicHoliday type="ID_AL_FITR" validTo="2019"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2028"/>
+    <IslamicHoliday type="ID_AL_FITR_2" validTo="2019"/>
+    <IslamicHoliday type="ID_AL_FITR_2" validFrom="2028"/>
+    <IslamicHoliday type="ID_UL_ADHA" validTo="2019"/>
+    <IslamicHoliday type="ID_UL_ADHA" validFrom="2028"/>
+    <IslamicHoliday type="NEWYEAR" validTo="2019"/>
+    <IslamicHoliday type="NEWYEAR" validFrom="2028"/>
+    <IslamicHoliday type="MAWLID_AN_NABI" validTo="2019"/>
+    <IslamicHoliday type="MAWLID_AN_NABI" validFrom="2028"/>
   </Holidays>
 
   <Sources>
@@ -122,7 +139,12 @@
     <Source>https://id.wikipedia.org/wiki/Hari_libur_di_Indonesia</Source>
     <Source of="SKB 3 Menteri 2020 (amended)">https://web.archive.org/web/20250413193142/https://setkab.go.id/pemerintah-keluarkan-skb-3-menteri-hapus-tiga-hari-cuti-bersama-2020/</Source>
     <Source of="SKB 3 Menteri 2021 (amended)">https://web.archive.org/web/20250413193249/https://setkab.go.id/inilah-perubahan-hari-libur-nasional-dan-cuti-bersama-tahun-2021/</Source>
+    <Source of="SKB 3 Menteri 2022">https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2022/</Source>
+    <Source of="SKB 3 Menteri 2022 (Eid al-Adha moved to 10 July)">https://www.menpan.go.id/site/berita-terkini/skb-tiga-menteri-tetapkan-perubahan-hari-libur-nasional-iduladha-1443-hijriah-dari-9-juli-2022-menjadi-10-juli-2022</Source>
+    <Source of="SKB 3 Menteri 2023">https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2023/</Source>
+    <Source of="SKB 3 Menteri 2024">https://setkab.go.id/inilah-skb-3-menteri-libur-nasional-dan-cuti-bersama-2024/</Source>
     <Source of="SKB 3 Menteri 2025">https://web.archive.org/web/20250413193349/https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2025/</Source>
+    <Source of="SKB 3 Menteri 2026">https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026</Source>
     <Source of="SKB 3 Menteri 2027">https://web.archive.org/web/20260917182154/https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027</Source>
     <Source of="Keppres No. 22 of 2020 (regional elections 2020)">https://web.archive.org/web/20241226224121/https://peraturan.bpk.go.id/Details/152704/keppres-no-22-tahun-2020</Source>
     <Source of="Keppres No. 10 of 2024 (general election 2024)">https://web.archive.org/web/20250413192801/https://peraturan.bpk.go.id/Details/277337/keppres-no-10-tahun-2024</Source>

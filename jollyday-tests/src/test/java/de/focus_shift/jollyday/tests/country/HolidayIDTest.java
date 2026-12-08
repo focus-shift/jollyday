@@ -1,10 +1,14 @@
 package de.focus_shift.jollyday.tests.country;
 
+import de.focus_shift.jollyday.core.Holiday;
+import de.focus_shift.jollyday.core.HolidayManager;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.time.Year;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.INDONESIA;
+import static de.focus_shift.jollyday.core.ManagerParameters.create;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.Month.APRIL;
 import static java.time.Month.AUGUST;
@@ -18,20 +22,24 @@ import static java.time.Month.MAY;
 import static java.time.Month.NOVEMBER;
 import static java.time.Month.OCTOBER;
 import static java.time.Month.SEPTEMBER;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayIDTest {
+
+  private static final Year YEAR_FROM = Year.of(1900);
+  private static final Year YEAR_TO = Year.of(2173);
 
   @Test
   void ensuresHolidays() {
     assertFor(INDONESIA)
-      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
-      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validFrom(Year.of(2014)).notValidBetween(Year.of(1900), Year.of(2013)).and()
-      .hasFixedHoliday("PANCASILA_DAY", JUNE, 1).validFrom(Year.of(2016)).notValidBetween(Year.of(1900), Year.of(2015)).and()
-      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 17).and()
-      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
-      .hasChristianHoliday("GOOD_FRIDAY").validFrom(Year.of(1971)).notValidBetween(Year.of(1900), Year.of(1970)).and()
-      .hasChristianHoliday("EASTER").validFrom(Year.of(2024)).notValidBetween(Year.of(1900), Year.of(2023)).and()
-      .hasChristianHoliday("ASCENSION_DAY").validFrom(Year.of(1968)).notValidBetween(Year.of(1900), Year.of(1967))
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("LABOUR_DAY", MAY, 1).validBetween(Year.of(2014), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2013)).and()
+      .hasFixedHoliday("PANCASILA_DAY", JUNE, 1).validBetween(Year.of(2016), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2015)).and()
+      .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 17).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasChristianHoliday("GOOD_FRIDAY").validBetween(Year.of(1971), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(1970)).and()
+      .hasChristianHoliday("EASTER").validBetween(Year.of(2024), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(2023)).and()
+      .hasChristianHoliday("ASCENSION_DAY").validBetween(Year.of(1968), YEAR_TO).notValidBetween(YEAR_FROM, Year.of(1967))
       .check();
   }
 
@@ -115,5 +123,31 @@ class HolidayIDTest {
       .hasFixedHoliday("islamic.MAWLID_AN_NABI", AUGUST, 15).validBetween(Year.of(2027), Year.of(2027)).and()
       .hasFixedHoliday("islamic.LAILAT_AL_MIRAJ", DECEMBER, 26).validBetween(Year.of(2027), Year.of(2027))
       .check();
+  }
+
+  /**
+   * Outside the years set per year, the Islamic holidays are calculated.
+   */
+  @Test
+  void ensuresIslamicHolidaysInEveryYear() {
+    assertFor(INDONESIA)
+      .hasIslamicHoliday("LAILAT_AL_MIRAJ").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasIslamicHoliday("ID_AL_FITR").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasIslamicHoliday("ID_AL_FITR_2").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasIslamicHoliday("ID_UL_ADHA").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasIslamicHoliday("NEWYEAR").validBetween(YEAR_FROM, YEAR_TO).and()
+      .hasIslamicHoliday("MAWLID_AN_NABI").validBetween(YEAR_FROM, YEAR_TO)
+      .check();
+  }
+
+  /**
+   * In 2021 the government moved Islamic New Year a day past the calculated date, so only its date may appear.
+   */
+  @Test
+  void ensuresCalculatedIslamicHolidaysDoNotDuplicateTheYearsSetPerYear() {
+    assertThat(HolidayManager.getInstance(create(INDONESIA)).getHolidays(Year.of(2021)))
+      .filteredOn(holiday -> holiday.getPropertiesKey().equals("islamic.NEWYEAR"))
+      .extracting(Holiday::getDate)
+      .containsExactly(LocalDate.of(2021, AUGUST, 11));
   }
 }
