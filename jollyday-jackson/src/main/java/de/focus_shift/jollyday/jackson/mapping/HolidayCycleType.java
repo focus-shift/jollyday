@@ -15,8 +15,4 @@ public enum HolidayCycleType {
     return name();
   }
 
-  public static HolidayCycleType fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

@@ -12,8 +12,4 @@ public enum Which {
     return name();
   }
 
-  public static Which fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

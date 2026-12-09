@@ -9,8 +9,4 @@ public enum With {
     return name();
   }
 
-  public static With fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

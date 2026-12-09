@@ -19,8 +19,4 @@ public enum Month {
     return name();
   }
 
-  public static Month fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

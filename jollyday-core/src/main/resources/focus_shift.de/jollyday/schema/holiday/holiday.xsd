@@ -285,16 +285,6 @@
     <xsd:attribute name="localizedType" type="HolidayType" default="PUBLIC_HOLIDAY"/>
   </xsd:complexType>
 
-  <xsd:simpleType name="Substituted">
-    <xsd:restriction base="xsd:string">
-      <xsd:enumeration value="ON_SATURDAY"/>
-      <xsd:enumeration value="ON_SUNDAY"/>
-      <xsd:enumeration value="ON_WEEKEND"/>
-      <xsd:enumeration value="ON_TUESDAY"/>
-      <xsd:enumeration value="ON_WEDNESDAY"/>
-    </xsd:restriction>
-  </xsd:simpleType>
-
   <xsd:simpleType name="With">
     <xsd:restriction base="xsd:string">
       <xsd:enumeration value="NEXT"/>

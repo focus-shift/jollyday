@@ -9,8 +9,4 @@ public enum ChronologyType {
     return name();
   }
 
-  public static ChronologyType fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

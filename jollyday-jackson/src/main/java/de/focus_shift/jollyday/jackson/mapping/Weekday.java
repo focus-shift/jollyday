@@ -14,8 +14,4 @@ public enum Weekday {
     return name();
   }
 
-  public static Weekday fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

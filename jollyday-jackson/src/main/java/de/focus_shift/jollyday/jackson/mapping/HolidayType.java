@@ -10,8 +10,4 @@ public enum HolidayType {
     return name();
   }
 
-  public static HolidayType fromValue(String v) {
-    return valueOf(v);
-  }
-
 }
