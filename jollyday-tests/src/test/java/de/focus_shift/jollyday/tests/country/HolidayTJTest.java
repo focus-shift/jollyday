@@ -2,15 +2,14 @@ package de.focus_shift.jollyday.tests.country;
 
 import org.junit.jupiter.api.Test;
 
-
 import static de.focus_shift.jollyday.core.HolidayCalendar.TAJIKISTAN;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.Month.JANUARY;
+import static java.time.Month.JUNE;
 import static java.time.Month.MARCH;
 import static java.time.Month.MAY;
-import static java.time.Month.JUNE;
-import static java.time.Month.SEPTEMBER;
 import static java.time.Month.NOVEMBER;
+import static java.time.Month.SEPTEMBER;
 
 class HolidayTJTest {
 
