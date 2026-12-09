@@ -42,7 +42,7 @@ public class JapaneseBridgingHolidayManager extends DefaultHolidayManager {
       }
     }
 
-    holidays.addAll(bridgingHolidays);
-    return holidays;
+    bridgingHolidays.addAll(holidays);
+    return Set.copyOf(bridgingHolidays);
   }
 }

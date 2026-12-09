@@ -19,7 +19,6 @@ import java.lang.reflect.Type;
 import java.time.LocalDate;
 import java.time.Year;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -31,7 +30,6 @@ import java.util.Set;
 import static de.focus_shift.jollyday.core.util.ClassLoadingUtil.loadClass;
 import static java.util.Arrays.copyOfRange;
 import static java.util.stream.Collectors.toCollection;
-import static java.util.stream.Collectors.toSet;
 import static java.util.stream.Collectors.toUnmodifiableSet;
 import static java.util.stream.IntStream.rangeClosed;
 
@@ -121,9 +119,10 @@ public class DefaultHolidayManager extends HolidayManager {
 
       @Override
       public @NonNull Set<Holiday> createValue() {
-        final Set<Holiday> holidaySet = Collections.synchronizedSet(new HashSet<>());
+        final Set<Holiday> holidaySet = new HashSet<>();
         getHolidays(year, holidayCalendarConfiguration, holidaySet, args);
-        return holidaySet;
+        // every caller gets this cached set, so nobody may change it
+        return Set.copyOf(holidaySet);
       }
     };
 
@@ -137,7 +136,7 @@ public class DefaultHolidayManager extends HolidayManager {
   public @NonNull Set<Holiday> getHolidays(@NonNull final Year year, @NonNull final HolidayType holidayType, @NonNull final String... args) {
     return getHolidays(year, args).stream()
       .filter(holiday -> holiday.getType().equals(holidayType))
-      .collect(toSet());
+      .collect(toUnmodifiableSet());
   }
 
   /**
@@ -167,7 +166,7 @@ public class DefaultHolidayManager extends HolidayManager {
   public @NonNull Set<Holiday> getHolidays(@NonNull final LocalDate startDateInclusive, @NonNull final LocalDate endDateInclusive, @NonNull final HolidayType holidayType, @NonNull final String... args) {
     return getHolidays(startDateInclusive, endDateInclusive, args).stream()
       .filter(holiday -> holiday.getType().equals(holidayType))
-      .collect(toSet());
+      .collect(toUnmodifiableSet());
   }
 
   /**

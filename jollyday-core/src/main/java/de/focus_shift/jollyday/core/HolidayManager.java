@@ -272,7 +272,7 @@ public abstract class HolidayManager {
    *
    * @param year i.e. 2010
    * @param args i.e. args = {'ny'}. returns US/New York holidays. No args means holidays common to whole country
-   * @return a set of holidays for the requested year
+   * @return an unmodifiable set of holidays for the requested year
    */
   public abstract @NonNull Set<Holiday> getHolidays(@NonNull final Year year, @NonNull final String... args);
 
@@ -282,7 +282,7 @@ public abstract class HolidayManager {
    * @param year        i.e. 2010
    * @param holidayType a {@link HolidayType} to be considered
    * @param args        i.e. args = {'ny'}. returns US/New York holidays. No args means holidays common to whole country
-   * @return a set of holidays of the given {@link HolidayType} for the requested year
+   * @return an unmodifiable set of holidays of the given {@link HolidayType} for the requested year
    */
   public abstract @NonNull Set<Holiday> getHolidays(@NonNull final Year year, @NonNull final HolidayType holidayType, @NonNull final String... args);
 
@@ -292,7 +292,7 @@ public abstract class HolidayManager {
    * @param startDateInclusive the start date of the interval in which holidays lie, inclusive
    * @param endDateInclusive   the end date of the interval in which holidays lie, inclusive
    * @param args               i.e. args = {'ny'}. returns US/New York holidays. No args means holidays common to whole country
-   * @return set of holidays within the interval
+   * @return an unmodifiable set of holidays within the interval
    */
   public abstract @NonNull Set<Holiday> getHolidays(@NonNull final LocalDate startDateInclusive, @NonNull final LocalDate endDateInclusive, @NonNull final String... args);
 
@@ -303,7 +303,7 @@ public abstract class HolidayManager {
    * @param endDateInclusive   the end date of the interval in which holidays lie, inclusive
    * @param holidayType        a {@link HolidayType} to be considered
    * @param args               i.e. args = {'ny'}. returns US/New York holidays. No args means holidays common to whole country
-   * @return set of holidays of the given {@link HolidayType} within the interval
+   * @return an unmodifiable set of holidays of the given {@link HolidayType} within the interval
    */
   public abstract @NonNull Set<Holiday> getHolidays(@NonNull final LocalDate startDateInclusive, @NonNull final LocalDate endDateInclusive, @NonNull final HolidayType holidayType, @NonNull final String... args);
 
