@@ -10,8 +10,4 @@ public enum When {
     return name();
   }
 
-  public static When fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

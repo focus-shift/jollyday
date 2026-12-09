@@ -27,8 +27,4 @@ public enum ChristianHolidayType {
     return name();
   }
 
-  public static ChristianHolidayType fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

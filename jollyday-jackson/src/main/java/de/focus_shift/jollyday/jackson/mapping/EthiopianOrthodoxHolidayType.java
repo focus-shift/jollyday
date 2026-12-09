@@ -10,8 +10,4 @@ public enum EthiopianOrthodoxHolidayType {
     return name();
   }
 
-  public static EthiopianOrthodoxHolidayType fromValue(String v) {
-    return valueOf(v);
-  }
-
 }

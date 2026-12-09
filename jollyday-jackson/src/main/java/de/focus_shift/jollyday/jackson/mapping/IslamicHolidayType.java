@@ -38,8 +38,4 @@ public enum IslamicHolidayType {
     return name();
   }
 
-  public static IslamicHolidayType fromValue(String v) {
-    return valueOf(v);
-  }
-
 }
