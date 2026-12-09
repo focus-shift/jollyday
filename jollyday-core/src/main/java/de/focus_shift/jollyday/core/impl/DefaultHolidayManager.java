@@ -29,7 +29,6 @@ import java.util.Set;
 import static de.focus_shift.jollyday.core.util.ClassLoadingUtil.loadClass;
 import static java.util.Arrays.copyOfRange;
 import static java.util.stream.Collectors.toCollection;
-import static java.util.stream.Collectors.toSet;
 import static java.util.stream.Collectors.toUnmodifiableSet;
 import static java.util.stream.IntStream.rangeClosed;
 
@@ -119,7 +118,7 @@ public class DefaultHolidayManager extends HolidayManager {
   public @NonNull Set<Holiday> getHolidays(@NonNull final Year year, @NonNull final HolidayType holidayType, @NonNull final String... args) {
     return getHolidays(year, args).stream()
       .filter(holiday -> holiday.getType().equals(holidayType))
-      .collect(toSet());
+      .collect(toUnmodifiableSet());
   }
 
   /**
@@ -149,7 +148,7 @@ public class DefaultHolidayManager extends HolidayManager {
   public @NonNull Set<Holiday> getHolidays(@NonNull final LocalDate startDateInclusive, @NonNull final LocalDate endDateInclusive, @NonNull final HolidayType holidayType, @NonNull final String... args) {
     return getHolidays(startDateInclusive, endDateInclusive, args).stream()
       .filter(holiday -> holiday.getType().equals(holidayType))
-      .collect(toSet());
+      .collect(toUnmodifiableSet());
   }
 
   /**
