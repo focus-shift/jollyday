@@ -94,8 +94,8 @@
   <xsd:complexType name="Fixed">
     <xsd:complexContent>
       <xsd:extension base="MoveableHoliday">
-        <xsd:attribute name="month" type="Month"/>
-        <xsd:attribute name="day">
+        <xsd:attribute name="month" use="required" type="Month"/>
+        <xsd:attribute name="day" use="required">
           <xsd:simpleType>
             <xsd:restriction base="xsd:int">
               <xsd:minInclusive value="1"/>
@@ -118,9 +118,9 @@
   <xsd:complexType name="FixedWeekdayInMonth">
     <xsd:complexContent>
       <xsd:extension base="MoveableHoliday">
-        <xsd:attribute name="which" type="Which"/>
-        <xsd:attribute name="weekday" type="Weekday"/>
-        <xsd:attribute name="month" type="Month"/>
+        <xsd:attribute name="which" use="required" type="Which"/>
+        <xsd:attribute name="weekday" use="required" type="Weekday"/>
+        <xsd:attribute name="month" use="required" type="Month"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
@@ -141,8 +141,8 @@
         <xsd:sequence>
           <xsd:element name="FixedWeekday" type="FixedWeekdayInMonth"/>
         </xsd:sequence>
-        <xsd:attribute name="weekday" type="Weekday"/>
-        <xsd:attribute name="when" type="When"/>
+        <xsd:attribute name="weekday" use="required" type="Weekday"/>
+        <xsd:attribute name="when" use="required" type="When"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
@@ -150,7 +150,7 @@
   <xsd:complexType name="HebrewHoliday">
     <xsd:complexContent>
       <xsd:extension base="MoveableHoliday">
-        <xsd:attribute name="type" type="HebrewHolidayType"/>
+        <xsd:attribute name="type" use="required" type="HebrewHolidayType"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
@@ -175,7 +175,7 @@
   <xsd:complexType name="IslamicHoliday">
     <xsd:complexContent>
       <xsd:extension base="MoveableHoliday">
-        <xsd:attribute name="type" type="IslamicHolidayType"/>
+        <xsd:attribute name="type" use="required" type="IslamicHolidayType"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
@@ -226,7 +226,7 @@
   <xsd:complexType name="ChristianHoliday">
     <xsd:complexContent>
       <xsd:extension base="MoveableHoliday">
-        <xsd:attribute name="type" type="ChristianHolidayType"/>
+        <xsd:attribute name="type" use="required" type="ChristianHolidayType"/>
         <xsd:attribute name="chronology" type="ChronologyType"/>
       </xsd:extension>
     </xsd:complexContent>
@@ -272,7 +272,7 @@
           <xsd:element name="from" type="Fixed"/>
           <xsd:element name="to" type="Fixed"/>
         </xsd:sequence>
-        <xsd:attribute name="weekday" type="Weekday"/>
+        <xsd:attribute name="weekday" use="required" type="Weekday"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
@@ -303,9 +303,9 @@
   </xsd:simpleType>
 
   <xsd:complexType name="MovingCondition">
-    <xsd:attribute name="substitute" type="Weekday"/>
-    <xsd:attribute name="with" type="With"/>
-    <xsd:attribute name="weekday" type="Weekday"/>
+    <xsd:attribute name="substitute" use="required" type="Weekday"/>
+    <xsd:attribute name="with" use="required" type="With"/>
+    <xsd:attribute name="weekday" use="required" type="Weekday"/>
   </xsd:complexType>
 
   <xsd:complexType name="MoveableHoliday" abstract="true">
@@ -321,7 +321,7 @@
   <xsd:complexType name="EthiopianOrthodoxHoliday">
     <xsd:complexContent>
       <xsd:extension base="Holiday">
-        <xsd:attribute name="type" type="EthiopianOrthodoxHolidayType"/>
+        <xsd:attribute name="type" use="required" type="EthiopianOrthodoxHolidayType"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
@@ -340,9 +340,9 @@
         <xsd:sequence>
           <xsd:element name="day" type="Fixed"/>
         </xsd:sequence>
-        <xsd:attribute name="which" type="Which"/>
-        <xsd:attribute name="weekday" type="Weekday"/>
-        <xsd:attribute name="when" type="When"/>
+        <xsd:attribute name="which" use="required" type="Which"/>
+        <xsd:attribute name="weekday" use="required" type="Weekday"/>
+        <xsd:attribute name="when" use="required" type="When"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
