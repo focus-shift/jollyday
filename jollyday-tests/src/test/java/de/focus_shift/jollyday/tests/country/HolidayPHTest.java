@@ -2,7 +2,6 @@ package de.focus_shift.jollyday.tests.country;
 
 import org.junit.jupiter.api.Test;
 
-
 import static de.focus_shift.jollyday.core.HolidayCalendar.PHILIPPINES;
 import static de.focus_shift.jollyday.core.spi.Occurrence.LAST;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
