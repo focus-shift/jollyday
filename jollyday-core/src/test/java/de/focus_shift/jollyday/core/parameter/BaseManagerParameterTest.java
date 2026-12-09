@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import java.net.URL;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -50,6 +52,34 @@ class BaseManagerParameterTest {
     assertThat(sut.getProperty("somebody")).hasValue("just told me");
     assertThat(sut.getProperty("somebody new")).hasValue("just told me that this is a new one");
     assertThat(sut.getProperty("manager.impl")).hasValue("managerImplClassName");
+  }
+
+  @Test
+  void ensureReadersNeverSeeMissingPropertiesWhileMerging() throws InterruptedException {
+    final Properties properties = new Properties();
+    properties.setProperty("manager.impl", "managerImplClassName");
+    final TestBaseManagerParameter sut = new TestBaseManagerParameter(properties);
+
+    final Properties mergeProperties = new Properties();
+    mergeProperties.setProperty("parser.impl.holidayClass", "parserImplClassName");
+
+    final AtomicBoolean merging = new AtomicBoolean(true);
+    final AtomicInteger missing = new AtomicInteger();
+    final Thread reader = new Thread(() -> {
+      while (merging.get()) {
+        if (sut.getProperty("manager.impl").isEmpty()) {
+          missing.incrementAndGet();
+        }
+      }
+    });
+    reader.start();
+    for (int i = 0; i < 200_000; i++) {
+      sut.mergeProperties(mergeProperties);
+    }
+    merging.set(false);
+    reader.join();
+
+    assertThat(missing).hasValue(0);
   }
 
   @Test

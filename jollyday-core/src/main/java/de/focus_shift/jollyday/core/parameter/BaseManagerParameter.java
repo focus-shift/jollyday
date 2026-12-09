@@ -10,7 +10,8 @@ import java.util.TreeMap;
 
 public abstract class BaseManagerParameter implements ManagerParameter {
 
-  private Properties properties = new Properties();
+  // replaced as a whole on merge, so readers on other threads never see a half-merged state
+  private volatile Properties properties = new Properties();
 
   BaseManagerParameter(@Nullable final Properties properties) {
     if (properties != null) {
@@ -21,11 +22,10 @@ public abstract class BaseManagerParameter implements ManagerParameter {
   @Override
   public void mergeProperties(@Nullable final Properties properties) {
     if (properties != null) {
-      final Properties currentProperties = new Properties();
-      currentProperties.putAll(this.properties);
-      this.properties.clear();
-      this.properties.putAll(properties);
-      this.properties.putAll(currentProperties);
+      final Properties merged = new Properties();
+      merged.putAll(properties);
+      merged.putAll(this.properties);
+      this.properties = merged;
     }
   }
 
