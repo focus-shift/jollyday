@@ -54,6 +54,25 @@ class JaxbXMLMapperTest {
   }
 
   @ParameterizedTest
+  @ValueSource(strings = {
+    "<Fixed month=\"MAY\"/>",
+    "<ChristianHoliday/>",
+    "<Fixed month=\"MAY\" day=\"1\"><MovingCondition substitute=\"SUNDAY\" weekday=\"MONDAY\"/></Fixed>",
+  })
+  void rejectsHolidaysWithoutRequiredAttributes(final String holidays) {
+    final String xml = """
+      <?xml version="1.0" encoding="UTF-8"?>
+      <Configuration hierarchy="xx" description="Test" xmlns="https://focus_shift.de/jollyday/schema/holiday">
+        <Holidays>%s</Holidays>
+      </Configuration>
+      """.formatted(holidays);
+    final InputStream inputStream = new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8));
+
+    assertThatThrownBy(() -> sut.unmarshallConfiguration(inputStream))
+      .isInstanceOf(IllegalStateException.class);
+  }
+
+  @ParameterizedTest
   @ValueSource(strings = {"Holidays_at.xml", "Holidays_de.xml", "Holidays_gb.xml", "Holidays_ua.xml", "Holidays_tr.xml", "Holidays_za.xml"})
   void unmarshalRealResource(String holidayFileName) {
     final InputStream inputStream = getClass().getClassLoader().getResourceAsStream("holidays/" + holidayFileName);
