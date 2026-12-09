@@ -45,9 +45,7 @@ class JaxbFixedWeekdayInMonth implements FixedWeekdayInMonthHolidayConfiguration
 
   @Override
   public @NonNull HolidayType holidayType() {
-    return fixedWeekdayInMonth.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(fixedWeekdayInMonth.getLocalizedType().name());
+    return HolidayType.valueOf(fixedWeekdayInMonth.getLocalizedType().name());
   }
 
   @Override
@@ -66,9 +64,7 @@ class JaxbFixedWeekdayInMonth implements FixedWeekdayInMonthHolidayConfiguration
 
   @Override
   public @NonNull YearCycle cycle() {
-    return fixedWeekdayInMonth.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(fixedWeekdayInMonth.getEvery().name());
+    return YearCycle.valueOf(fixedWeekdayInMonth.getEvery().name());
   }
 
   /**

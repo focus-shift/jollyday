@@ -80,9 +80,7 @@ class JacksonFixedWeekdayRelativeToFixed implements FixedWeekdayRelativeToFixedH
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return fixedWeekdayRelativeToFixed.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(fixedWeekdayRelativeToFixed.getLocalizedType().name());
+    return HolidayType.valueOf(fixedWeekdayRelativeToFixed.getLocalizedType().name());
   }
 
   /**
@@ -116,8 +114,6 @@ class JacksonFixedWeekdayRelativeToFixed implements FixedWeekdayRelativeToFixedH
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return fixedWeekdayRelativeToFixed.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(fixedWeekdayRelativeToFixed.getEvery().name());
+    return YearCycle.valueOf(fixedWeekdayRelativeToFixed.getEvery().name());
   }
 }

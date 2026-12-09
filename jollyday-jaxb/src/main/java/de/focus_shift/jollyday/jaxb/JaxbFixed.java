@@ -49,9 +49,7 @@ class JaxbFixed implements FixedHolidayConfiguration {
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return fixed.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(fixed.getLocalizedType().name());
+    return HolidayType.valueOf(fixed.getLocalizedType().name());
   }
 
   /**
@@ -86,9 +84,7 @@ class JaxbFixed implements FixedHolidayConfiguration {
 
   @Override
   public @NonNull YearCycle cycle() {
-    return fixed.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(fixed.getEvery().name());
+    return YearCycle.valueOf(fixed.getEvery().name());
   }
 
   /**

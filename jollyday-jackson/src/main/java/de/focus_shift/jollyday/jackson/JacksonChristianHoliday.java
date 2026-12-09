@@ -65,9 +65,7 @@ class JacksonChristianHoliday implements ChristianHolidayConfiguration {
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return christianHoliday.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(christianHoliday.getLocalizedType().name());
+    return HolidayType.valueOf(christianHoliday.getLocalizedType().name());
   }
 
   /**
@@ -101,9 +99,7 @@ class JacksonChristianHoliday implements ChristianHolidayConfiguration {
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return christianHoliday.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(christianHoliday.getEvery().name());
+    return YearCycle.valueOf(christianHoliday.getEvery().name());
   }
 
   /**

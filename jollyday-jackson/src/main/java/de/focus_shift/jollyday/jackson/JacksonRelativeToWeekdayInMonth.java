@@ -69,9 +69,7 @@ class JacksonRelativeToWeekdayInMonth implements RelativeToWeekdayInMonthHoliday
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return relativeToWeekdayInMonth.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(relativeToWeekdayInMonth.getLocalizedType().name());
+    return HolidayType.valueOf(relativeToWeekdayInMonth.getLocalizedType().name());
   }
 
   /**
@@ -105,8 +103,6 @@ class JacksonRelativeToWeekdayInMonth implements RelativeToWeekdayInMonthHoliday
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return relativeToWeekdayInMonth.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(relativeToWeekdayInMonth.getEvery().name());
+    return YearCycle.valueOf(relativeToWeekdayInMonth.getEvery().name());
   }
 }
