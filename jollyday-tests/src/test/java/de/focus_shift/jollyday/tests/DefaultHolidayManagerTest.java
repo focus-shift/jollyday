@@ -181,6 +181,24 @@ class DefaultHolidayManagerTest {
       .containsOnly(new Holiday(LocalDate.of(2010, Month.JANUARY, 4), "", OBSERVANCE));
   }
 
+  @Test
+  void ensureHierarchyArgumentsThatJoinToTheSameTextDoNotShareCachedHolidays() {
+    final HolidayManager sut = HolidayManager.getInstance(create("test"));
+    final Year year = Year.of(2031);
+
+    assertThat(sut.getHolidays(year, "level1", "1")).noneMatch(holiday -> holiday.getDate().equals(LocalDate.of(2031, JANUARY, 2)));
+    assertThat(sut.getHolidays(year, "level1_1")).anyMatch(holiday -> holiday.getDate().equals(LocalDate.of(2031, JANUARY, 2)));
+  }
+
+  @Test
+  void ensureUnknownAndDifferentlyCasedHierarchyArgumentsShareTheCachedHolidays() {
+    final HolidayManager sut = HolidayManager.getInstance(create("test"));
+    final Year year = Year.of(2032);
+
+    assertThat(sut.getHolidays(year, "unknown")).isSameAs(sut.getHolidays(year));
+    assertThat(sut.getHolidays(year, "LEVEL1_1", "unknown")).isSameAs(sut.getHolidays(year, "level1_1"));
+  }
+
   private static Stream<Arguments> firstLevel() {
     return Stream.of(
       Arguments.of("level1_1", test_days_l1_1),

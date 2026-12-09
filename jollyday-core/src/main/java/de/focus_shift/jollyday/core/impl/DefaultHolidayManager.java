@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -78,6 +79,28 @@ public class DefaultHolidayManager extends HolidayManager {
   }
 
   /**
+   * Builds the cache key from the year and the part of the hierarchy path the arguments actually select,
+   * the same way {@link #getHolidays(Year, HolidayCalendarConfiguration, Set, String...)} walks it.
+   * Arguments that differ only in case, and arguments that select nothing, share one entry, so input
+   * from users can't fill the cache with copies of the same holidays.
+   */
+  private @NonNull String createHolidayCacheKey(@NonNull final Year year, @NonNull final String... args) {
+    final StringBuilder key = new StringBuilder().append(year);
+    List<HolidayCalendarConfiguration> configurations = List.of(holidayCalendarConfiguration);
+    for (final String arg : args) {
+      configurations = configurations.stream()
+        .flatMap(HolidayCalendarConfiguration::subConfigurations)
+        .filter(sub -> arg.equalsIgnoreCase(sub.hierarchy()))
+        .toList();
+      if (configurations.isEmpty()) {
+        break;
+      }
+      key.append('/').append(arg.toLowerCase(Locale.ROOT));
+    }
+    return key.toString();
+  }
+
+  /**
    * {@inheritDoc}
    * <p>
    * Calls
@@ -87,18 +110,13 @@ public class DefaultHolidayManager extends HolidayManager {
   @Override
   public @NonNull Set<Holiday> getHolidays(@NonNull final Year year, @NonNull final String... args) {
 
-    final StringBuilder keyBuilder = new StringBuilder();
-    keyBuilder.append(year);
-    for (String arg : args) {
-      keyBuilder.append("_");
-      keyBuilder.append(arg);
-    }
+    final String key = createHolidayCacheKey(year, args);
 
     final Cache.ValueHandler<Set<Holiday>> holidayValueHandler = new Cache.ValueHandler<>() {
 
       @Override
       public @NonNull String getKey() {
-        return keyBuilder.toString();
+        return key;
       }
 
       @Override
