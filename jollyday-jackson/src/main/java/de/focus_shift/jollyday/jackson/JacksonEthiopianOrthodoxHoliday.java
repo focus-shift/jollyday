@@ -38,9 +38,7 @@ class JacksonEthiopianOrthodoxHoliday implements EthiopianOrthodoxHolidayConfigu
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return ethiopianOrthodoxHoliday.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(ethiopianOrthodoxHoliday.getLocalizedType().name());
+    return HolidayType.valueOf(ethiopianOrthodoxHoliday.getLocalizedType().name());
   }
 
   /**
@@ -84,8 +82,6 @@ class JacksonEthiopianOrthodoxHoliday implements EthiopianOrthodoxHolidayConfigu
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return ethiopianOrthodoxHoliday.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(ethiopianOrthodoxHoliday.getEvery().name());
+    return YearCycle.valueOf(ethiopianOrthodoxHoliday.getEvery().name());
   }
 }

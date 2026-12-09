@@ -49,9 +49,7 @@ class JacksonIslamicHoliday implements IslamicHolidayConfiguration {
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return islamicHoliday.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(islamicHoliday.getLocalizedType().name());
+    return HolidayType.valueOf(islamicHoliday.getLocalizedType().name());
   }
 
   /**
@@ -85,9 +83,7 @@ class JacksonIslamicHoliday implements IslamicHolidayConfiguration {
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return islamicHoliday.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(islamicHoliday.getEvery().name());
+    return YearCycle.valueOf(islamicHoliday.getEvery().name());
   }
 
   /**

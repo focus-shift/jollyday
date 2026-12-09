@@ -86,9 +86,7 @@ class JaxbRelativeToFixed implements RelativeToFixedHolidayConfiguration {
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return relativeToFixed.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(relativeToFixed.getLocalizedType().name());
+    return HolidayType.valueOf(relativeToFixed.getLocalizedType().name());
   }
 
   /**
@@ -122,8 +120,6 @@ class JaxbRelativeToFixed implements RelativeToFixedHolidayConfiguration {
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return relativeToFixed.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(relativeToFixed.getEvery().name());
+    return YearCycle.valueOf(relativeToFixed.getEvery().name());
   }
 }

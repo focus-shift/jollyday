@@ -49,9 +49,7 @@ class JaxbHebrewHoliday implements HebrewHolidayConfiguration {
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return hebrewHoliday.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(hebrewHoliday.getLocalizedType().name());
+    return HolidayType.valueOf(hebrewHoliday.getLocalizedType().name());
   }
 
   /**
@@ -85,9 +83,7 @@ class JaxbHebrewHoliday implements HebrewHolidayConfiguration {
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return hebrewHoliday.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(hebrewHoliday.getEvery().name());
+    return YearCycle.valueOf(hebrewHoliday.getEvery().name());
   }
 
   /**

@@ -68,9 +68,7 @@ class JaxbFixedWeekdayBetweenFixed implements FixedWeekdayBetweenFixedHolidayCon
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return fixedWeekdayBetweenFixed.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(fixedWeekdayBetweenFixed.getLocalizedType().name());
+    return HolidayType.valueOf(fixedWeekdayBetweenFixed.getLocalizedType().name());
   }
 
   /**
@@ -104,8 +102,6 @@ class JaxbFixedWeekdayBetweenFixed implements FixedWeekdayBetweenFixedHolidayCon
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return fixedWeekdayBetweenFixed.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(fixedWeekdayBetweenFixed.getEvery().name());
+    return YearCycle.valueOf(fixedWeekdayBetweenFixed.getEvery().name());
   }
 }

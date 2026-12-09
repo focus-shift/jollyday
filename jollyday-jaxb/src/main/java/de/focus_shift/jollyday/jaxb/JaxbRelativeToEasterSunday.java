@@ -41,9 +41,7 @@ class JaxbRelativeToEasterSunday implements RelativeToEasterSundayHolidayConfigu
    */
   @Override
   public @NonNull HolidayType holidayType() {
-    return relativeToEasterSunday.getLocalizedType() == null
-      ? HolidayType.PUBLIC_HOLIDAY
-      : HolidayType.valueOf(relativeToEasterSunday.getLocalizedType().name());
+    return HolidayType.valueOf(relativeToEasterSunday.getLocalizedType().name());
   }
 
   /**
@@ -77,9 +75,7 @@ class JaxbRelativeToEasterSunday implements RelativeToEasterSundayHolidayConfigu
    */
   @Override
   public @NonNull YearCycle cycle() {
-    return relativeToEasterSunday.getEvery() == null
-      ? YearCycle.EVERY_YEAR
-      : YearCycle.valueOf(relativeToEasterSunday.getEvery().name());
+    return YearCycle.valueOf(relativeToEasterSunday.getEvery().name());
   }
 
   /**
