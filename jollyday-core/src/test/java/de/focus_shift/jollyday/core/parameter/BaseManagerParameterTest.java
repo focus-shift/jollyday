@@ -83,6 +83,31 @@ class BaseManagerParameterTest {
   }
 
   @Test
+  void ensurePropertiesSetWhileMergingAreNotLost() throws InterruptedException {
+    final TestBaseManagerParameter sut = new TestBaseManagerParameter(new Properties());
+
+    final Properties mergeProperties = new Properties();
+    mergeProperties.setProperty("manager.impl", "managerImplClassName");
+
+    final AtomicBoolean setting = new AtomicBoolean(true);
+    final Thread merger = new Thread(() -> {
+      while (setting.get()) {
+        sut.mergeProperties(mergeProperties);
+      }
+    });
+    merger.start();
+    for (int i = 0; i < 10_000; i++) {
+      sut.setProperty("key" + i, "value");
+    }
+    setting.set(false);
+    merger.join();
+
+    for (int i = 0; i < 10_000; i++) {
+      assertThat(sut.getProperty("key" + i)).hasValue("value");
+    }
+  }
+
+  @Test
   void ensureTheGetManagerImplClassName() {
     final Properties properties = new Properties();
     properties.setProperty("manager.impl", "managerImplClassName");
