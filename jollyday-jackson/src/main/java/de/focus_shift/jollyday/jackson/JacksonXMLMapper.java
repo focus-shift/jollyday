@@ -1,53 +1,53 @@
 package de.focus_shift.jollyday.jackson;
 
+import de.focus_shift.jollyday.core.util.XmlUtil;
 import de.focus_shift.jollyday.jackson.mapping.Configuration;
 import org.jspecify.annotations.NonNull;
 import tools.jackson.dataformat.xml.XmlFactory;
 import tools.jackson.dataformat.xml.XmlMapper;
 
 import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.transform.stax.StAXSource;
+import javax.xml.validation.Schema;
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 import static tools.jackson.databind.PropertyNamingStrategies.UPPER_CAMEL_CASE;
 
 public class JacksonXMLMapper {
 
-  private static final XmlMapper mapper = new JacksonMapperCreator().create();
+  private static final XMLInputFactory XML_INPUT_FACTORY = XmlUtil.createHardenedXmlInputFactory();
+
+  private static final XmlMapper mapper = XmlMapper.builder(XmlFactory.builder().xmlInputFactory(XML_INPUT_FACTORY).build())
+    .propertyNamingStrategy(UPPER_CAMEL_CASE)
+    .build();
 
   /**
-   * Unmarshalls the configuration from the stream. Uses <code>jackson</code> for
-   * this.
+   * Jackson does not validate, and silently skips unknown or misspelled elements and attributes.
+   * Every configuration is therefore checked against the holiday XSD before it is read.
+   */
+  private static final Schema HOLIDAY_SCHEMA = XmlUtil.loadHolidaySchema();
+
+  /**
+   * Validates the configuration from the stream against the holiday schema and unmarshalls it.
+   * Uses <code>jackson</code> for this.
    *
    * @param stream a {@link InputStream} object.
    * @return The unmarshalled configuration.
    */
   public @NonNull Configuration unmarshallConfiguration(@NonNull final InputStream stream) {
     try {
-      return mapper.readValue(stream, Configuration.class);
+      final byte[] xml = stream.readAllBytes();
+      final XMLStreamReader xmlStreamReader = XML_INPUT_FACTORY.createXMLStreamReader(new ByteArrayInputStream(xml));
+      try {
+        HOLIDAY_SCHEMA.newValidator().validate(new StAXSource(xmlStreamReader));
+      } finally {
+        xmlStreamReader.close();
+      }
+      return mapper.readValue(xml, Configuration.class);
     } catch (Exception e) {
       throw new IllegalStateException("Cannot parse holidays XML file.", e);
-    }
-  }
-
-  private static class JacksonMapperCreator {
-    private @NonNull XmlMapper create() {
-      return XmlMapper.builder(XmlFactory.builder().xmlInputFactory(createHardenedXmlInputFactory()).build())
-        .propertyNamingStrategy(UPPER_CAMEL_CASE)
-        .build();
-    }
-
-    /**
-     * StAX factory hardened against XXE. DTD processing and external entity resolution are
-     * disabled, so a {@code <!DOCTYPE ...>} declaration (and any external or parameter entity it
-     * might carry) is rejected rather than resolved. The protection is configured explicitly here
-     * instead of relying on the defaults of whichever StAX provider happens to be on the classpath,
-     * which could change if a consumer swaps or downgrades that provider.
-     */
-    private @NonNull XMLInputFactory createHardenedXmlInputFactory() {
-      final XMLInputFactory factory = XMLInputFactory.newFactory();
-      factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
-      factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
-      return factory;
     }
   }
 }

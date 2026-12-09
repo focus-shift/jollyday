@@ -4,10 +4,8 @@ import de.focus_shift.jollyday.jaxb.mapping.Configuration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.xml.sax.SAXException;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -78,48 +76,5 @@ class JaxbXMLMapperTest {
     final InputStream inputStream = getClass().getClassLoader().getResourceAsStream("holidays/" + holidayFileName);
     final Configuration configuration = sut.unmarshallConfiguration(inputStream);
     assertThat(configuration.getHolidays()).isNotNull();
-  }
-
-  @Test
-  void failsWhenTheHolidaySchemaIsNotOnTheClassPath() {
-    final ClassLoader withoutSchema = classLoaderProviding(null);
-
-    assertThatThrownBy(() -> JaxbXMLMapper.loadSchema(withoutSchema))
-      .isInstanceOf(IllegalStateException.class)
-      .hasMessage("Cannot find holiday schema on the classpath: focus_shift.de/jollyday/schema/holiday/holiday.xsd")
-      .hasNoCause();
-  }
-
-  @Test
-  void failsWhenTheHolidaySchemaResourceIsNotASchema() {
-    final ClassLoader withBrokenSchema = classLoaderProviding(new ByteArrayInputStream("<not-a-schema/>".getBytes(StandardCharsets.UTF_8)));
-
-    assertThatThrownBy(() -> JaxbXMLMapper.loadSchema(withBrokenSchema))
-      .isInstanceOf(IllegalStateException.class)
-      .hasMessage("Cannot load holiday schema: focus_shift.de/jollyday/schema/holiday/holiday.xsd")
-      .hasCauseInstanceOf(SAXException.class);
-  }
-
-  @Test
-  void failsWhenTheHolidaySchemaResourceCannotBeRead() {
-    final ClassLoader withUnreadableSchema = classLoaderProviding(new InputStream() {
-      @Override
-      public int read() throws IOException {
-        throw new IOException("schema resource is not readable");
-      }
-    });
-
-    assertThatThrownBy(() -> JaxbXMLMapper.loadSchema(withUnreadableSchema))
-      .isInstanceOf(IllegalStateException.class)
-      .hasMessage("Cannot load holiday schema: focus_shift.de/jollyday/schema/holiday/holiday.xsd");
-  }
-
-  private static ClassLoader classLoaderProviding(final InputStream resource) {
-    return new ClassLoader(JaxbXMLMapperTest.class.getClassLoader()) {
-      @Override
-      public InputStream getResourceAsStream(final String name) {
-        return resource;
-      }
-    };
   }
 }
