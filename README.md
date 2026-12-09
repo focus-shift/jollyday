@@ -219,6 +219,7 @@ The configuration resides within the `jollyday.properties` and can be overridden
 
   Providing a comma separated list of **classes** through the system property `de.focus_shift.jollyday.config.providers`
   which implement the `ConfigurationProvider` interface.
+  The classes are created once and again only when the system property changes, but asked for their properties on every call.
 
   This will override the **via own jollyday.properties** and the **via url** specified configurations.
 
@@ -232,6 +233,7 @@ The configuration resides within the `jollyday.properties` and can be overridden
 
   Providing a comma separated list of **urls** through the system property `de.focus_shift.jollyday.config.urls` which point
   to configuration files.
+  The files are read once and again only when the system property changes, so changes to their content need a restart.
 
   This will override the **via own jollyday.properties** specified configurations.
 
