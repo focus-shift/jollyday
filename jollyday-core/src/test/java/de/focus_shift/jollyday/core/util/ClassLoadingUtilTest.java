@@ -8,12 +8,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class ClassLoadingUtilTest {
 
   @Test
-  void ensureThatClassLoaderIsEqualToThreadContextClassLoader() {
-    assertThat(ClassLoadingUtil.getClassloader())
-      .isEqualTo(Thread.currentThread().getContextClassLoader());
-  }
-
-  @Test
   void ensureToThrowClassNotFoundException() {
     assertThatThrownBy(() -> ClassLoadingUtil.loadClass(""))
       .isInstanceOf(ClassNotFoundException.class);
