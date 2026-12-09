@@ -166,7 +166,8 @@ If you want to override the public holidays of a provided country like **Germany
 under the path `holidays/` and name it `Holidays_de.xml` on your classpath. Jollyday will pick up yours at first.
 The file and the hierarchy need to be identical to the one you want to override.
 
-The holiday file structure needs to look like the one below. The XML Schema Definition file can be viewed [here](jollyday-core/src/main/resources/focus_shift.de/jollyday/schema/holiday/holiday.xsd)
+The holiday file structure needs to look like the one below. The XML Schema Definition file can be viewed [here](jollyday-core/src/main/resources/focus_shift.de/jollyday/schema/holiday/holiday.xsd).
+The file is validated against this schema, so unknown elements or attributes and holiday elements out of the schema's order are rejected.
 
   ```xml
   <?xml version="1.0" encoding="UTF-8"?>
