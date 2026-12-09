@@ -1,6 +1,7 @@
 package de.focus_shift.jollyday.core.configuration;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,19 +29,29 @@ class URLConfigurationProvider implements ConfigurationProvider {
 
   private static final Logger LOG = LoggerFactory.getLogger(URLConfigurationProvider.class);
 
+  private @Nullable String loadedConfigURLs;
+  private Properties loadedProperties = new Properties();
+
   URLConfigurationProvider() {
     // ok
   }
 
   /**
    * Returns the properties by reading from the URLs provided by the system
-   * property 'config.urls'.
+   * property 'config.urls'. The URLs are read again only when the system property changes.
    */
   @Override
-  public @NonNull Properties getProperties() {
-    final Properties properties = new Properties();
-
+  public synchronized @NonNull Properties getProperties() {
     final String configURLs = System.getProperty(CONFIG_URLS_PROPERTY);
+    if (!Objects.equals(configURLs, loadedConfigURLs)) {
+      loadedProperties = readProperties(configURLs);
+      loadedConfigURLs = configURLs;
+    }
+    return loadedProperties;
+  }
+
+  private @NonNull Properties readProperties(@Nullable final String configURLs) {
+    final Properties properties = new Properties();
     if (configURLs != null) {
       stream(configURLs.split(","))
         .filter(not(String::isEmpty))
