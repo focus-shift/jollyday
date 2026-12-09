@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import static java.time.DayOfWeek.FRIDAY;
+import static java.time.temporal.TemporalAdjusters.nextOrSame;
 import static java.time.temporal.TemporalAdjusters.previousOrSame;
 
 /**
@@ -52,9 +53,15 @@ public class IslamicHolidayParser implements HolidayParser {
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(9, 17, HIJRAH, 0).apply(year);
           case LAILAT_AL_QADR ->
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(9, 27, HIJRAH, 0).apply(year);
-          case JUMUATUL_WIDA ->
-            new CalculateRelativeDatesFromChronologyWithinGregorianYear(10, 1, HIJRAH, -1).apply(year)
-              .map(localDate -> localDate.with(previousOrSame(FRIDAY)));
+          // The Friday lies in the week before 1 Shawwal. That week can span New Year, so it is searched
+          // from its last day backwards and from its first day forwards, keeping Fridays within the year.
+          case JUMUATUL_WIDA -> Stream.concat(
+              new CalculateRelativeDatesFromChronologyWithinGregorianYear(10, 1, HIJRAH, -1).apply(year)
+                .map(localDate -> localDate.with(previousOrSame(FRIDAY))),
+              new CalculateRelativeDatesFromChronologyWithinGregorianYear(10, 1, HIJRAH, -7).apply(year)
+                .map(localDate -> localDate.with(nextOrSame(FRIDAY))))
+            .filter(localDate -> localDate.getYear() == year.getValue())
+            .distinct();
           case RAMADAN_END ->
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(10, 1, HIJRAH, -1).apply(year);
           case ID_AL_FITR ->

@@ -204,6 +204,21 @@ class IslamicHolidayParserTest {
       assertThat(calculatedHoliday.get(0).getDate()).isEqualTo(calculatedHoliday.get(1).getDate());
 
     }
+
+    @Test
+    void ensureThatJumuatulWidaBelongsToThePreviousYearWhenTheFridayIsInDecember() {
+      // Ramadan 1454 ends on 2033-01-02 (Sunday), so its last Friday is 2032-12-31
+
+      final IslamicHolidayParser sut = new IslamicHolidayParser();
+      when(holidays.islamicHolidays()).thenReturn(List.of(getIslamicHoliday(JUMUATUL_WIDA)));
+
+      assertThat(sut.parse(Year.of(2032), holidays))
+        .extracting(Holiday::getDate)
+        .contains(LocalDate.of(2032, Month.DECEMBER, 31));
+      assertThat(sut.parse(Year.of(2033), holidays))
+        .extracting(Holiday::getDate)
+        .allMatch(date -> date.getYear() == 2033);
+    }
   }
 
   private static IslamicHolidayConfiguration getIslamicHoliday(final IslamicHolidayType type) {
