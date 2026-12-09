@@ -122,7 +122,7 @@ public class JaxbXMLMapper {
       try {
         ctx = JAXBContext.newInstance(JaxbXMLMapper.PACKAGE, ClassLoadingUtil.getClassloader());
       } catch (JAXBException e) {
-        LOG.warn("Could not create JAXB context using the current classloader from ClassLoadingUtil. Falling back to ObjectFactory class classloader.");
+        LOG.warn("Could not create JAXB context using the current classloader from ClassLoadingUtil. Falling back to ObjectFactory class classloader.", e);
       }
 
       if (ctx == null) {
