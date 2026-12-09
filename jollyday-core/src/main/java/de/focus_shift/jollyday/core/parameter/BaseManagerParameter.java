@@ -7,25 +7,29 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicReference;
 
 public abstract class BaseManagerParameter implements ManagerParameter {
 
-  // replaced as a whole on merge, so readers on other threads never see a half-merged state
-  private volatile Properties properties = new Properties();
+  // never changed in place but replaced by a changed copy, so readers on other threads never see a half-merged state
+  // and concurrent writes do not get lost
+  private final AtomicReference<Properties> properties = new AtomicReference<>(new Properties());
 
   BaseManagerParameter(@Nullable final Properties properties) {
     if (properties != null) {
-      this.properties.putAll(properties);
+      this.properties.get().putAll(properties);
     }
   }
 
   @Override
   public void mergeProperties(@Nullable final Properties properties) {
     if (properties != null) {
-      final Properties merged = new Properties();
-      merged.putAll(properties);
-      merged.putAll(this.properties);
-      this.properties = merged;
+      this.properties.updateAndGet(current -> {
+        final Properties merged = new Properties();
+        merged.putAll(properties);
+        merged.putAll(current);
+        return merged;
+      });
     }
   }
 
@@ -35,17 +39,22 @@ public abstract class BaseManagerParameter implements ManagerParameter {
    * @return the sorted properties as string
    */
   protected @NonNull String propertiesCacheKey() {
-    return new TreeMap<>(properties).toString();
+    return new TreeMap<>(properties.get()).toString();
   }
 
   @Override
   public @NonNull Optional<String> getProperty(@NonNull String key) {
-    return Optional.ofNullable(properties.getProperty(key));
+    return Optional.ofNullable(properties.get().getProperty(key));
   }
 
   @Override
   public void setProperty(@NonNull String key, @NonNull String value) {
-    this.properties.setProperty(key, value);
+    this.properties.updateAndGet(current -> {
+      final Properties changed = new Properties();
+      changed.putAll(current);
+      changed.setProperty(key, value);
+      return changed;
+    });
   }
 
   @Override
