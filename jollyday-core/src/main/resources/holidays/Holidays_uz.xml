@@ -4,20 +4,137 @@
                xmlns="https://focus_shift.de/jollyday/schema/holiday"
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
+  <!-- Non-working holidays of Labour Code 2022, Article 208, and before 30 April 2023 of Labour Code 1995,
+       Article 131. Article 208 (in force since 30 April 2023): a day off that coincides with a non-working
+       holiday moves to the working day after the holiday. On the five-day working week a holiday on Saturday
+       or Sunday therefore gives Monday off; the 1995 Code had no such rule. The moves start in 2023 for the
+       holidays after 30 April and in 2024 for those before it, so that 1 January 2023 (a Sunday) stays
+       unmoved and 1 October 2023 (a Sunday) moves to 2 October.
+       Not modelled: the extra or moved days off that the President sets each year by decree
+       (Article 208, part 3), and a moved day off that lands on another holiday (for example in 2032 Navruz
+       is on Sunday 21 March and the calculated Eid al-Adha on Monday 22 March, so Article 208 would give
+       Tuesday 23 March off; here Navruz moves to Monday 22 March). -->
   <Holidays>
-    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="MARCH" day="8" descriptionPropertiesKey="INTERNATIONAL_WOMAN"/>
-    <Fixed month="MARCH" day="21" descriptionPropertiesKey="NOWRUZ"/>
-    <Fixed month="MAY" day="9" descriptionPropertiesKey="VICTORY"/>
-    <Fixed month="SEPTEMBER" day="1" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
-    <Fixed month="OCTOBER" day="1" descriptionPropertiesKey="TEACHERS_DAY"/>
-    <Fixed month="DECEMBER" day="8" descriptionPropertiesKey="CONSTITUTION_DAY"/>
-    <IslamicHoliday type="ID_AL_FITR"/>
-    <IslamicHoliday type="ID_UL_ADHA"/>
+    <Fixed month="JANUARY" day="1" validTo="2023" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="1" validFrom="2024" descriptionPropertiesKey="NEW_YEAR">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MARCH" day="8" validTo="2023" descriptionPropertiesKey="INTERNATIONAL_WOMAN"/>
+    <Fixed month="MARCH" day="8" validFrom="2024" descriptionPropertiesKey="INTERNATIONAL_WOMAN">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- Navruz: a day off since Decree UP-143 of 12 February 1991 -->
+    <Fixed month="MARCH" day="21" validFrom="1991" validTo="2023" descriptionPropertiesKey="NOWRUZ"/>
+    <Fixed month="MARCH" day="21" validFrom="2024" descriptionPropertiesKey="NOWRUZ">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- 9 May: Victory Day (Law 669-XII of 3 July 1992), renamed Day of Remembrance and Honour
+         by Law 772-I of 15 April 1999 -->
+    <Fixed month="MAY" day="9" validTo="1998" descriptionPropertiesKey="VICTORY"/>
+    <Fixed month="MAY" day="9" validFrom="1999" validTo="2022" descriptionPropertiesKey="REMEMBRANCE_AND_HONOUR"/>
+    <Fixed month="MAY" day="9" validFrom="2023" descriptionPropertiesKey="REMEMBRANCE_AND_HONOUR">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- Independence Day: Law 669-XII of 3 July 1992 -->
+    <Fixed month="SEPTEMBER" day="1" validFrom="1992" validTo="2022" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2023" descriptionPropertiesKey="INDEPENDENCE_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- Teachers' and Mentors' Day: added to Article 131 by Law 367-I of 27 December 1996 -->
+    <Fixed month="OCTOBER" day="1" validFrom="1997" validTo="2022" descriptionPropertiesKey="TEACHERS_DAY"/>
+    <Fixed month="OCTOBER" day="1" validFrom="2023" descriptionPropertiesKey="TEACHERS_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- Constitution Day: Law 724-XII of 8 December 1992, counted from 1993 -->
+    <Fixed month="DECEMBER" day="8" validFrom="1993" validTo="2022" descriptionPropertiesKey="CONSTITUTION_DAY"/>
+    <Fixed month="DECEMBER" day="8" validFrom="2023" descriptionPropertiesKey="CONSTITUTION_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+
+    <!-- ==================================================================================
+         The first day of Eid al-Fitr (a day off since Decree UP-368 of 27 March 1992) and of
+         Eid al-Adha (since Decree UP-221 of 20 June 1991). Each date is announced a few days
+         ahead, on the advice of the Muslim Board of Uzbekistan (in the years below by resolution
+         of the President).
+         The years from 2006 on in which the resolution set another day than the calculation
+         are defined per year here; all other years are calculated (see the IslamicHoliday
+         elements below).
+         ================================================================================== -->
+    <!-- 2006 has two Eid al-Adha: 10 January (calculated) and 30 December (Resolution PP-537 of 22 December 2006) -->
+    <Fixed month="JANUARY" day="10" validFrom="2006" validTo="2006" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="DECEMBER" day="30" validFrom="2006" validTo="2006" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <!-- Resolution PP-745 of 13 December 2007 -->
+    <Fixed month="DECEMBER" day="19" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <!-- Resolution PP-1191 of 16 September 2009 -->
+    <Fixed month="SEPTEMBER" day="21" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <!-- Resolution of 25 August 2011 (not on lex.uz; published by the state news agency UzA) -->
+    <Fixed month="AUGUST" day="31" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <!-- Resolution PP-2021 of 7 August 2013 -->
+    <Fixed month="AUGUST" day="9" validFrom="2013" validTo="2013" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <!-- Resolutions of 14 July and 18 September 2015 (not on lex.uz; published by the state news agency UzA) -->
+    <Fixed month="JULY" day="18" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="SEPTEMBER" day="24" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <!-- Resolution PP-2582 of 9 September 2016 -->
+    <Fixed month="SEPTEMBER" day="12" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <!-- Resolution PP-3073 of 20 June 2017 -->
+    <Fixed month="JUNE" day="26" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <!-- Resolution PP-4349 of 30 May 2019 -->
+    <Fixed month="JUNE" day="5" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+
+    <!-- Calculated dates outside the years defined above; the date of the resolution can differ by a day.
+         The resolutions not on lex.uz for Eid al-Adha 2011 (6 November, of 31 October 2011), Eid al-Fitr 2012
+         (19 August, of 16 August 2012) and Eid al-Fitr 2014 (28 July, of 23 July 2014), published by UzA,
+         match the calculation.
+         From 2024 (Eid al-Fitr) and 2023 (Eid al-Adha) Article 208 moves a Saturday or Sunday to Monday. -->
+    <IslamicHoliday type="ID_AL_FITR" validFrom="1992" validTo="2008"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2010" validTo="2010"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2012" validTo="2012"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2014" validTo="2014"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2016" validTo="2016"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2018" validTo="2018"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2020" validTo="2023"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2024">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </IslamicHoliday>
+    <IslamicHoliday type="ID_UL_ADHA" validFrom="1991" validTo="2005"/>
+    <IslamicHoliday type="ID_UL_ADHA" validFrom="2008" validTo="2014"/>
+    <IslamicHoliday type="ID_UL_ADHA" validFrom="2017" validTo="2022"/>
+    <IslamicHoliday type="ID_UL_ADHA" validFrom="2023">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </IslamicHoliday>
   </Holidays>
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Uzbekistan</Source>
+    <Source of="Labour Code of 28 October 2022, Article 208">https://lex.uz/docs/6257288</Source>
+    <Source of="Labour Code of 21 December 1995, Article 131">https://lex.uz/docs/-142859</Source>
+    <Source of="Law 669-XII of 3 July 1992 on holidays">https://lex.uz/docs/102240</Source>
+    <Source of="Decree UP-143 of 12 February 1991 (Navruz)">https://lex.uz/docs/225316</Source>
+    <Source of="Law 724-XII of 8 December 1992 (Constitution Day)">https://lex.uz/docs/20740</Source>
+    <Source of="Decree PF-213 of 22 December 2023 (days off moved in 2024)">https://lex.uz/docs/-6704048</Source>
+    <Source of="Decree PF-257 of 24 December 2025 (days off moved in 2026)">https://lex.uz/docs/-7938920</Source>
+    <Source of="Resolution PP-537 (Eid al-Adha 2006)">https://lex.uz/docs/2349152</Source>
+    <Source of="Resolution PP-745 (Eid al-Adha 2007)">https://lex.uz/docs/2354729</Source>
+    <Source of="Resolution PP-1191 (Eid al-Fitr 2009)">https://lex.uz/docs/1535940</Source>
+    <Source of="Resolution of 25 August 2011 (Eid al-Fitr 2011)">https://uza.uz/posts/110482</Source>
+    <Source of="Resolution of 31 October 2011 (Eid al-Adha 2011)">https://uza.uz/posts/110490</Source>
+    <Source of="Resolution of 16 August 2012 (Eid al-Fitr 2012)">https://uza.uz/posts/110535</Source>
+    <Source of="Resolution PP-2021 (Eid al-Fitr 2013)">https://lex.uz/docs/2219961</Source>
+    <Source of="Resolution of 23 July 2014 (Eid al-Fitr 2014)">https://uza.uz/posts/110615</Source>
+    <Source of="Resolution of 14 July 2015 (Eid al-Fitr 2015)">https://uza.uz/posts/110677</Source>
+    <Source of="Resolution of 18 September 2015 (Eid al-Adha 2015)">https://uza.uz/posts/110685</Source>
+    <Source of="Resolution PP-2582 (Eid al-Adha 2016)">https://lex.uz/docs/3132006</Source>
+    <Source of="Resolution PP-3073 (Eid al-Fitr 2017)">https://lex.uz/docs/3238670</Source>
+    <Source of="Resolution PP-4349 (Eid al-Fitr 2019)">https://lex.uz/docs/4358664</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:UZ</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:UZ</Source>
   </Sources>
