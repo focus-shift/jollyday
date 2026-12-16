@@ -6,7 +6,9 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="DECEMBER" day="1" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
+    <Fixed month="DECEMBER" day="1" validFrom="2015" validTo="2016" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
+    <Fixed month="NOVEMBER" day="30" validFrom="2017" validTo="2017" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
+    <Fixed month="DECEMBER" day="1" validFrom="2019" validTo="2022" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
     <Fixed month="DECEMBER" day="2" descriptionPropertiesKey="NATIONAL_DAY"/>
     <Fixed month="DECEMBER" day="3" descriptionPropertiesKey="NATIONAL_DAY"/>
     <IslamicHoliday type="RAMADAN_END"/>
@@ -18,9 +20,12 @@
     <IslamicHoliday type="ID_UL_ADHA_2"/>
     <IslamicHoliday type="ID_UL_ADHA_3"/>
     <IslamicHoliday type="NEWYEAR"/>
+    <IslamicHoliday type="MAWLID_AN_NABI"/>
   </Holidays>
 
   <Sources>
+    <Source>https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays</Source>
+    <Source>https://uaelegislation.gov.ae/en/legislations/2595</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_the_United_Arab_Emirates</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:AE</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:AE</Source>
