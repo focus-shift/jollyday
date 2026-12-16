@@ -6,6 +6,8 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
 
   <Holidays>
+    <!-- Royal order of 27 January 2022: 22 February is an official holiday every year -->
+    <Fixed month="FEBRUARY" day="22" validFrom="2022" descriptionPropertiesKey="FOUNDING_DAY"/>
     <Fixed month="SEPTEMBER" day="23" descriptionPropertiesKey="NATIONAL_DAY"/>
     <IslamicHoliday type="RAMADAN_END"/>
     <IslamicHoliday type="ID_AL_FITR"/>
@@ -19,6 +21,7 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Saudi_Arabia</Source>
+    <Source>https://english.alarabiya.net/News/gulf/2022/01/27/Saudi-Arabia-to-commemorate-Founding-Day-on-Feb-22-annually-Royal-order</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:SA</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:SA</Source>
   </Sources>
