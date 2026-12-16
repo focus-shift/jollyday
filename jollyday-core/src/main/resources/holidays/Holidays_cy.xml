@@ -16,16 +16,17 @@
     <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="STEPHENS"/>
-    <ChristianHoliday type="CLEAN_MONDAY"/>
-    <ChristianHoliday type="GOOD_FRIDAY"/>
-    <ChristianHoliday type="EASTER_MONDAY"/>
-    <ChristianHoliday type="EASTER_TUESDAY"/>
-    <ChristianHoliday type="PENTECOST"/>
-    <ChristianHoliday type="WHIT_MONDAY"/>
+    <ChristianHoliday type="CLEAN_MONDAY" chronology="JULIAN"/>
+    <ChristianHoliday type="GOOD_FRIDAY" chronology="JULIAN"/>
+    <ChristianHoliday type="EASTER_MONDAY" chronology="JULIAN"/>
+    <ChristianHoliday type="EASTER_TUESDAY" chronology="JULIAN"/>
+    <ChristianHoliday type="PENTECOST" chronology="JULIAN"/>
+    <ChristianHoliday type="WHIT_MONDAY" chronology="JULIAN"/>
   </Holidays>
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Cyprus</Source>
+    <Source>https://www.centralbank.cy/en/the-bank/working-hours-bank-holidays</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:CY</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:CY</Source>
   </Sources>
