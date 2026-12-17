@@ -6,9 +6,8 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="NOVEMBER" day="30" validFrom="2015" validTo="2015" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
-    <Fixed month="DECEMBER" day="1" validFrom="2016" validTo="2016" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
-    <Fixed month="NOVEMBER" day="30" validFrom="2017" validTo="2018" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
+    <Fixed month="DECEMBER" day="1" validFrom="2015" validTo="2016" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
+    <Fixed month="NOVEMBER" day="30" validFrom="2017" validTo="2017" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
     <Fixed month="DECEMBER" day="1" validFrom="2019" validTo="2022" descriptionPropertiesKey="AE_COMMEMORATION_DAY"/>
     <Fixed month="DECEMBER" day="2" descriptionPropertiesKey="NATIONAL_DAY"/>
     <Fixed month="DECEMBER" day="3" descriptionPropertiesKey="NATIONAL_DAY"/>
