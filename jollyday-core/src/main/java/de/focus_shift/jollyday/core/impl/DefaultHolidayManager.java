@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import static de.focus_shift.jollyday.core.util.CalendarUtil.contains;
 import static de.focus_shift.jollyday.core.util.ClassLoadingUtil.loadClass;
 import static java.util.Arrays.copyOfRange;
 import static java.util.stream.Collectors.toCollection;
@@ -40,6 +41,9 @@ import static java.util.stream.IntStream.rangeClosed;
  * It uses a list a parsers for parsing the different type of XML nodes.
  */
 public class DefaultHolidayManager extends HolidayManager {
+
+  // A move to the previous or next occurrence of a weekday can shift a holiday by at most six days.
+  private static final int MAX_MOVE_DAYS = 6;
 
   private static final Logger LOG = LoggerFactory.getLogger(DefaultHolidayManager.class);
 
@@ -140,19 +144,40 @@ public class DefaultHolidayManager extends HolidayManager {
       .collect(toSet());
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Calls <code>getHolidays(year, args)</code> for each year within the
-   * interval and returns a list of holidays which are then contained in the
-   * interval.
-   */
+  @Override
+  public boolean isHoliday(@NonNull final LocalDate localDate, @Nullable final HolidayType holidayType, @NonNull final String... args) {
+    if (super.isHoliday(localDate, holidayType, args)) {
+      return true;
+    }
+    if (mayIncludePreviousYear(localDate)) {
+      return contains(getHolidays(Year.of(localDate.getYear() - 1), args), localDate, holidayType);
+    }
+    if (mayIncludeNextYear(localDate)) {
+      return contains(getHolidays(Year.of(localDate.getYear() + 1), args), localDate, holidayType);
+    }
+    return false;
+  }
+
+  private static boolean mayIncludePreviousYear(final LocalDate date) {
+    return date.getYear() > Year.MIN_VALUE && date.getDayOfYear() <= MAX_MOVE_DAYS;
+  }
+
+  private static boolean mayIncludeNextYear(final LocalDate date) {
+    return date.getYear() < Year.MAX_VALUE && date.lengthOfYear() - date.getDayOfYear() < MAX_MOVE_DAYS;
+  }
+
   @Override
   public @NonNull Set<Holiday> getHolidays(@NonNull final LocalDate startDateInclusive, @NonNull final LocalDate endDateInclusive, @NonNull final String... args) {
     Objects.requireNonNull(startDateInclusive, "startDateInclusive is null");
     Objects.requireNonNull(endDateInclusive, "endDateInclusive is null");
 
-    return rangeClosed(startDateInclusive.getYear(), endDateInclusive.getYear())
+    if (startDateInclusive.isAfter(endDateInclusive)) {
+      return Set.of();
+    }
+    // Holidays are cached by their actual year but queried by their observed date.
+    final int firstYear = startDateInclusive.getYear() - (mayIncludePreviousYear(startDateInclusive) ? 1 : 0);
+    final int lastYear = endDateInclusive.getYear() + (mayIncludeNextYear(endDateInclusive) ? 1 : 0);
+    return rangeClosed(firstYear, lastYear)
       .mapToObj(Year::of)
       .map(year -> getHolidays(year, args))
       .flatMap(Collection::stream)
