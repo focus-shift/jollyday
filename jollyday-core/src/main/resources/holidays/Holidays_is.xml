@@ -6,23 +6,28 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY"/>
-    <Fixed month="FEBRUARY" day="18" descriptionPropertiesKey="INTERNATIONAL_WOMAN"/>
-    <Fixed month="MARCH" day="1" descriptionPropertiesKey="BEER_DAY"/>
+    <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY" localizedType="OBSERVANCE"/>
+    <Fixed month="FEBRUARY" day="18" descriptionPropertiesKey="INTERNATIONAL_WOMAN" localizedType="OBSERVANCE"/>
+    <Fixed month="MARCH" day="1" descriptionPropertiesKey="BEER_DAY" localizedType="OBSERVANCE"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="MAY_DAY"/>
-    <Fixed month="MAY" day="13" descriptionPropertiesKey="MOTHERS_DAY"/>
+    <Fixed month="MAY" day="13" descriptionPropertiesKey="MOTHERS_DAY" localizedType="OBSERVANCE"/>
     <Fixed month="JUNE" day="17" descriptionPropertiesKey="NATIONAL_DAY"/>
-    <Fixed month="JUNE" day="24" descriptionPropertiesKey="JONSMESSA"/>
-    <Fixed month="NOVEMBER" day="16" descriptionPropertiesKey="LANGUAGE_DAY"/>
-    <Fixed month="DECEMBER" day="1" descriptionPropertiesKey="SELF_GOVERNANCE"/>
+    <Fixed month="JUNE" day="24" descriptionPropertiesKey="JONSMESSA" localizedType="OBSERVANCE"/>
+    <Fixed month="NOVEMBER" day="16" descriptionPropertiesKey="LANGUAGE_DAY" localizedType="OBSERVANCE"/>
+    <Fixed month="DECEMBER" day="1" descriptionPropertiesKey="SELF_GOVERNANCE" localizedType="OBSERVANCE"/>
     <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="BOXING_DAY"/>
     <Fixed month="DECEMBER" day="31" descriptionPropertiesKey="NEW_YEARS_EVE"/>
     <FixedWeekday which="FIRST" weekday="MONDAY" month="AUGUST" descriptionPropertiesKey="COMMERCE_DAY"/>
+    <ChristianHoliday type="MAUNDY_THURSDAY"/>
+    <ChristianHoliday type="GOOD_FRIDAY"/>
     <ChristianHoliday type="EASTER"/>
     <ChristianHoliday type="EASTER_MONDAY"/>
-    <FixedWeekdayBetweenFixed weekday="FRIDAY" descriptionPropertiesKey="HUSBANDS_DAY">
+    <ChristianHoliday type="ASCENSION_DAY"/>
+    <ChristianHoliday type="PENTECOST"/>
+    <ChristianHoliday type="WHIT_MONDAY"/>
+    <FixedWeekdayBetweenFixed weekday="FRIDAY" descriptionPropertiesKey="HUSBANDS_DAY" localizedType="OBSERVANCE">
       <from month="JANUARY" day="19"/>
       <to month="JANUARY" day="25"/>
     </FixedWeekdayBetweenFixed>
@@ -36,6 +41,7 @@
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:IS</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:IS</Source>
     <Source of="Lög nr. 88/1971 um 40 stunda vinnuviku, 6. gr.">https://www.althingi.is/lagas/nuna/1971088.html</Source>
+    <Source>https://vinnurettur.asi.is/vinnurettarvefur/vinnurettur/rettindi-og-skyldur/orlof-og-fridagar/aukafridagar-aukahelgidagar/aukafridagar-skv-logum-um-40-stunda-vinnuviku/</Source>
   </Sources>
 
   <!-- Section 6 of law 88/1971 sets the non-working days nationally. Its only derogation,
