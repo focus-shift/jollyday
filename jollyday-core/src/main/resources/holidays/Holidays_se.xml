@@ -9,16 +9,16 @@
     <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
     <Fixed month="JUNE" day="6" descriptionPropertiesKey="NATIONAL_DAY"/>
-    <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE"/>
+    <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE" localizedType="BANK_HOLIDAY"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="BOXING_DAY"/>
-    <Fixed month="DECEMBER" day="31" descriptionPropertiesKey="NEW_YEARS_EVE"/>
+    <Fixed month="DECEMBER" day="31" descriptionPropertiesKey="NEW_YEARS_EVE" localizedType="BANK_HOLIDAY"/>
     <ChristianHoliday type="EASTER"/>
     <ChristianHoliday type="GOOD_FRIDAY"/>
     <ChristianHoliday type="EASTER_MONDAY"/>
     <ChristianHoliday type="ASCENSION_DAY"/>
     <ChristianHoliday type="PENTECOST"/>
-    <FixedWeekdayBetweenFixed weekday="FRIDAY" descriptionPropertiesKey="MIDSUMMER_EVE">
+    <FixedWeekdayBetweenFixed weekday="FRIDAY" descriptionPropertiesKey="MIDSUMMER_EVE" localizedType="BANK_HOLIDAY">
       <from month="JUNE" day="19"/>
       <to month="JUNE" day="25"/>
     </FixedWeekdayBetweenFixed>
@@ -36,6 +36,8 @@
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Sweden</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:SE</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:SE</Source>
+    <Source of="Lag (1989:253) om allmänna helgdagar">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/</Source>
+    <Source of="Svenska Bankföreningen, bankfria helgdagar">https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/</Source>
   </Sources>
 
   <SubConfigurations hierarchy="ab" description="Stockholm">
