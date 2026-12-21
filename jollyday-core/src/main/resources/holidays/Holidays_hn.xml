@@ -9,10 +9,34 @@
     <Fixed month="APRIL" day="14" descriptionPropertiesKey="AMERICAS_DAY"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
     <Fixed month="SEPTEMBER" day="15" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
-    <Fixed month="OCTOBER" day="3" descriptionPropertiesKey="FRANCISCO_MORAZAN_DAY"/>
-    <Fixed month="OCTOBER" day="12" descriptionPropertiesKey="COLUMBUS_DAY"/>
-    <Fixed month="OCTOBER" day="21" descriptionPropertiesKey="ARMY_DAY"/>
+    <Fixed month="OCTOBER" day="3" validTo="2013" descriptionPropertiesKey="FRANCISCO_MORAZAN_DAY"/>
+    <Fixed month="OCTOBER" day="12" validTo="2013" descriptionPropertiesKey="COLUMBUS_DAY"/>
+    <Fixed month="OCTOBER" day="21" validTo="2013" descriptionPropertiesKey="ARMY_DAY"/>
+    <!-- Decreto 75-2014: Wednesday to Friday of the last week of October -->
+    <Fixed month="OCTOBER" day="29" validFrom="2014" validTo="2014" descriptionPropertiesKey="FRANCISCO_MORAZAN_DAY"/>
+    <Fixed month="OCTOBER" day="30" validFrom="2014" validTo="2014" descriptionPropertiesKey="COLUMBUS_DAY"/>
+    <Fixed month="OCTOBER" day="31" validFrom="2014" validTo="2014" descriptionPropertiesKey="ARMY_DAY"/>
+    <!-- Decretos 126-2020 and 145-2020, PCM-135-2020 as amended by PCM-148-2020: moved to December in 2020 only -->
+    <Fixed month="DECEMBER" day="24" validFrom="2020" validTo="2020" descriptionPropertiesKey="FRANCISCO_MORAZAN_DAY"/>
+    <Fixed month="DECEMBER" day="30" validFrom="2020" validTo="2020" descriptionPropertiesKey="COLUMBUS_DAY"/>
+    <Fixed month="DECEMBER" day="31" validFrom="2020" validTo="2020" descriptionPropertiesKey="ARMY_DAY"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
+
+    <!-- Decreto 78-2015, Semana Morazánica: from the first Wednesday of October to the Friday after it -->
+    <RelativeToWeekdayInMonth weekday="THURSDAY" when="AFTER" validFrom="2015" validTo="2019" descriptionPropertiesKey="COLUMBUS_DAY">
+      <FixedWeekday which="FIRST" weekday="WEDNESDAY" month="OCTOBER"/>
+    </RelativeToWeekdayInMonth>
+    <RelativeToWeekdayInMonth weekday="THURSDAY" when="AFTER" validFrom="2021" descriptionPropertiesKey="COLUMBUS_DAY">
+      <FixedWeekday which="FIRST" weekday="WEDNESDAY" month="OCTOBER"/>
+    </RelativeToWeekdayInMonth>
+    <RelativeToWeekdayInMonth weekday="FRIDAY" when="AFTER" validFrom="2015" validTo="2019" descriptionPropertiesKey="ARMY_DAY">
+      <FixedWeekday which="FIRST" weekday="WEDNESDAY" month="OCTOBER"/>
+    </RelativeToWeekdayInMonth>
+    <RelativeToWeekdayInMonth weekday="FRIDAY" when="AFTER" validFrom="2021" descriptionPropertiesKey="ARMY_DAY">
+      <FixedWeekday which="FIRST" weekday="WEDNESDAY" month="OCTOBER"/>
+    </RelativeToWeekdayInMonth>
+    <FixedWeekday which="FIRST" weekday="WEDNESDAY" month="OCTOBER" validFrom="2015" validTo="2019" descriptionPropertiesKey="FRANCISCO_MORAZAN_DAY"/>
+    <FixedWeekday which="FIRST" weekday="WEDNESDAY" month="OCTOBER" validFrom="2021" descriptionPropertiesKey="FRANCISCO_MORAZAN_DAY"/>
 
     <ChristianHoliday type="MAUNDY_THURSDAY"/>
     <ChristianHoliday type="GOOD_FRIDAY"/>
@@ -22,6 +46,9 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Honduras</Source>
+    <Source>https://www.tsc.gob.hn/web/leyes/DECRETO%20No%2075-2014%20Unificaci%C3%B3n%20y%20traslado%20feriados%20mes%20de%20octubre.pdf</Source>
+    <Source>https://www.tsc.gob.hn/web/leyes/Decreto_78-2015_Traslado_de_Feriados_Octubre.pdf</Source>
+    <Source>https://www.tsc.gob.hn/web/leyes/PCM-148-2020.pdf</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:HN</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:HN</Source>
   </Sources>
