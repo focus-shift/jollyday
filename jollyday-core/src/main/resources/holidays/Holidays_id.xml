@@ -11,8 +11,8 @@
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
     <!-- Labour Day: Keppres No. 24 of 2013, a holiday again from 2014 -->
     <Fixed month="MAY" day="1" validFrom="2014" descriptionPropertiesKey="LABOUR_DAY"/>
-    <!-- Pancasila Day: Keppres No. 24 of 2016 -->
-    <Fixed month="JUNE" day="1" validFrom="2016" descriptionPropertiesKey="PANCASILA_DAY"/>
+    <!-- Pancasila Day: Keppres No. 24 of 2016, a holiday from 2017 -->
+    <Fixed month="JUNE" day="1" validFrom="2017" descriptionPropertiesKey="PANCASILA_DAY"/>
     <Fixed month="AUGUST" day="17" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
 
@@ -22,10 +22,133 @@
          national holidays. The government sets their dates each year in the SKB 3 Menteri,
          sometimes on a different day than the astronomical calculation, so they are defined
          per year, the same way Holidays_kr.xml and Holidays_mn.xml do it.
-         Covered: 2020-2027. Outside these years the Islamic holidays are calculated (see the
-         IslamicHoliday elements below); Chinese New Year, Nyepi and Vesak can't be calculated and
-         are not yet covered before 2020 and from 2028.
+         Covered: 2007-2012 and 2014-2027. Outside these years the Islamic holidays are calculated
+         (see the IslamicHoliday elements below); Chinese New Year (a holiday since 2003, Keppres
+         No. 19 of 2002), Nyepi and Vesak can't be calculated and are not yet covered before 2007,
+         in 2013 and from 2028.
          ================================================================================== -->
+    <!-- 2007 -->
+    <Fixed month="JANUARY" day="20" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="FEBRUARY" day="18" validFrom="2007" validTo="2007" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="19" validFrom="2007" validTo="2007" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MARCH" day="31" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="JUNE" day="1" validFrom="2007" validTo="2007" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="AUGUST" day="11" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="OCTOBER" day="13" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="OCTOBER" day="14" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="DECEMBER" day="20" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <!-- 2008 -->
+    <Fixed month="JANUARY" day="10" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="FEBRUARY" day="7" validFrom="2008" validTo="2008" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="7" validFrom="2008" validTo="2008" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MARCH" day="20" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="MAY" day="20" validFrom="2008" validTo="2008" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="30" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="OCTOBER" day="1" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="OCTOBER" day="2" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="DECEMBER" day="8" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="DECEMBER" day="29" validFrom="2008" validTo="2008" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <!-- 2009 -->
+    <Fixed month="JANUARY" day="26" validFrom="2009" validTo="2009" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="9" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="MARCH" day="26" validFrom="2009" validTo="2009" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="9" validFrom="2009" validTo="2009" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="20" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="SEPTEMBER" day="21" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.ID_AL_FITR"/> <!-- the decree kept 21 and 22 September after 1 Syawal was set on 20 September -->
+    <Fixed month="SEPTEMBER" day="22" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="NOVEMBER" day="27" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="DECEMBER" day="18" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <!-- 2010 -->
+    <Fixed month="FEBRUARY" day="14" validFrom="2010" validTo="2010" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="26" validFrom="2010" validTo="2010" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="MARCH" day="16" validFrom="2010" validTo="2010" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="28" validFrom="2010" validTo="2010" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="10" validFrom="2010" validTo="2010" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="SEPTEMBER" day="10" validFrom="2010" validTo="2010" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="SEPTEMBER" day="11" validFrom="2010" validTo="2010" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="NOVEMBER" day="17" validFrom="2010" validTo="2010" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="DECEMBER" day="7" validFrom="2010" validTo="2010" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <!-- 2011 -->
+    <Fixed month="FEBRUARY" day="3" validFrom="2011" validTo="2011" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="15" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="MARCH" day="5" validFrom="2011" validTo="2011" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="17" validFrom="2011" validTo="2011" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="29" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="AUGUST" day="30" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="AUGUST" day="31" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="NOVEMBER" day="6" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="NOVEMBER" day="27" validFrom="2011" validTo="2011" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <!-- 2012 -->
+    <Fixed month="JANUARY" day="23" validFrom="2012" validTo="2012" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="5" validFrom="2012" validTo="2012" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="MARCH" day="23" validFrom="2012" validTo="2012" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="6" validFrom="2012" validTo="2012" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="17" validFrom="2012" validTo="2012" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="AUGUST" day="19" validFrom="2012" validTo="2012" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="AUGUST" day="20" validFrom="2012" validTo="2012" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="OCTOBER" day="26" validFrom="2012" validTo="2012" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="NOVEMBER" day="15" validFrom="2012" validTo="2012" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <!-- 2014 -->
+    <Fixed month="JANUARY" day="14" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="JANUARY" day="31" validFrom="2014" validTo="2014" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="31" validFrom="2014" validTo="2014" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="15" validFrom="2014" validTo="2014" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="MAY" day="27" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="JULY" day="28" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="JULY" day="29" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="OCTOBER" day="5" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="OCTOBER" day="25" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <!-- 2015 -->
+    <Fixed month="JANUARY" day="3" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <Fixed month="FEBRUARY" day="19" validFrom="2015" validTo="2015" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="21" validFrom="2015" validTo="2015" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="16" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="JUNE" day="2" validFrom="2015" validTo="2015" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="17" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="JULY" day="18" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="SEPTEMBER" day="24" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="OCTOBER" day="14" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="DECEMBER" day="24" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2016 -->
+    <Fixed month="FEBRUARY" day="8" validFrom="2016" validTo="2016" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="9" validFrom="2016" validTo="2016" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="MAY" day="6" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MAY" day="22" validFrom="2016" validTo="2016" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="6" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="JULY" day="7" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="SEPTEMBER" day="12" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="OCTOBER" day="2" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="DECEMBER" day="12" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2017 -->
+    <Fixed month="JANUARY" day="28" validFrom="2017" validTo="2017" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="28" validFrom="2017" validTo="2017" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="24" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MAY" day="11" validFrom="2017" validTo="2017" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="25" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="JUNE" day="26" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="SEPTEMBER" day="21" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="DECEMBER" day="1" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2018 -->
+    <Fixed month="FEBRUARY" day="16" validFrom="2018" validTo="2018" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="17" validFrom="2018" validTo="2018" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="14" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MAY" day="29" validFrom="2018" validTo="2018" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="15" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="JUNE" day="16" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="AUGUST" day="22" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="SEPTEMBER" day="11" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="NOVEMBER" day="20" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
+    <!-- 2019 -->
+    <Fixed month="FEBRUARY" day="5" validFrom="2019" validTo="2019" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="MARCH" day="7" validFrom="2019" validTo="2019" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="3" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="MAY" day="19" validFrom="2019" validTo="2019" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JUNE" day="5" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
+    <Fixed month="JUNE" day="6" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="AUGUST" day="11" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="NOVEMBER" day="9" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
     <!-- 2020 -->
     <Fixed month="JANUARY" day="25" validFrom="2020" validTo="2020" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
     <Fixed month="MARCH" day="22" validFrom="2020" validTo="2020" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
@@ -120,23 +243,41 @@
 
     <!-- Calculated dates outside the years the SKB 3 Menteri covers above; the government date can differ
          by a day. When the next year is added above, move validFrom on. -->
-    <IslamicHoliday type="LAILAT_AL_MIRAJ" validTo="2019"/>
+    <IslamicHoliday type="LAILAT_AL_MIRAJ" validTo="2006"/>
+    <IslamicHoliday type="LAILAT_AL_MIRAJ" validFrom="2013" validTo="2013"/>
     <IslamicHoliday type="LAILAT_AL_MIRAJ" validFrom="2028"/>
-    <IslamicHoliday type="ID_AL_FITR" validTo="2019"/>
+    <IslamicHoliday type="ID_AL_FITR" validTo="2006"/>
+    <IslamicHoliday type="ID_AL_FITR" validFrom="2013" validTo="2013"/>
     <IslamicHoliday type="ID_AL_FITR" validFrom="2028"/>
-    <IslamicHoliday type="ID_AL_FITR_2" validTo="2019"/>
+    <IslamicHoliday type="ID_AL_FITR_2" validTo="2006"/>
+    <IslamicHoliday type="ID_AL_FITR_2" validFrom="2013" validTo="2013"/>
     <IslamicHoliday type="ID_AL_FITR_2" validFrom="2028"/>
-    <IslamicHoliday type="ID_UL_ADHA" validTo="2019"/>
+    <IslamicHoliday type="ID_UL_ADHA" validTo="2006"/>
+    <IslamicHoliday type="ID_UL_ADHA" validFrom="2013" validTo="2013"/>
     <IslamicHoliday type="ID_UL_ADHA" validFrom="2028"/>
-    <IslamicHoliday type="NEWYEAR" validTo="2019"/>
+    <IslamicHoliday type="NEWYEAR" validTo="2006"/>
+    <IslamicHoliday type="NEWYEAR" validFrom="2013" validTo="2013"/>
     <IslamicHoliday type="NEWYEAR" validFrom="2028"/>
-    <IslamicHoliday type="MAWLID_AN_NABI" validTo="2019"/>
+    <IslamicHoliday type="MAWLID_AN_NABI" validTo="2006"/>
+    <IslamicHoliday type="MAWLID_AN_NABI" validFrom="2013" validTo="2013"/>
     <IslamicHoliday type="MAWLID_AN_NABI" validFrom="2028"/>
   </Holidays>
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia</Source>
     <Source>https://id.wikipedia.org/wiki/Hari_libur_di_Indonesia</Source>
+    <Source of="SKB 3 Menteri 2007">https://papua.go.id/view-detail-berita-717/index.html</Source>
+    <Source of="SKB 3 Menteri 2008">https://esdm.go.id/id/media-center/pengumuman/hari-libur-cuti-bersama-tahun-2008</Source>
+    <Source of="SKB 3 Menteri 2009">https://www.djkn.kemenkeu.go.id/berita/baca/2201/Libur-Nasional-dan-Cuti-Bersama-2009.html</Source>
+    <Source of="SKB 3 Menteri 2010">https://kemenag.go.id/nasional/skb-3-menteri-ditandatangani-tentang-hari-libur-nasional-cuti-bersama-2010-dikurangi-qxyh4w</Source>
+    <Source of="SKB 3 Menteri 2011">https://kemenag.go.id/nasional/pemerintah-tetapkan-libur-nasional-dan-cuti-bersama-2011-q5on3d</Source>
+    <Source of="SKB 3 Menteri 2012">https://kemenag.go.id/nasional/skb-3-menteri-tentang-hari-libur-nasional-dan-cuti-bersama-2012-ditandatangani-72z93v</Source>
+    <Source of="National holidays 2014 (OJK)">https://www.ojk.go.id/en/berita-dan-kegiatan/info-terkini/Pages/decision-on-ojks-2014-national-holidays-and-joint-leave.aspx</Source>
+    <Source of="SKB 3 Menteri 2015 (amended)">https://jdih.kemnaker.go.id/peraturan/detail/549</Source>
+    <Source of="SKB 3 Menteri 2016">https://jdih.kemnaker.go.id/peraturan/detail/619</Source>
+    <Source of="SKB 3 Menteri 2017 (amended)">https://jdih.kemnaker.go.id/peraturan/detail/1360</Source>
+    <Source of="SKB 3 Menteri 2018 (amended)">https://jdih.kemnaker.go.id/peraturan/detail/1545</Source>
+    <Source of="SKB 3 Menteri 2019">https://jdih.kemnaker.go.id/peraturan/detail/1570</Source>
     <Source of="SKB 3 Menteri 2020 (amended)">https://web.archive.org/web/20250413193142/https://setkab.go.id/pemerintah-keluarkan-skb-3-menteri-hapus-tiga-hari-cuti-bersama-2020/</Source>
     <Source of="SKB 3 Menteri 2021 (amended)">https://web.archive.org/web/20250413193249/https://setkab.go.id/inilah-perubahan-hari-libur-nasional-dan-cuti-bersama-tahun-2021/</Source>
     <Source of="SKB 3 Menteri 2022">https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2022/</Source>
@@ -146,6 +287,8 @@
     <Source of="SKB 3 Menteri 2025">https://web.archive.org/web/20250413193349/https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2025/</Source>
     <Source of="SKB 3 Menteri 2026">https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026</Source>
     <Source of="SKB 3 Menteri 2027">https://web.archive.org/web/20260917182154/https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027</Source>
+    <Source of="Keppres No. 19 of 2002 (Chinese New Year)">https://peraturan.bpk.go.id/Details/56514/keppres-no-19-tahun-2002</Source>
+    <Source of="Keppres No. 24 of 2016 (Pancasila Day from 2017)">https://setkab.go.id/berlaku-mulai-2017-presiden-jokowi-tetapkan-1-juni-sebagai-hari-libur-nasional/</Source>
     <Source of="Keppres No. 22 of 2020 (regional elections 2020)">https://web.archive.org/web/20241226224121/https://peraturan.bpk.go.id/Details/152704/keppres-no-22-tahun-2020</Source>
     <Source of="Keppres No. 10 of 2024 (general election 2024)">https://web.archive.org/web/20250413192801/https://peraturan.bpk.go.id/Details/277337/keppres-no-10-tahun-2024</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:ID</Source>
