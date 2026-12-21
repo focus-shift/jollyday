@@ -23,6 +23,8 @@
     </Fixed>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="BOXING_DAY">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+      <!-- Christmas Day on a Sunday is observed on Monday 26 December, Boxing Day on Tuesday 27 December -->
+      <MovingCondition substitute="MONDAY" with="NEXT" weekday="TUESDAY"/>
     </Fixed>
 
     <FixedWeekday which="THIRD" weekday="MONDAY" month="OCTOBER" descriptionPropertiesKey="HEROES"/>
@@ -34,6 +36,8 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Jamaica</Source>
+    <Source>https://www.mlss.gov.jm/wp-content/uploads/2017/11/The-Holidays-Public-General-Act.pdf</Source>
+    <Source>https://jis.gov.jm/christmas-day-to-be-celebrated-on-monday-december-26/</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:JM</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:JM</Source>
   </Sources>
