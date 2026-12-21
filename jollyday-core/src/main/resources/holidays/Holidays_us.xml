@@ -234,10 +234,15 @@
     <Holidays>
       <Fixed month="FEBRUARY" day="22" validFrom="1879" validTo="1967" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
       <FixedWeekday which="THIRD" weekday="MONDAY" month="FEBRUARY" validFrom="1968" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
+      <FixedWeekday which="THIRD" weekday="MONDAY" month="APRIL" descriptionPropertiesKey="PATRIOT"/>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="OCTOBER" validFrom="1934" descriptionPropertiesKey="COLUMBUS_DAY"/>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="OCTOBER" validFrom="2019" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
       <FixedWeekday which="FOURTH" weekday="FRIDAY" month="NOVEMBER" descriptionPropertiesKey="DAY_AFTER_THANKSGIVING"/>
     </Holidays>
+
+    <Sources>
+      <Source of="Legal holidays (4 M.R.S. s. 1051)">https://legislature.maine.gov/statutes/4/title4sec1051-1.html</Source>
+    </Sources>
   </SubConfigurations>
 
   <SubConfigurations hierarchy="md" description="Maryland">
@@ -256,9 +261,13 @@
     <Holidays>
       <Fixed month="FEBRUARY" day="22" validFrom="1879" validTo="1967" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
       <FixedWeekday which="THIRD" weekday="MONDAY" month="FEBRUARY" validFrom="1968" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
-      <FixedWeekday which="THIRD" weekday="MONDAY" month="APRIL" descriptionPropertiesKey="PATRIOT" localizedType="OBSERVANCE"/>
+      <FixedWeekday which="THIRD" weekday="MONDAY" month="APRIL" descriptionPropertiesKey="PATRIOT"/>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="OCTOBER" validFrom="1934" descriptionPropertiesKey="COLUMBUS_DAY"/>
     </Holidays>
+
+    <Sources>
+      <Source of="Legal holidays (M.G.L. c. 4, s. 7, cl. 18)">https://malegislature.gov/Laws/GeneralLaws/PartI/TitleI/Chapter4/Section7</Source>
+    </Sources>
     <SubConfigurations hierarchy="sc" description="Suffolk County">
       <Holidays>
         <Fixed month="MARCH" day="17" descriptionPropertiesKey="EVACUATION"/>
