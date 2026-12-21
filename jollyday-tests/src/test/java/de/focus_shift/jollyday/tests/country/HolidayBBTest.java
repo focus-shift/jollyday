@@ -7,6 +7,7 @@ import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.DayOfWeek.MONDAY;
 import static java.time.DayOfWeek.SUNDAY;
 import static java.time.DayOfWeek.TUESDAY;
+import static java.time.Month.APRIL;
 import static java.time.Month.AUGUST;
 import static java.time.Month.DECEMBER;
 import static java.time.Month.JANUARY;
@@ -22,10 +23,10 @@ class HolidayBBTest {
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("NATIONAL_HEROES_DAY", JANUARY, 24)
+      .hasFixedHoliday("ERROL_BARROW_DAY", JANUARY, 21)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("ERROL_BARROW_DAY", NOVEMBER, 16)
+      .hasFixedHoliday("NATIONAL_HEROES_DAY", APRIL, 28)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
