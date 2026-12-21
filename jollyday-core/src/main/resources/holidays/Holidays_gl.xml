@@ -7,9 +7,11 @@
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
     <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY" localizedType="OBSERVANCE"/>
+    <Fixed month="JUNE" day="5" descriptionPropertiesKey="CONSTITUTION_DAY" localizedType="BANK_HOLIDAY"/>
     <Fixed month="JUNE" day="21" descriptionPropertiesKey="ULLORTUNEQ"/>
     <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE"/>
-    <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="STEPHENS"/>
+    <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="FIRST_CHRISTMAS_DAY"/>
+    <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="SECOND_CHRISTMAS_DAY"/>
     <Fixed month="DECEMBER" day="31" descriptionPropertiesKey="NEW_YEARS_EVE" localizedType="OBSERVANCE"/>
 
     <ChristianHoliday type="GENERAL_PRAYER_DAY"/>
@@ -29,8 +31,10 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Greenland</Source>
+    <Source of="Nordic Council of Ministers, Helligdage i Grønland">https://www.norden.org/da/info-norden/helligdage-i-groenland</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:GL</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:GL</Source>
+    <Source of="GrønlandsBANKEN, Almindelige forretningsbetingelser - Privatkunder, bankdage">https://www.banken.gl/media/ztudqmm1/almindelige-forretningsbetingelser-privat.pdf</Source>
   </Sources>
 
   <SubConfigurations hierarchy="av" description="Avannaata">
