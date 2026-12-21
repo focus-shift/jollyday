@@ -5,13 +5,45 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
-    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="FEBRUARY" day="18" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
-    <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
-     <Fixed month="MAY" day="25" descriptionPropertiesKey="AFRICAN_FREEDOM_DAY"/>
-     <Fixed month="JULY" day="22" descriptionPropertiesKey="REVOLUTION"/>
-     <Fixed month="AUGUST" day="15" descriptionPropertiesKey="ASSUMPTION_DAY"/>
-     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
+    <!-- Since the Media Advisory on Public Holidays of 19 July 2021, a public holiday on a Saturday or Sunday
+         is followed by a public holiday on the next Monday. -->
+    <Fixed month="JANUARY" day="1" validTo="2021" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="1" validFrom="2022" descriptionPropertiesKey="NEW_YEAR">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="18" validTo="2021" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
+    <Fixed month="FEBRUARY" day="18" validFrom="2022" descriptionPropertiesKey="INDEPENDENCE_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="1" validTo="2021" descriptionPropertiesKey="LABOUR_DAY"/>
+    <Fixed month="MAY" day="1" validFrom="2022" descriptionPropertiesKey="LABOUR_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="25" validTo="2021" descriptionPropertiesKey="AFRICAN_FREEDOM_DAY"/>
+    <Fixed month="MAY" day="25" validFrom="2022" descriptionPropertiesKey="AFRICAN_FREEDOM_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="JULY" day="22" descriptionPropertiesKey="REVOLUTION"/>
+    <Fixed month="AUGUST" day="15" validTo="2020" descriptionPropertiesKey="ASSUMPTION_DAY"/>
+    <Fixed month="AUGUST" day="15" validFrom="2021" descriptionPropertiesKey="ASSUMPTION_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- Christmas on a Sunday is followed by Boxing Day on the Monday, so only Saturday is moved. -->
+    <Fixed month="DECEMBER" day="25" validTo="2020" descriptionPropertiesKey="CHRISTMAS"/>
+    <Fixed month="DECEMBER" day="25" validFrom="2021" descriptionPropertiesKey="CHRISTMAS">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <!-- Declared since 2017 at the latest. -->
+    <Fixed month="DECEMBER" day="26" validFrom="2017" validTo="2020" descriptionPropertiesKey="BOXING_DAY"/>
+    <Fixed month="DECEMBER" day="26" validFrom="2021" descriptionPropertiesKey="BOXING_DAY">
+      <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
 
      <ChristianHoliday type="GOOD_FRIDAY"/>
      <ChristianHoliday type="EASTER_MONDAY"/>
@@ -25,6 +57,9 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_the_Gambia</Source>
+    <Source>https://op.gov.gm/media-advisory-public-holidays</Source>
+    <Source>https://op.gov.gm/christmas-and-new-year-public-holidays</Source>
+    <Source>https://archive.statehouse.gm/node/381</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:GM</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:GM</Source>
   </Sources>
