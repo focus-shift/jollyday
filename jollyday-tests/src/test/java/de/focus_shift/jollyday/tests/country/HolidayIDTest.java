@@ -31,7 +31,7 @@ class HolidayIDTest {
     assertFor(INDONESIA)
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1).validFrom(Year.of(2014)).notValidBetween(Year.of(1900), Year.of(2013)).and()
-      .hasFixedHoliday("PANCASILA_DAY", JUNE, 1).validFrom(Year.of(2016)).notValidBetween(Year.of(1900), Year.of(2015)).and()
+      .hasFixedHoliday("PANCASILA_DAY", JUNE, 1).validFrom(Year.of(2017)).notValidBetween(Year.of(1900), Year.of(2016)).and()
       .hasFixedHoliday("INDEPENDENCE_DAY", AUGUST, 17).and()
       .hasFixedHoliday("CHRISTMAS", DECEMBER, 25).and()
       .hasChristianHoliday("GOOD_FRIDAY").validFrom(Year.of(1971)).notValidBetween(Year.of(1900), Year.of(1970)).and()
@@ -43,6 +43,27 @@ class HolidayIDTest {
   @Test
   void ensuresHolidaysSetPerYear() {
     assertFor(INDONESIA)
+      .hasFixedHoliday("CHINESE_NEW_YEAR", FEBRUARY, 18).validBetween(Year.of(2007), Year.of(2007)).and()
+      .hasFixedHoliday("NYEPI", MARCH, 19).validBetween(Year.of(2007), Year.of(2007)).and()
+      .hasFixedHoliday("VESAK_DAY", JUNE, 1).validBetween(Year.of(2007), Year.of(2007)).and()
+      .hasFixedHoliday("islamic.LAILAT_AL_MIRAJ", AUGUST, 11).validBetween(Year.of(2007), Year.of(2007)).and()
+      .hasFixedHoliday("islamic.NEWYEAR", JANUARY, 10).validBetween(Year.of(2008), Year.of(2008)).and()
+      .hasFixedHoliday("islamic.NEWYEAR", DECEMBER, 29).validBetween(Year.of(2008), Year.of(2008)).and()
+      .hasFixedHoliday("islamic.ID_AL_FITR", SEPTEMBER, 21).validBetween(Year.of(2009), Year.of(2009)).and()
+      .hasFixedHoliday("islamic.ID_AL_FITR_2", SEPTEMBER, 22).validBetween(Year.of(2009), Year.of(2009)).and()
+      .hasFixedHoliday("islamic.ID_UL_ADHA", NOVEMBER, 17).validBetween(Year.of(2010), Year.of(2010)).and()
+      .hasFixedHoliday("islamic.MAWLID_AN_NABI", FEBRUARY, 5).validBetween(Year.of(2012), Year.of(2012)).and()
+      .hasFixedHoliday("islamic.ID_UL_ADHA", OCTOBER, 5).validBetween(Year.of(2014), Year.of(2014)).and()
+      .hasFixedHoliday("islamic.MAWLID_AN_NABI", JANUARY, 3).validBetween(Year.of(2015), Year.of(2015)).and()
+      .hasFixedHoliday("islamic.MAWLID_AN_NABI", DECEMBER, 24).validBetween(Year.of(2015), Year.of(2015)).and()
+      .hasFixedHoliday("islamic.LAILAT_AL_MIRAJ", MAY, 6).validBetween(Year.of(2016), Year.of(2016)).and()
+      .hasFixedHoliday("islamic.MAWLID_AN_NABI", DECEMBER, 1).validBetween(Year.of(2017), Year.of(2017)).and()
+      .hasFixedHoliday("CHINESE_NEW_YEAR", FEBRUARY, 5).validBetween(Year.of(2019), Year.of(2019)).and()
+      .hasFixedHoliday("NYEPI", MARCH, 7).validBetween(Year.of(2019), Year.of(2019)).and()
+      .hasFixedHoliday("VESAK_DAY", MAY, 19).validBetween(Year.of(2019), Year.of(2019)).and()
+      .hasFixedHoliday("islamic.ID_AL_FITR", JUNE, 5).validBetween(Year.of(2019), Year.of(2019)).and()
+      .hasFixedHoliday("islamic.ID_AL_FITR_2", JUNE, 6).validBetween(Year.of(2019), Year.of(2019)).and()
+      .hasFixedHoliday("islamic.NEWYEAR", SEPTEMBER, 1).validBetween(Year.of(2019), Year.of(2019)).and()
       .hasFixedHoliday("CHINESE_NEW_YEAR", JANUARY, 25).validBetween(Year.of(2020), Year.of(2020)).and()
       .hasFixedHoliday("islamic.LAILAT_AL_MIRAJ", MARCH, 22).validBetween(Year.of(2020), Year.of(2020)).and()
       .hasFixedHoliday("NYEPI", MARCH, 25).validBetween(Year.of(2020), Year.of(2020)).and()
@@ -138,13 +159,29 @@ class HolidayIDTest {
   }
 
   /**
-   * In 2021 the government moved Islamic New Year a day past the calculated date, so only its date may appear.
+   * In 2019 and 2021 the government set Islamic New Year a day past the calculated date, so only its date may appear.
    */
   @Test
   void ensuresCalculatedIslamicHolidaysDoNotDuplicateTheYearsSetPerYear() {
-    assertThat(HolidayManager.getInstance(create(INDONESIA)).getHolidays(Year.of(2021)))
+    final HolidayManager holidayManager = HolidayManager.getInstance(create(INDONESIA));
+    assertThat(holidayManager.getHolidays(Year.of(2019)))
+      .filteredOn(holiday -> holiday.getPropertiesKey().equals("islamic.NEWYEAR"))
+      .extracting(Holiday::getDate)
+      .containsExactly(LocalDate.of(2019, SEPTEMBER, 1));
+    assertThat(holidayManager.getHolidays(Year.of(2021)))
       .filteredOn(holiday -> holiday.getPropertiesKey().equals("islamic.NEWYEAR"))
       .extracting(Holiday::getDate)
       .containsExactly(LocalDate.of(2021, AUGUST, 11));
+  }
+
+  /**
+   * 2013 is not set per year, so its Islamic holidays are calculated and the other lunar holidays are missing.
+   */
+  @Test
+  void ensuresIslamicHolidaysAreCalculatedIn2013() {
+    assertThat(HolidayManager.getInstance(create(INDONESIA)).getHolidays(Year.of(2013)))
+      .filteredOn(holiday -> holiday.getPropertiesKey().equals("islamic.NEWYEAR"))
+      .extracting(Holiday::getDate)
+      .containsExactly(LocalDate.of(2013, NOVEMBER, 4));
   }
 }
