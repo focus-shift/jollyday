@@ -5,11 +5,12 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
-    <!-- New Year's Day - exempt from the substitute holiday rule -->
-    <Fixed month="JANUARY" day="1" validFrom="1949" descriptionPropertiesKey="NEW_YEAR"/>
+    <!-- New Year's Day - exempt from the substitute holiday rule; the first holiday regulation
+         came into force on 4 June 1949, so the January days count from 1950 -->
+    <Fixed month="JANUARY" day="1" validFrom="1950" descriptionPropertiesKey="NEW_YEAR"/>
     <!-- 2 and 3 January were also public holidays until 1998 and 1989 respectively -->
-    <Fixed month="JANUARY" day="2" validFrom="1949" validTo="1998" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="JANUARY" day="3" validFrom="1949" validTo="1989" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="2" validFrom="1950" validTo="1998" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="3" validFrom="1950" validTo="1989" descriptionPropertiesKey="NEW_YEAR"/>
 
     <!-- NOTE on the substitute-holiday (대체공휴일) model: under Korean law a substitute
          day is an ADDITIONAL day off and the statutory date remains a holiday.
@@ -26,8 +27,12 @@
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
 
-    <!-- Arbor Day - was a public holiday until 2005 -->
-    <Fixed month="APRIL" day="5" validFrom="1949" validTo="2005" descriptionPropertiesKey="ARBOR"/>
+    <!-- Arbor Day - was a public holiday from 1950 until 2005; in 1960 it was replaced by
+         Erosion Control Day (Presidential Decree No. 1568), held on 21 March that year,
+         and Arbor Day was restored by State Council Decree No. 210 of 27 February 1961 -->
+    <Fixed month="APRIL" day="5" validFrom="1950" validTo="1959" descriptionPropertiesKey="ARBOR"/>
+    <Fixed month="MARCH" day="21" validFrom="1960" validTo="1960" descriptionPropertiesKey="EROSION_CONTROL_DAY"/>
+    <Fixed month="APRIL" day="5" validFrom="1961" validTo="2005" descriptionPropertiesKey="ARBOR"/>
 
     <!-- Labour Day (근로자의 날) - since 1994 a statutory paid day off for private-sector
          employees under the Labor Standards Act (government offices open, banks closed);
@@ -67,6 +72,10 @@
     <!-- Armed Forces Day - was a public holiday 1976 to 1990 -->
     <Fixed month="OCTOBER" day="1" validFrom="1976" validTo="1990" descriptionPropertiesKey="ARMED_FORCES_DAY"/>
 
+    <!-- United Nations Day - public holiday from Presidential Decree No. 392 (1950) until
+         Presidential Decree No. 8235 (1976) -->
+    <Fixed month="OCTOBER" day="24" validFrom="1950" validTo="1975" descriptionPropertiesKey="UNITED_NATIONS_DAY"/>
+
     <!-- National Foundation Day - substitute holiday rule applies since August 2021 -->
     <Fixed month="OCTOBER" day="3" validFrom="1949" validTo="2020" descriptionPropertiesKey="NATIONAL_FOUNDATION_DAY"/>
     <Fixed month="OCTOBER" day="3" validFrom="2021" descriptionPropertiesKey="NATIONAL_FOUNDATION_DAY">
@@ -91,8 +100,19 @@
 
     <!-- ==================================================================================
          Statutory nationwide election days (공직선거법): listed as officially gazetted;
-         future election days are added once scheduled.
+         future election days are added once scheduled. Until September 2006 the day of each
+         term-expiration election was designated a temporary public holiday by the cabinet;
+         since Presidential Decree No. 19674 (6 September 2006) it is a public holiday by itself.
          ================================================================================== -->
+    <Fixed month="JUNE" day="13" validFrom="2002" validTo="2002" descriptionPropertiesKey="ELECTION_DAY"/>      <!-- local elections -->
+    <Fixed month="DECEMBER" day="19" validFrom="2002" validTo="2002" descriptionPropertiesKey="ELECTION_DAY"/>  <!-- presidential -->
+    <Fixed month="APRIL" day="15" validFrom="2004" validTo="2004" descriptionPropertiesKey="ELECTION_DAY"/>     <!-- National Assembly -->
+    <Fixed month="MAY" day="31" validFrom="2006" validTo="2006" descriptionPropertiesKey="ELECTION_DAY"/>       <!-- local elections -->
+    <Fixed month="DECEMBER" day="19" validFrom="2007" validTo="2007" descriptionPropertiesKey="ELECTION_DAY"/>  <!-- presidential -->
+    <Fixed month="APRIL" day="9" validFrom="2008" validTo="2008" descriptionPropertiesKey="ELECTION_DAY"/>      <!-- National Assembly -->
+    <Fixed month="JUNE" day="2" validFrom="2010" validTo="2010" descriptionPropertiesKey="ELECTION_DAY"/>       <!-- local elections -->
+    <Fixed month="APRIL" day="11" validFrom="2012" validTo="2012" descriptionPropertiesKey="ELECTION_DAY"/>     <!-- National Assembly -->
+    <Fixed month="DECEMBER" day="19" validFrom="2012" validTo="2012" descriptionPropertiesKey="ELECTION_DAY"/>  <!-- presidential -->
     <Fixed month="JUNE" day="4" validFrom="2014" validTo="2014" descriptionPropertiesKey="ELECTION_DAY"/>       <!-- local elections -->
     <Fixed month="APRIL" day="13" validFrom="2016" validTo="2016" descriptionPropertiesKey="ELECTION_DAY"/>     <!-- National Assembly -->
     <Fixed month="MAY" day="9" validFrom="2017" validTo="2017" descriptionPropertiesKey="ELECTION_DAY"/>        <!-- presidential -->
@@ -103,8 +123,10 @@
     <Fixed month="APRIL" day="10" validFrom="2024" validTo="2024" descriptionPropertiesKey="ELECTION_DAY"/>     <!-- National Assembly -->
     <Fixed month="JUNE" day="3" validFrom="2025" validTo="2025" descriptionPropertiesKey="ELECTION_DAY"/>       <!-- presidential -->
     <Fixed month="JUNE" day="3" validFrom="2026" validTo="2026" descriptionPropertiesKey="ELECTION_DAY"/>       <!-- local elections -->
+    <Fixed month="APRIL" day="12" validFrom="2028" validTo="2028" descriptionPropertiesKey="ELECTION_DAY"/>     <!-- National Assembly -->
 
     <!-- One-off temporary public holidays (임시공휴일) designated by cabinet decision -->
+    <Fixed month="JULY" day="1" validFrom="2002" validTo="2002" descriptionPropertiesKey="TEMPORARY_PUBLIC_HOLIDAY"/>
     <Fixed month="AUGUST" day="14" validFrom="2015" validTo="2015" descriptionPropertiesKey="TEMPORARY_PUBLIC_HOLIDAY"/>
     <Fixed month="MAY" day="6" validFrom="2016" validTo="2016" descriptionPropertiesKey="TEMPORARY_PUBLIC_HOLIDAY"/>
     <Fixed month="OCTOBER" day="2" validFrom="2017" validTo="2017" descriptionPropertiesKey="TEMPORARY_PUBLIC_HOLIDAY"/>
@@ -376,6 +398,16 @@
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_South_Korea</Source>
     <Source>https://www.data.go.kr/data/15012690/openapi.do</Source>
+    <Source>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=10289</Source>
+    <Source>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=10290</Source>
+    <Source>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=10397</Source>
+    <Source>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=10399</Source>
+    <Source>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=10403</Source>
+    <Source>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=75972</Source>
+    <Source>https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=002404&amp;chrClsCd=010102</Source>
+    <Source>https://info.nec.go.kr/main/main_previous_load.xhtml</Source>
+    <Source>https://astro.kasi.re.kr/life/post/calendarData?year=2028</Source>
+    <Source>https://theme.archives.go.kr/next/chronology/yearRecord.do?year=2002&amp;month=7&amp;day=1</Source>
     <Source>http://archive.today/2026.02.20-080801/https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283311&amp;ancYd=20260210%230000</Source>
     <Source>https://web.archive.org/web/20240429121214/https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EA%B3%B5%EC%84%9C%EC%9D%98%20%EA%B3%B5%ED%9C%B4%EC%9D%BC%EC%97%90%20%EA%B4%80%ED%95%9C%20%EA%B7%9C%EC%A0%95</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:KR</Source>
