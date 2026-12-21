@@ -11,7 +11,7 @@
     <Fixed month="AUGUST" day="20" descriptionPropertiesKey="STEPHENS"/>
     <Fixed month="OCTOBER" day="23" descriptionPropertiesKey="NATIONAL_DAY"/>
     <Fixed month="NOVEMBER" day="1" descriptionPropertiesKey="ALL_SAINTS"/>
-    <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE"/>
+    <Fixed month="DECEMBER" day="24" validFrom="2026" descriptionPropertiesKey="CHRISTMAS_EVE"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="STEPHENS"/>
     <ChristianHoliday type="EASTER"/>
@@ -25,6 +25,7 @@
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:HU</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:HU</Source>
     <Source of="2012. évi I. törvény a munka törvénykönyvéről, § 102">https://net.jogtar.hu/jogszabaly?docid=a1200001.tv</Source>
+    <Source of="2026. évi LXXII. törvény, december 24-e munkaszüneti nappá nyilvánítása">https://njt.jog.gov.hu/jogszabaly/2026-72-00-00</Source>
   </Sources>
 
   <!-- The list in section 102 of the 2012 Labour Code is exhaustive and nationwide.
