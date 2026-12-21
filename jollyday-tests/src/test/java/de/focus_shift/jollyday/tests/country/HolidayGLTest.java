@@ -3,6 +3,7 @@ package de.focus_shift.jollyday.tests.country;
 import org.junit.jupiter.api.Test;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.GREENLAND;
+import static de.focus_shift.jollyday.core.HolidayType.BANK_HOLIDAY;
 import static de.focus_shift.jollyday.core.HolidayType.OBSERVANCE;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.Month.DECEMBER;
@@ -17,6 +18,7 @@ class HolidayGLTest {
     assertFor(GREENLAND)
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
       .hasFixedHoliday("EPIPHANY", JANUARY, 6, OBSERVANCE).and()
+      .hasFixedHoliday("CONSTITUTION_DAY", JUNE, 5, BANK_HOLIDAY).and()
       .hasFixedHoliday("ULLORTUNEQ", JUNE, 21).and()
       .hasFixedHoliday("CHRISTMAS_EVE", DECEMBER, 24).and()
       .hasFixedHoliday("STEPHENS", DECEMBER, 25).and()
