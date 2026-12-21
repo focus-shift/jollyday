@@ -14,6 +14,11 @@
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="FIRST_CHRISTMAS_DAY"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="SECOND_CHRISTMAS_DAY"/>
 
+    <!-- One-off public holidays appointed under section 3 of the Public Holidays Act, 1995 -->
+    <Fixed month="OCTOBER" day="7" validFrom="2022" validTo="2022" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="16" validFrom="2022" validTo="2022" descriptionPropertiesKey="PUBLIC_HOLIDAY"/>
+    <Fixed month="SEPTEMBER" day="29" validFrom="2023" validTo="2023" descriptionPropertiesKey="ELECTION_DAY"/>
+
     <ChristianHoliday type="GOOD_FRIDAY"/>
     <ChristianHoliday type="EASTER_MONDAY"/>
     <ChristianHoliday type="ASCENSION_DAY"/>
@@ -22,6 +27,9 @@
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Lesotho</Source>
     <Source>https://www.gov.ls/index.php/en/about-government/government-and-services/public-holidays</Source>
+    <Source>https://www.gov.ls/download/7th-october-2022-is-a-public-holiday-home-affairs/</Source>
+    <Source>https://www.gov.ls/download/public-holiday-appointment-notice-2022/</Source>
+    <Source>https://www.lena.gov.ls/local-govt-day-appointed-public-holiday/</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:LS</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:LS</Source>
   </Sources>

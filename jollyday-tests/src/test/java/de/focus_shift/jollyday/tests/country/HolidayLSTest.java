@@ -10,6 +10,8 @@ import static java.time.Month.MARCH;
 import static java.time.Month.MAY;
 import static java.time.Month.JULY;
 import static java.time.Month.OCTOBER;
+import static java.time.Month.SEPTEMBER;
+import static java.time.Year.of;
 
 class HolidayLSTest {
   @Test
@@ -23,6 +25,12 @@ class HolidayLSTest {
       .hasFixedHoliday("INDEPENDENCE_DAY", OCTOBER, 4).and()
       .hasFixedHoliday("FIRST_CHRISTMAS_DAY", DECEMBER, 25).and()
       .hasFixedHoliday("SECOND_CHRISTMAS_DAY", DECEMBER, 26).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 7)
+        .validBetween(of(2022), of(2022)).and()
+      .hasFixedHoliday("PUBLIC_HOLIDAY", DECEMBER, 16)
+        .validBetween(of(2022), of(2022)).and()
+      .hasFixedHoliday("ELECTION_DAY", SEPTEMBER, 29)
+        .validBetween(of(2023), of(2023)).and()
       .hasChristianHoliday("GOOD_FRIDAY").and()
       .hasChristianHoliday("EASTER_MONDAY").and()
       .hasChristianHoliday("ASCENSION_DAY")
