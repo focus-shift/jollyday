@@ -11,6 +11,8 @@
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_AND_AGRICULTURE_DAY"/>
     <Fixed month="MAY" day="18" descriptionPropertiesKey="FLAG_AND_UNIVERSITIES_DAY"/>
     <Fixed month="AUGUST" day="15" descriptionPropertiesKey="ASSUMPTION_MARY"/>
+    <!-- Jour de Dessalines, arrêté of 17 September 2020 -->
+    <Fixed month="SEPTEMBER" day="20" validFrom="2020" descriptionPropertiesKey="DESSALINES_BIRTHDAY"/>
     <Fixed month="OCTOBER" day="17" descriptionPropertiesKey="DESSALINES_DAY"/>
     <Fixed month="NOVEMBER" day="1" descriptionPropertiesKey="ALL_SAINTS"/>
     <Fixed month="NOVEMBER" day="2" descriptionPropertiesKey="ALL_SOULS"/>
@@ -35,6 +37,7 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Haiti</Source>
+    <Source>https://www.primature.gouv.ht/ladministration-publique-les-ecoles-le-commerce-et-lindustrie-chomeront-le-mercredi-20-septempre-2023/</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:HT</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:HT</Source>
   </Sources>
