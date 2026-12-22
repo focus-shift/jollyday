@@ -38,8 +38,40 @@ class HolidayCLTest {
   void ensuresHolidays() {
     assertFor(CHILE)
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1).and()
-      .hasFixedHoliday("ELECTION_DAY", JANUARY, 17)
-        .validBetween(Year.of(2010), Year.of(2010)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 14).validBetween(Year.of(1989), Year.of(1989)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 11).validBetween(Year.of(1997), Year.of(1997)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 12).validBetween(Year.of(1999), Year.of(1999)).and()
+      .hasFixedHoliday("ELECTION_DAY", JANUARY, 16).validBetween(Year.of(2000), Year.of(2000)).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 29).validBetween(Year.of(2000), Year.of(2000)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 16).validBetween(Year.of(2001), Year.of(2001)).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 31).validBetween(Year.of(2004), Year.of(2004)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 11).validBetween(Year.of(2005), Year.of(2005)).and()
+      .hasFixedHoliday("ELECTION_DAY", JANUARY, 15).validBetween(Year.of(2006), Year.of(2006)).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 26).validBetween(Year.of(2008), Year.of(2008)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 13).validBetween(Year.of(2009), Year.of(2009)).and()
+      .hasFixedHoliday("ELECTION_DAY", JANUARY, 17).validBetween(Year.of(2010), Year.of(2010)).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 28).validBetween(Year.of(2012), Year.of(2012)).and()
+      .hasFixedHoliday("ELECTION_DAY", JUNE, 30).validBetween(Year.of(2013), Year.of(2013)).and()
+      .hasFixedHoliday("ELECTION_DAY", NOVEMBER, 17).validBetween(Year.of(2013), Year.of(2013)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 15).validBetween(Year.of(2013), Year.of(2013)).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 23).validBetween(Year.of(2016), Year.of(2016)).and()
+      .hasFixedHoliday("ELECTION_DAY", JULY, 2).validBetween(Year.of(2017), Year.of(2017)).and()
+      .hasFixedHoliday("ELECTION_DAY", NOVEMBER, 19).validBetween(Year.of(2017), Year.of(2017)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 17).validBetween(Year.of(2017), Year.of(2017)).and()
+      .hasFixedHoliday("PLEBISCITE", OCTOBER, 25).validBetween(Year.of(2020), Year.of(2020)).and()
+      .hasFixedHoliday("ELECTION_DAY", MAY, 15).validBetween(Year.of(2021), Year.of(2021)).and()
+      .hasFixedHoliday("ELECTION_DAY", MAY, 16).validBetween(Year.of(2021), Year.of(2021)).and()
+      .hasFixedHoliday("ELECTION_DAY", JUNE, 13).validBetween(Year.of(2021), Year.of(2021)).and()
+      .hasFixedHoliday("ELECTION_DAY", JULY, 18).validBetween(Year.of(2021), Year.of(2021)).and()
+      .hasFixedHoliday("ELECTION_DAY", NOVEMBER, 21).validBetween(Year.of(2021), Year.of(2021)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 19).validBetween(Year.of(2021), Year.of(2021)).and()
+      .hasFixedHoliday("PLEBISCITE", SEPTEMBER, 4).validBetween(Year.of(2022), Year.of(2022)).and()
+      .hasFixedHoliday("ELECTION_DAY", MAY, 7).validBetween(Year.of(2023), Year.of(2023)).and()
+      .hasFixedHoliday("PLEBISCITE", DECEMBER, 17).validBetween(Year.of(2023), Year.of(2023)).and()
+      .hasFixedHoliday("ELECTION_DAY", OCTOBER, 27).validBetween(Year.of(2024), Year.of(2024)).and()
+      .hasFixedHoliday("ELECTION_DAY", JUNE, 29).validBetween(Year.of(2025), Year.of(2025)).and()
+      .hasFixedHoliday("ELECTION_DAY", NOVEMBER, 16).validBetween(Year.of(2025), Year.of(2025)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 14).validBetween(Year.of(2025), Year.of(2025)).and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1).and()
       .hasFixedHoliday("NAVY_DAY", MAY, 21).and()
       .hasFixedHoliday("ST_PETER_PAUL", JUNE, 29)
@@ -166,6 +198,14 @@ class HolidayCLTest {
     assertThat(holidaysOf(year))
       .filteredOn(holiday -> holiday.getPropertiesKey().equals("FIESTAS_PATRIAS"))
       .isEmpty();
+  }
+
+  @Test
+  void ensuresOnlySundayOfTwoDayElectionIn2024() {
+    assertThat(holidaysOf(2024))
+      .filteredOn(holiday -> holiday.getPropertiesKey().equals("ELECTION_DAY"))
+      .extracting(Holiday::getDate)
+      .containsExactly(LocalDate.of(2024, OCTOBER, 27));
   }
 
   @Test
