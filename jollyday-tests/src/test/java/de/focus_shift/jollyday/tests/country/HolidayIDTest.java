@@ -205,13 +205,27 @@ class HolidayIDTest {
   }
 
   /**
-   * 2013 is not set per year, so its Islamic holidays are calculated and the other lunar holidays are missing.
+   * All national holidays of 2013 as listed in the SKB 3 Menteri, without any calculated date next to them.
    */
   @Test
-  void ensuresIslamicHolidaysAreCalculatedIn2013() {
+  void ensuresHolidaysIn2013() {
     assertThat(HolidayManager.getInstance(create(INDONESIA)).getHolidays(Year.of(2013)))
-      .filteredOn(holiday -> holiday.getPropertiesKey().equals("islamic.NEWYEAR"))
       .extracting(Holiday::getDate)
-      .containsExactly(LocalDate.of(2013, NOVEMBER, 4));
+      .containsExactlyInAnyOrder(
+        LocalDate.of(2013, JANUARY, 1),
+        LocalDate.of(2013, JANUARY, 24),
+        LocalDate.of(2013, FEBRUARY, 10),
+        LocalDate.of(2013, MARCH, 12),
+        LocalDate.of(2013, MARCH, 29),
+        LocalDate.of(2013, MAY, 9),
+        LocalDate.of(2013, MAY, 25),
+        LocalDate.of(2013, JUNE, 6),
+        LocalDate.of(2013, AUGUST, 8),
+        LocalDate.of(2013, AUGUST, 9),
+        LocalDate.of(2013, AUGUST, 17),
+        LocalDate.of(2013, OCTOBER, 15),
+        LocalDate.of(2013, NOVEMBER, 5),
+        LocalDate.of(2013, DECEMBER, 25)
+      );
   }
 }
