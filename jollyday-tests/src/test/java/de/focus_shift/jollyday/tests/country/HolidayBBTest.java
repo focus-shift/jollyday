@@ -2,11 +2,14 @@ package de.focus_shift.jollyday.tests.country;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Year;
+
 import static de.focus_shift.jollyday.core.HolidayCalendar.BARBADOS;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.DayOfWeek.MONDAY;
 import static java.time.DayOfWeek.SUNDAY;
 import static java.time.DayOfWeek.TUESDAY;
+import static java.time.Month.APRIL;
 import static java.time.Month.AUGUST;
 import static java.time.Month.DECEMBER;
 import static java.time.Month.JANUARY;
@@ -22,11 +25,15 @@ class HolidayBBTest {
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
-      .hasFixedHoliday("NATIONAL_HEROES_DAY", JANUARY, 24)
+      .hasFixedHoliday("ERROL_BARROW_DAY", JANUARY, 21)
         .canBeMovedFrom(SUNDAY, MONDAY)
+        .validFrom(Year.of(1989))
+        .notValidBetween(Year.of(1900), Year.of(1988))
       .and()
-      .hasFixedHoliday("ERROL_BARROW_DAY", NOVEMBER, 16)
+      .hasFixedHoliday("NATIONAL_HEROES_DAY", APRIL, 28)
         .canBeMovedFrom(SUNDAY, MONDAY)
+        .validFrom(Year.of(1998))
+        .notValidBetween(Year.of(1900), Year.of(1997))
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)

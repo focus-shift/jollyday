@@ -8,10 +8,10 @@
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="24" descriptionPropertiesKey="NATIONAL_HEROES_DAY">
+    <Fixed month="JANUARY" day="21" validFrom="1989" descriptionPropertiesKey="ERROL_BARROW_DAY">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="NOVEMBER" day="16" descriptionPropertiesKey="ERROL_BARROW_DAY">
+    <Fixed month="APRIL" day="28" validFrom="1998" descriptionPropertiesKey="NATIONAL_HEROES_DAY">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY">
@@ -40,6 +40,7 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Barbados</Source>
+    <Source>https://www.barbadoslawcourts.gov.bb/assets/content/pdfs/statutes/PublicHolidaysCAP352.pdf</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:BB</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:BB</Source>
   </Sources>
