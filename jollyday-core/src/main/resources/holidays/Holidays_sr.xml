@@ -6,15 +6,16 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY"/>
-    <Fixed month="FEBRUARY" day="25" descriptionPropertiesKey="REVOLUTION"/>
+    <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY" localizedType="OBSERVANCE"/>
+    <!-- S.B. 2021 no. 26: no longer a national day off -->
+    <Fixed month="FEBRUARY" day="25" validTo="2020" descriptionPropertiesKey="REVOLUTION"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
-    <Fixed month="JUNE" day="5" descriptionPropertiesKey="INDIAN_ARRIVAL_DAY"/>
+    <Fixed month="JUNE" day="5" descriptionPropertiesKey="INDIAN_ARRIVAL_DAY" localizedType="OBSERVANCE"/>
     <Fixed month="JULY" day="1" descriptionPropertiesKey="KETI_KOTI"/>
-    <Fixed month="AUGUST" day="8" descriptionPropertiesKey="JAVANESE_ARRIVAL_DAY"/>
+    <Fixed month="AUGUST" day="8" descriptionPropertiesKey="JAVANESE_ARRIVAL_DAY" localizedType="OBSERVANCE"/>
     <Fixed month="AUGUST" day="9" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
     <Fixed month="OCTOBER" day="10" descriptionPropertiesKey="DAY_OF_THE_MAROONS"/>
-    <Fixed month="OCTOBER" day="20" descriptionPropertiesKey="CHINESE_ARRIVAL_DAY"/>
+    <Fixed month="OCTOBER" day="20" descriptionPropertiesKey="CHINESE_ARRIVAL_DAY" localizedType="OBSERVANCE"/>
     <Fixed month="NOVEMBER" day="25" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="BOXING_DAY"/>
@@ -60,25 +61,37 @@
     <Fixed month="NOVEMBER" day="12" validFrom="2023" validTo="2023" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="OCTOBER" day="31" validFrom="2024" validTo="2024" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="OCTOBER" day="20" validFrom="2025" validTo="2025" descriptionPropertiesKey="DEEPAVALI"/>
-    <Fixed month="OCTOBER" day="8" validFrom="2026" validTo="2026" descriptionPropertiesKey="DEEPAVALI"/>
+    <Fixed month="NOVEMBER" day="8" validFrom="2026" validTo="2026" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="OCTOBER" day="27" validFrom="2027" validTo="2027" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="NOVEMBER" day="14" validFrom="2028" validTo="2028" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="NOVEMBER" day="3" validFrom="2029" validTo="2029" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="OCTOBER" day="23" validFrom="2030" validTo="2030" descriptionPropertiesKey="DEEPAVALI"/>
     <Fixed month="NOVEMBER" day="11" validFrom="2031" validTo="2031" descriptionPropertiesKey="DEEPAVALI"/>
 
-    <FixedWeekday which="THIRD" weekday="SUNDAY" month="JANUARY" descriptionPropertiesKey="WORLD_RELIGION_DAY"/>
+    <!-- Holi - announced by the government every year, 2027 is calculated -->
+    <Fixed month="MARCH" day="18" validFrom="2022" validTo="2022" descriptionPropertiesKey="HOLI"/>
+    <Fixed month="MARCH" day="7" validFrom="2023" validTo="2023" descriptionPropertiesKey="HOLI"/>
+    <Fixed month="MARCH" day="25" validFrom="2024" validTo="2024" descriptionPropertiesKey="HOLI"/>
+    <Fixed month="MARCH" day="14" validFrom="2025" validTo="2025" descriptionPropertiesKey="HOLI"/>
+    <Fixed month="MARCH" day="3" validFrom="2026" validTo="2026" descriptionPropertiesKey="HOLI"/>
+    <Fixed month="MARCH" day="22" validFrom="2027" validTo="2027" descriptionPropertiesKey="HOLI"/>
+
+    <FixedWeekday which="THIRD" weekday="SUNDAY" month="JANUARY" descriptionPropertiesKey="WORLD_RELIGION_DAY" localizedType="OBSERVANCE"/>
 
     <ChristianHoliday type="GOOD_FRIDAY"/>
-    <ChristianHoliday type="EASTER"/>
-    <ChristianHoliday type="ASCENSION_DAY"/>
+    <ChristianHoliday type="EASTER" localizedType="OBSERVANCE"/>
+    <ChristianHoliday type="EASTER_MONDAY"/>
+    <ChristianHoliday type="ASCENSION_DAY" localizedType="OBSERVANCE"/>
 
-    <IslamicHoliday type="NEWYEAR"/>
+    <IslamicHoliday type="NEWYEAR" localizedType="OBSERVANCE"/>
     <IslamicHoliday type="ID_AL_FITR"/>
     <IslamicHoliday type="ID_UL_ADHA"/>
   </Holidays>
 
   <Sources>
+    <Source>https://gov.sr/wp-content/uploads/2022/05/sb-2021-no-26_-staatsbesluit-van-19-februari-2021-houdende-nadere-wijziging-van-het-besluit-rustdagen-1971-gb-1971-no-77-zoals.pdf</Source>
+    <Source>https://www.sris.sr/wp-content/uploads/2022/10/Besluit-Vrije-dagen-GB-1971-no-78.pdf</Source>
+    <Source>https://www.dbsuriname.com/2026/02/18/dinsdag-3-maart-holi-phagwa-nationale-vrije-dag/</Source>
     <Source>https://en.wikipedia.org/wiki/Suriname#National_holidays</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Suriname</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:SR</Source>
