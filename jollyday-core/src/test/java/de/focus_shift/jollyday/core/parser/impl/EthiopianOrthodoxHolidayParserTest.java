@@ -11,6 +11,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -41,7 +42,7 @@ class EthiopianOrthodoxHolidayParserTest {
     private Stream<Arguments> ethiopianOrthodoxHolidaysWithLocalDates() {
       final EthiopianOrthodoxHolidayConfiguration.EthiopianOrthodoxHolidayType[] ethiopianOrthodoxHoliday = EthiopianOrthodoxHolidayConfiguration.EthiopianOrthodoxHolidayType.values();
       final String[] ethiopianOrthodoxHolidayDates = {
-        "2022-01-18",
+        "2022-01-19",
         "2022-09-11",
         "2022-09-27"
       };
@@ -62,6 +63,24 @@ class EthiopianOrthodoxHolidayParserTest {
       final List<Holiday> calculatedHoliday = sut.parse(Year.of(2022), holidays);
       assertThat(calculatedHoliday.get(0).getPropertiesKey()).isEqualTo(type.name());
       assertThat(calculatedHoliday.get(0).getDate()).isEqualTo(expected);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+      "2020, 2020-01-20",
+      "2021, 2021-01-19",
+      "2023, 2023-01-19",
+      "2024, 2024-01-20"
+    })
+    void ensureThatTimkatIsOnJanuary19AndOnJanuary20InLeapYears(final int year, final LocalDate expected) {
+
+      final EthiopianOrthodoxHolidayConfiguration ethiopianOrthodoxHoliday = getEthiopianOrthodoxHoliday(TIMKAT);
+
+      final EthiopianOrthodoxHolidayParser sut = new EthiopianOrthodoxHolidayParser();
+      when(holidays.ethiopianOrthodoxHolidays()).thenReturn(List.of(ethiopianOrthodoxHoliday));
+
+      final List<Holiday> calculatedHoliday = sut.parse(Year.of(year), holidays);
+      assertThat(calculatedHoliday).extracting(Holiday::getDate).containsExactly(expected);
     }
   }
 
