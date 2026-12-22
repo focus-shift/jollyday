@@ -6,7 +6,6 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="JANUARY" day="17" validFrom="2010" validTo="2010" descriptionPropertiesKey="ELECTION_DAY"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
     <Fixed month="MAY" day="21" descriptionPropertiesKey="NAVY_DAY"/>
     <Fixed month="JUNE" day="29" validTo="1999" descriptionPropertiesKey="ST_PETER_PAUL"/>
@@ -49,6 +48,42 @@
     <!-- Ley 21.482 -->
     <Fixed month="SEPTEMBER" day="16" validFrom="2022" validTo="2022" descriptionPropertiesKey="FIESTAS_PATRIAS"/>
 
+    <!-- Ley 18.700 art. 180: days of elections and plebiscites, only the Sunday in 2024 (Ley 21.693) -->
+    <Fixed month="DECEMBER" day="14" validFrom="1989" validTo="1989" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="11" validFrom="1997" validTo="1997" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="12" validFrom="1999" validTo="1999" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JANUARY" day="16" validFrom="2000" validTo="2000" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="OCTOBER" day="29" validFrom="2000" validTo="2000" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="16" validFrom="2001" validTo="2001" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="OCTOBER" day="31" validFrom="2004" validTo="2004" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="11" validFrom="2005" validTo="2005" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JANUARY" day="15" validFrom="2006" validTo="2006" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="OCTOBER" day="26" validFrom="2008" validTo="2008" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="13" validFrom="2009" validTo="2009" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JANUARY" day="17" validFrom="2010" validTo="2010" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="OCTOBER" day="28" validFrom="2012" validTo="2012" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JUNE" day="30" validFrom="2013" validTo="2013" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="NOVEMBER" day="17" validFrom="2013" validTo="2013" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="15" validFrom="2013" validTo="2013" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="OCTOBER" day="23" validFrom="2016" validTo="2016" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JULY" day="2" validFrom="2017" validTo="2017" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="NOVEMBER" day="19" validFrom="2017" validTo="2017" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="17" validFrom="2017" validTo="2017" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="OCTOBER" day="25" validFrom="2020" validTo="2020" descriptionPropertiesKey="PLEBISCITE"/>
+    <Fixed month="MAY" day="15" validFrom="2021" validTo="2021" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="MAY" day="16" validFrom="2021" validTo="2021" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JUNE" day="13" validFrom="2021" validTo="2021" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JULY" day="18" validFrom="2021" validTo="2021" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="NOVEMBER" day="21" validFrom="2021" validTo="2021" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="19" validFrom="2021" validTo="2021" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="SEPTEMBER" day="4" validFrom="2022" validTo="2022" descriptionPropertiesKey="PLEBISCITE"/>
+    <Fixed month="MAY" day="7" validFrom="2023" validTo="2023" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="17" validFrom="2023" validTo="2023" descriptionPropertiesKey="PLEBISCITE"/>
+    <Fixed month="OCTOBER" day="27" validFrom="2024" validTo="2024" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="JUNE" day="29" validFrom="2025" validTo="2025" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="NOVEMBER" day="16" validFrom="2025" validTo="2025" descriptionPropertiesKey="ELECTION_DAY"/>
+    <Fixed month="DECEMBER" day="14" validFrom="2025" validTo="2025" descriptionPropertiesKey="ELECTION_DAY"/>
+
     <!-- Ley 21.357: day of the southern winter solstice, no calculation in the engine yet, so one entry per year -->
     <Fixed month="JUNE" day="21" validFrom="2021" validTo="2021" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
     <Fixed month="JUNE" day="21" validFrom="2022" validTo="2022" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
@@ -89,6 +124,12 @@
   </Holidays>
 
   <Sources>
+    <Source>https://www.servel.cl/biblioteca-de-documentos/procesos-electorales/</Source>
+    <Source>https://www.dt.gob.cl/portal/1627/w3-article-127956.html</Source>
+    <Source>https://www.dt.gob.cl/legislacion/1624/w3-article-120192.html</Source>
+    <Source>https://www.dt.gob.cl/legislacion/1624/w3-article-120362.html</Source>
+    <Source>https://www.dt.gob.cl/portal/1627/w3-article-126782.html</Source>
+    <Source>https://www.servel.cl/wp-content/uploads/2025/06/Cronograma-Elecciones-Generales-2025.pdf</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Chile</Source>
     <Source>https://www.bcn.cl/leychile/navegar?idLey=17374</Source>
     <Source>https://www.bcn.cl/leychile/navegar?idLey=19668</Source>
