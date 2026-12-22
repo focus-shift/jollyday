@@ -24,9 +24,15 @@
          per year, the same way Holidays_kr.xml and Holidays_mn.xml do it.
          Covered: 2007-2012 and 2014-2027. Outside these years the Islamic holidays are calculated
          (see the IslamicHoliday elements below); Chinese New Year (a holiday since 2003, Keppres
-         No. 19 of 2002), Nyepi and Vesak can't be calculated and are not yet covered before 2007,
-         in 2013 and from 2028.
+         No. 19 of 2002), Nyepi and Vesak can't be calculated. Chinese New Year is also covered for
+         2003-2006; Nyepi and Vesak are not yet covered before 2007, and none of the three in 2013
+         and from 2028.
          ================================================================================== -->
+    <!-- 2003-2006, Chinese New Year only -->
+    <Fixed month="FEBRUARY" day="1" validFrom="2003" validTo="2003" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="22" validFrom="2004" validTo="2004" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="9" validFrom="2005" validTo="2005" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="29" validFrom="2006" validTo="2006" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
     <!-- 2007 -->
     <Fixed month="JANUARY" day="20" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.NEWYEAR"/>
     <Fixed month="FEBRUARY" day="18" validFrom="2007" validTo="2007" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
@@ -52,7 +58,9 @@
     <Fixed month="JANUARY" day="26" validFrom="2009" validTo="2009" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
     <Fixed month="MARCH" day="9" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
     <Fixed month="MARCH" day="26" validFrom="2009" validTo="2009" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="9" validFrom="2009" validTo="2009" descriptionPropertiesKey="ELECTION_DAY"/> <!-- legislative election -->
     <Fixed month="MAY" day="9" validFrom="2009" validTo="2009" descriptionPropertiesKey="VESAK_DAY"/>
+    <Fixed month="JULY" day="8" validFrom="2009" validTo="2009" descriptionPropertiesKey="ELECTION_DAY"/> <!-- presidential election -->
     <Fixed month="JULY" day="20" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
     <Fixed month="SEPTEMBER" day="21" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.ID_AL_FITR"/> <!-- the decree kept 21 and 22 September after 1 Syawal was set on 20 September -->
     <Fixed month="SEPTEMBER" day="22" validFrom="2009" validTo="2009" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
@@ -92,8 +100,10 @@
     <Fixed month="JANUARY" day="14" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
     <Fixed month="JANUARY" day="31" validFrom="2014" validTo="2014" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
     <Fixed month="MARCH" day="31" validFrom="2014" validTo="2014" descriptionPropertiesKey="NYEPI"/>
+    <Fixed month="APRIL" day="9" validFrom="2014" validTo="2014" descriptionPropertiesKey="ELECTION_DAY"/> <!-- legislative election -->
     <Fixed month="MAY" day="15" validFrom="2014" validTo="2014" descriptionPropertiesKey="VESAK_DAY"/>
     <Fixed month="MAY" day="27" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="JULY" day="9" validFrom="2014" validTo="2014" descriptionPropertiesKey="ELECTION_DAY"/> <!-- presidential election -->
     <Fixed month="JULY" day="28" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
     <Fixed month="JULY" day="29" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
     <Fixed month="OCTOBER" day="5" validFrom="2014" validTo="2014" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
@@ -108,6 +118,7 @@
     <Fixed month="JULY" day="18" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
     <Fixed month="SEPTEMBER" day="24" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
     <Fixed month="OCTOBER" day="14" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.NEWYEAR"/>
+    <Fixed month="DECEMBER" day="9" validFrom="2015" validTo="2015" descriptionPropertiesKey="ELECTION_DAY"/> <!-- regional elections -->
     <Fixed month="DECEMBER" day="24" validFrom="2015" validTo="2015" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
     <!-- 2016 -->
     <Fixed month="FEBRUARY" day="8" validFrom="2016" validTo="2016" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
@@ -121,6 +132,7 @@
     <Fixed month="DECEMBER" day="12" validFrom="2016" validTo="2016" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
     <!-- 2017 -->
     <Fixed month="JANUARY" day="28" validFrom="2017" validTo="2017" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="15" validFrom="2017" validTo="2017" descriptionPropertiesKey="ELECTION_DAY"/> <!-- regional elections -->
     <Fixed month="MARCH" day="28" validFrom="2017" validTo="2017" descriptionPropertiesKey="NYEPI"/>
     <Fixed month="APRIL" day="24" validFrom="2017" validTo="2017" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
     <Fixed month="MAY" day="11" validFrom="2017" validTo="2017" descriptionPropertiesKey="VESAK_DAY"/>
@@ -136,6 +148,7 @@
     <Fixed month="MAY" day="29" validFrom="2018" validTo="2018" descriptionPropertiesKey="VESAK_DAY"/>
     <Fixed month="JUNE" day="15" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
     <Fixed month="JUNE" day="16" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
+    <Fixed month="JUNE" day="27" validFrom="2018" validTo="2018" descriptionPropertiesKey="ELECTION_DAY"/> <!-- regional elections -->
     <Fixed month="AUGUST" day="22" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.ID_UL_ADHA"/>
     <Fixed month="SEPTEMBER" day="11" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.NEWYEAR"/>
     <Fixed month="NOVEMBER" day="20" validFrom="2018" validTo="2018" descriptionPropertiesKey="islamic.MAWLID_AN_NABI"/>
@@ -143,6 +156,7 @@
     <Fixed month="FEBRUARY" day="5" validFrom="2019" validTo="2019" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
     <Fixed month="MARCH" day="7" validFrom="2019" validTo="2019" descriptionPropertiesKey="NYEPI"/>
     <Fixed month="APRIL" day="3" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.LAILAT_AL_MIRAJ"/>
+    <Fixed month="APRIL" day="17" validFrom="2019" validTo="2019" descriptionPropertiesKey="ELECTION_DAY"/> <!-- general election -->
     <Fixed month="MAY" day="19" validFrom="2019" validTo="2019" descriptionPropertiesKey="VESAK_DAY"/>
     <Fixed month="JUNE" day="5" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.ID_AL_FITR"/>
     <Fixed month="JUNE" day="6" validFrom="2019" validTo="2019" descriptionPropertiesKey="islamic.ID_AL_FITR_2"/>
@@ -266,6 +280,10 @@
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia</Source>
     <Source>https://id.wikipedia.org/wiki/Hari_libur_di_Indonesia</Source>
+    <Source of="SKB 3 Menteri 2003 (Chinese New Year)">https://www.mail-archive.com/eln@dml.or.id/msg00061.html</Source>
+    <Source of="SKB 3 Menteri 2004 (Chinese New Year)">https://datacenter.ortax.org/ortax/aturan/show/9057</Source>
+    <Source of="SKB 3 Menteri 2005 (Chinese New Year)">https://nasional.tempo.co/read/45224/2005-pemerintah-tetapkan-13-hari-libur-nasional</Source>
+    <Source of="National holidays 2006 (Chinese New Year)">https://id.wikipedia.org/wiki/Templat:Hari_libur_2006</Source>
     <Source of="SKB 3 Menteri 2007">https://papua.go.id/view-detail-berita-717/index.html</Source>
     <Source of="SKB 3 Menteri 2008">https://esdm.go.id/id/media-center/pengumuman/hari-libur-cuti-bersama-tahun-2008</Source>
     <Source of="SKB 3 Menteri 2009">https://www.djkn.kemenkeu.go.id/berita/baca/2201/Libur-Nasional-dan-Cuti-Bersama-2009.html</Source>
@@ -289,6 +307,14 @@
     <Source of="SKB 3 Menteri 2027">https://web.archive.org/web/20260917182154/https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027</Source>
     <Source of="Keppres No. 19 of 2002 (Chinese New Year)">https://peraturan.bpk.go.id/Details/56514/keppres-no-19-tahun-2002</Source>
     <Source of="Keppres No. 24 of 2016 (Pancasila Day from 2017)">https://setkab.go.id/berlaku-mulai-2017-presiden-jokowi-tetapkan-1-juni-sebagai-hari-libur-nasional/</Source>
+    <Source of="Keppres No. 7 of 2009 (legislative election 2009)">https://peraturan.bpk.go.id/Download/44789/Keppres%207%20Tahun%202009.pdf</Source>
+    <Source of="Keppres No. 17 of 2009 (presidential election 2009)">https://peraturan.bpk.go.id/Download/44813/Keppres%2017%20Tahun%202009.pdf</Source>
+    <Source of="Keppres No. 14 of 2014 (legislative election 2014)">https://peraturan.bpk.go.id/Download/261643/Keppres%20Nomor%2014%20Tahun%202014.pdf</Source>
+    <Source of="Keppres No. 24 of 2014 (presidential election 2014)">https://peraturan.bpk.go.id/Download/250695/Keppres%20Nomor%2024%20Tahun%202014.pdf</Source>
+    <Source of="Keppres No. 25 of 2015 (regional elections 2015)">https://peraturan.bpk.go.id/Download/43899/Keppres%20Nomor%2025%20tahun%202015.pdf</Source>
+    <Source of="Keppres No. 3 of 2017 (regional elections 2017)">https://setkab.go.id/wp-content/uploads/2017/02/Keppres-Nomor-3-Tahun-2017.pdf</Source>
+    <Source of="Keppres No. 15 of 2018 (regional elections 2018)">https://web.archive.org/web/20240603034151/https://peraturan.go.id/files/keppres-no-15-tahun-2018.pdf</Source>
+    <Source of="Keppres No. 10 of 2019 (general election 2019)">https://setkab.go.id/sukseskan-pemilu-2019-presiden-jokowi-tetapkan-17-april-jadi-hari-libur-nasional/</Source>
     <Source of="Keppres No. 22 of 2020 (regional elections 2020)">https://web.archive.org/web/20241226224121/https://peraturan.bpk.go.id/Details/152704/keppres-no-22-tahun-2020</Source>
     <Source of="Keppres No. 10 of 2024 (general election 2024)">https://web.archive.org/web/20250413192801/https://peraturan.bpk.go.id/Details/277337/keppres-no-10-tahun-2024</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:ID</Source>
