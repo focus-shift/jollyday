@@ -21,10 +21,11 @@
       <MovingCondition substitute="SATURDAY" with="PREVIOUS" weekday="FRIDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="DECEMBER" day="1" validFrom="1934" every="SIX_YEARS" descriptionPropertiesKey="GOVERNMENT_CHANGE">
+    <Fixed month="DECEMBER" day="1" validFrom="1934" validTo="2018" every="SIX_YEARS" descriptionPropertiesKey="GOVERNMENT_CHANGE">
       <MovingCondition substitute="SATURDAY" with="PREVIOUS" weekday="FRIDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
+    <Fixed month="OCTOBER" day="1" validFrom="2024" every="SIX_YEARS" descriptionPropertiesKey="GOVERNMENT_CHANGE"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS">
       <MovingCondition substitute="SATURDAY" with="PREVIOUS" weekday="FRIDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
@@ -36,6 +37,7 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Mexico</Source>
+    <Source of="Change of Federal Government on 1 October">https://dof.gob.mx/nota_detalle.php?codigo=5739950&amp;fecha=30/09/2024</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:MX</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:MX</Source>
   </Sources>

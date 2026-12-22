@@ -6,6 +6,7 @@ import java.time.Year;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.MEXICO;
 import static de.focus_shift.jollyday.core.HolidayType.OBSERVANCE;
+import static de.focus_shift.jollyday.core.spi.Limited.YearCycle.SIX_YEARS;
 import static de.focus_shift.jollyday.tests.CalendarChecker.Adjuster.PREVIOUS;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.DayOfWeek.FRIDAY;
@@ -44,6 +45,18 @@ class HolidayMXTest {
       .hasFixedHoliday("INDEPENDENCE_DAY", SEPTEMBER, 16)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("GOVERNMENT_CHANGE", DECEMBER, 1)
+        .every(SIX_YEARS, Year.of(1934))
+        .validBetween(Year.of(1934), Year.of(2018))
+        .notValidBetween(Year.of(2019), Year.of(2100))
+        .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("GOVERNMENT_CHANGE", OCTOBER, 1)
+        .every(SIX_YEARS, Year.of(2024))
+        .notValidBetween(Year.of(1900), Year.of(2023))
+        .validFrom(Year.of(2024))
       .and()
       .hasFixedHoliday("CHRISTMAS", DECEMBER, 25)
         .canBeMovedFrom(SATURDAY, PREVIOUS, FRIDAY)
