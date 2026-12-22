@@ -8,11 +8,81 @@
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
     <Fixed month="APRIL" day="30" descriptionPropertiesKey="UNIFICATION"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
+    <Fixed month="JULY" day="27" validFrom="2027" descriptionPropertiesKey="WAR_INVALIDS_AND_MARTYRS_DAY"/>
     <Fixed month="SEPTEMBER" day="2" descriptionPropertiesKey="NATIONAL_DAY"/>
-    <Fixed month="NOVEMBER" day="24" descriptionPropertiesKey="CULTURE_DAY"/>
+    <Fixed month="NOVEMBER" day="24" validFrom="2026" descriptionPropertiesKey="CULTURE_DAY"/>
+
+    <!-- Tet - days off set for public employees every year, including the days in lieu of a weekend -->
+    <Fixed month="FEBRUARY" day="10" validFrom="2021" validTo="2021" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="11" validFrom="2021" validTo="2021" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="12" validFrom="2021" validTo="2021" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="13" validFrom="2021" validTo="2021" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="14" validFrom="2021" validTo="2021" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="15" validFrom="2021" validTo="2021" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="16" validFrom="2021" validTo="2021" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="JANUARY" day="31" validFrom="2022" validTo="2022" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="1" validFrom="2022" validTo="2022" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="2" validFrom="2022" validTo="2022" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="3" validFrom="2022" validTo="2022" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="4" validFrom="2022" validTo="2022" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="JANUARY" day="20" validFrom="2023" validTo="2023" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="21" validFrom="2023" validTo="2023" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="22" validFrom="2023" validTo="2023" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="JANUARY" day="23" validFrom="2023" validTo="2023" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="24" validFrom="2023" validTo="2023" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="25" validFrom="2023" validTo="2023" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="JANUARY" day="26" validFrom="2023" validTo="2023" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="8" validFrom="2024" validTo="2024" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="9" validFrom="2024" validTo="2024" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="10" validFrom="2024" validTo="2024" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="11" validFrom="2024" validTo="2024" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="12" validFrom="2024" validTo="2024" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="13" validFrom="2024" validTo="2024" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="14" validFrom="2024" validTo="2024" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="JANUARY" day="27" validFrom="2025" validTo="2025" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="28" validFrom="2025" validTo="2025" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="29" validFrom="2025" validTo="2025" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="JANUARY" day="30" validFrom="2025" validTo="2025" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="31" validFrom="2025" validTo="2025" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="16" validFrom="2026" validTo="2026" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="17" validFrom="2026" validTo="2026" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="18" validFrom="2026" validTo="2026" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="19" validFrom="2026" validTo="2026" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="20" validFrom="2026" validTo="2026" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="4" validFrom="2027" validTo="2027" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="5" validFrom="2027" validTo="2027" descriptionPropertiesKey="DAY_PRECEDING_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="6" validFrom="2027" validTo="2027" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="7" validFrom="2027" validTo="2027" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="8" validFrom="2027" validTo="2027" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="9" validFrom="2027" validTo="2027" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+    <Fixed month="FEBRUARY" day="10" validFrom="2027" validTo="2027" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY"/>
+
+    <!-- Hung Kings - 10th day of the 3rd lunar month, including the day in lieu of a weekend -->
+    <Fixed month="APRIL" day="26" validFrom="2026" validTo="2026" descriptionPropertiesKey="HUNG_KINGS_DAY"/>
+    <Fixed month="APRIL" day="27" validFrom="2026" validTo="2026" descriptionPropertiesKey="HUNG_KINGS_DAY"/>
+    <Fixed month="APRIL" day="16" validFrom="2027" validTo="2027" descriptionPropertiesKey="HUNG_KINGS_DAY"/>
+
+    <!-- National Day - second day off, before or after 2 September, including the day in lieu of a weekend -->
+    <Fixed month="SEPTEMBER" day="3" validFrom="2021" validTo="2021" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2022" validTo="2022" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2023" validTo="2023" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="4" validFrom="2023" validTo="2023" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="3" validFrom="2024" validTo="2024" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2025" validTo="2025" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="1" validFrom="2026" validTo="2026" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="SEPTEMBER" day="3" validFrom="2027" validTo="2027" descriptionPropertiesKey="NATIONAL_DAY"/>
   </Holidays>
 
   <Sources>
+    <Source>https://xaydungchinhsach.chinhphu.vn/lich-nghi-le-gio-to-hung-vuong-30-4-1-5-quoc-khanh-2-9-nam-2026-119260222115822151.htm</Source>
+    <Source>https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm</Source>
+    <Source>https://xaydungchinhsach.chinhphu.vn/chinh-thuc-bo-ldtbxh-thong-bao-lich-nghi-tet-nguyen-dan-at-ty-va-nghi-le-nam-2025-119241203175029893.htm</Source>
+    <Source>https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nguyen-dan-giap-thin-nam-2024-11923110317204931.htm</Source>
+    <Source>http://www.molisa.gov.vn/Pages/tintuc/chitiet.aspx?tintucID=233090</Source>
+    <Source>https://sldtbxh.thanhhoa.gov.vn/portal/Pages/2022-1-17/THONG-BAO-NGHI-TET-NGUYEN-DAN-NHAM-DAN-VA-NGHI-LE-r853o1.aspx</Source>
+    <Source>https://sldtbxh.thanhhoa.gov.vn/portal/Pages/2021-1-9/Thong-bao-nghi-tet-Nguyen-dan-Tan-Suu-va-le-Quoc-kdt4je5.aspx</Source>
+    <Source>https://xaydungchinhsach.chinhphu.vn/bo-sung-2-ngay-nghi-le-duoc-huong-nguyen-luong-119261121140345748.htm</Source>
+    <Source>https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Vietnam</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:VN</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:VN</Source>
