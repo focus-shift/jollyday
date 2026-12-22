@@ -144,6 +144,23 @@ class HolidayIDTest {
   }
 
   /**
+   * Each voting day is declared a national holiday by its own presidential decree (Keppres).
+   */
+  @Test
+  void ensuresElectionDays() {
+    assertFor(INDONESIA)
+      .hasFixedHoliday("ELECTION_DAY", APRIL, 9).validBetween(Year.of(2009), Year.of(2009)).and()
+      .hasFixedHoliday("ELECTION_DAY", JULY, 8).validBetween(Year.of(2009), Year.of(2009)).and()
+      .hasFixedHoliday("ELECTION_DAY", APRIL, 9).validBetween(Year.of(2014), Year.of(2014)).and()
+      .hasFixedHoliday("ELECTION_DAY", JULY, 9).validBetween(Year.of(2014), Year.of(2014)).and()
+      .hasFixedHoliday("ELECTION_DAY", DECEMBER, 9).validBetween(Year.of(2015), Year.of(2015)).and()
+      .hasFixedHoliday("ELECTION_DAY", FEBRUARY, 15).validBetween(Year.of(2017), Year.of(2017)).and()
+      .hasFixedHoliday("ELECTION_DAY", JUNE, 27).validBetween(Year.of(2018), Year.of(2018)).and()
+      .hasFixedHoliday("ELECTION_DAY", APRIL, 17).validBetween(Year.of(2019), Year.of(2019))
+      .check();
+  }
+
+  /**
    * Outside the years set per year, the Islamic holidays are calculated.
    */
   @Test
