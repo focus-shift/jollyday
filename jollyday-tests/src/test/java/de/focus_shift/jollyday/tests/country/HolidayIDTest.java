@@ -144,6 +144,19 @@ class HolidayIDTest {
   }
 
   /**
+   * Chinese New Year is a national holiday since 2003 (Keppres No. 19 of 2002).
+   */
+  @Test
+  void ensuresChineseNewYearBefore2007() {
+    assertFor(INDONESIA)
+      .hasFixedHoliday("CHINESE_NEW_YEAR", FEBRUARY, 1).validBetween(Year.of(2003), Year.of(2003)).and()
+      .hasFixedHoliday("CHINESE_NEW_YEAR", JANUARY, 22).validBetween(Year.of(2004), Year.of(2004)).and()
+      .hasFixedHoliday("CHINESE_NEW_YEAR", FEBRUARY, 9).validBetween(Year.of(2005), Year.of(2005)).and()
+      .hasFixedHoliday("CHINESE_NEW_YEAR", JANUARY, 29).validBetween(Year.of(2006), Year.of(2006))
+      .check();
+  }
+
+  /**
    * Each voting day is declared a national holiday by its own presidential decree (Keppres).
    */
   @Test

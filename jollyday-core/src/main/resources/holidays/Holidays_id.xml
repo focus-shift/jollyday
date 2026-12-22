@@ -24,9 +24,15 @@
          per year, the same way Holidays_kr.xml and Holidays_mn.xml do it.
          Covered: 2007-2012 and 2014-2027. Outside these years the Islamic holidays are calculated
          (see the IslamicHoliday elements below); Chinese New Year (a holiday since 2003, Keppres
-         No. 19 of 2002), Nyepi and Vesak can't be calculated and are not yet covered before 2007,
-         in 2013 and from 2028.
+         No. 19 of 2002), Nyepi and Vesak can't be calculated. Chinese New Year is also covered for
+         2003-2006; Nyepi and Vesak are not yet covered before 2007, and none of the three in 2013
+         and from 2028.
          ================================================================================== -->
+    <!-- 2003-2006, Chinese New Year only -->
+    <Fixed month="FEBRUARY" day="1" validFrom="2003" validTo="2003" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="22" validFrom="2004" validTo="2004" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="FEBRUARY" day="9" validFrom="2005" validTo="2005" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
+    <Fixed month="JANUARY" day="29" validFrom="2006" validTo="2006" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
     <!-- 2007 -->
     <Fixed month="JANUARY" day="20" validFrom="2007" validTo="2007" descriptionPropertiesKey="islamic.NEWYEAR"/>
     <Fixed month="FEBRUARY" day="18" validFrom="2007" validTo="2007" descriptionPropertiesKey="CHINESE_NEW_YEAR"/>
@@ -274,6 +280,10 @@
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia</Source>
     <Source>https://id.wikipedia.org/wiki/Hari_libur_di_Indonesia</Source>
+    <Source of="SKB 3 Menteri 2003 (Chinese New Year)">https://www.mail-archive.com/eln@dml.or.id/msg00061.html</Source>
+    <Source of="SKB 3 Menteri 2004 (Chinese New Year)">https://datacenter.ortax.org/ortax/aturan/show/9057</Source>
+    <Source of="SKB 3 Menteri 2005 (Chinese New Year)">https://nasional.tempo.co/read/45224/2005-pemerintah-tetapkan-13-hari-libur-nasional</Source>
+    <Source of="National holidays 2006 (Chinese New Year)">https://id.wikipedia.org/wiki/Templat:Hari_libur_2006</Source>
     <Source of="SKB 3 Menteri 2007">https://papua.go.id/view-detail-berita-717/index.html</Source>
     <Source of="SKB 3 Menteri 2008">https://esdm.go.id/id/media-center/pengumuman/hari-libur-cuti-bersama-tahun-2008</Source>
     <Source of="SKB 3 Menteri 2009">https://www.djkn.kemenkeu.go.id/berita/baca/2201/Libur-Nasional-dan-Cuti-Bersama-2009.html</Source>
