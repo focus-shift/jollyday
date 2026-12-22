@@ -2,6 +2,8 @@ package de.focus_shift.jollyday.tests.country;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Year;
+
 import static de.focus_shift.jollyday.core.HolidayCalendar.BARBADOS;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.DayOfWeek.MONDAY;
@@ -25,9 +27,13 @@ class HolidayBBTest {
       .and()
       .hasFixedHoliday("ERROL_BARROW_DAY", JANUARY, 21)
         .canBeMovedFrom(SUNDAY, MONDAY)
+        .validFrom(Year.of(1989))
+        .notValidBetween(Year.of(1900), Year.of(1988))
       .and()
       .hasFixedHoliday("NATIONAL_HEROES_DAY", APRIL, 28)
         .canBeMovedFrom(SUNDAY, MONDAY)
+        .validFrom(Year.of(1998))
+        .notValidBetween(Year.of(1900), Year.of(1997))
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
         .canBeMovedFrom(SUNDAY, MONDAY)

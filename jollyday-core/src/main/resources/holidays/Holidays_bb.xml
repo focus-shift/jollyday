@@ -8,10 +8,10 @@
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="21" descriptionPropertiesKey="ERROL_BARROW_DAY">
+    <Fixed month="JANUARY" day="21" validFrom="1989" descriptionPropertiesKey="ERROL_BARROW_DAY">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="APRIL" day="28" descriptionPropertiesKey="NATIONAL_HEROES_DAY">
+    <Fixed month="APRIL" day="28" validFrom="1998" descriptionPropertiesKey="NATIONAL_HEROES_DAY">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY">
