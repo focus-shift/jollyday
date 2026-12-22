@@ -26,7 +26,7 @@ public class EthiopianOrthodoxHolidayParser implements HolidayParser {
       .flatMap(eoh -> {
         final Stream<LocalDate> ethiopianHolidays = switch (eoh.type()) {
           case TIMKAT ->
-            new CalculateRelativeDatesFromChronologyWithinGregorianYear(5, 10, CopticChronology.INSTANCE, 0).apply(year);
+            new CalculateRelativeDatesFromChronologyWithinGregorianYear(5, 11, CopticChronology.INSTANCE, 0).apply(year);
           case ENKUTATASH ->
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(1, 1, CopticChronology.INSTANCE, 0).apply(year);
           case MESKEL ->
