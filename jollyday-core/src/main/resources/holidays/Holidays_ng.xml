@@ -7,21 +7,26 @@
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
-    <Fixed month="MAY" day="27" descriptionPropertiesKey="CHILDRENS_DAY"/>
-    <Fixed month="MAY" day="29" descriptionPropertiesKey="FREEDOM_DEMOCRACY"/>
+    <Fixed month="MAY" day="27" descriptionPropertiesKey="CHILDRENS_DAY" localizedType="OBSERVANCE"/>
+    <!-- Public Holidays (Amendment) Act 2019: moved from 29 May to 12 June -->
+    <Fixed month="MAY" day="29" validTo="2018" descriptionPropertiesKey="FREEDOM_DEMOCRACY"/>
+    <Fixed month="JUNE" day="12" validFrom="2019" descriptionPropertiesKey="FREEDOM_DEMOCRACY"/>
     <Fixed month="OCTOBER" day="1" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="BOXING_DAY"/>
-    <ChristianHoliday type="EASTER"/>
+    <ChristianHoliday type="EASTER" localizedType="OBSERVANCE"/>
     <ChristianHoliday type="GOOD_FRIDAY"/>
     <ChristianHoliday type="EASTER_MONDAY"/>
-    <IslamicHoliday type="RAMADAN"/>
+    <IslamicHoliday type="RAMADAN" localizedType="OBSERVANCE"/>
     <IslamicHoliday type="MAWLID_AN_NABI"/>
     <IslamicHoliday type="ID_AL_FITR"/>
     <IslamicHoliday type="ID_UL_ADHA"/>
   </Holidays>
 
   <Sources>
+    <Source>https://placng.org/lawsofnigeria/print.php?sn=467</Source>
+    <Source>https://placng.org/i/senate-passes-bill-seeking-to-amend-the-public-holiday-act-2004/</Source>
+    <Source>https://fmino.gov.ng/nigeria-celebrates-june-12-as-maiden-democracy-day/</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Nigeria</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:NG</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:NG</Source>
@@ -102,7 +107,7 @@
   </SubConfigurations>
   <SubConfigurations hierarchy="la" description="Lagos">
     <Holidays>
-      <Fixed month="JUNE" day="12" descriptionPropertiesKey="ELECTION_DAY"/>
+      <Fixed month="JUNE" day="12" validTo="2018" descriptionPropertiesKey="ELECTION_DAY"/>
     </Holidays>
   </SubConfigurations>
   <SubConfigurations hierarchy="na" description="Nasarawa">
