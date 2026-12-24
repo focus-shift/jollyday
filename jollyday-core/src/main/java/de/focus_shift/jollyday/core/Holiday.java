@@ -4,6 +4,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -15,6 +16,14 @@ import static de.focus_shift.jollyday.core.util.ResourceUtil.getHolidayDescripti
  * description.
  */
 public final class Holiday implements Comparable<Holiday> {
+  /**
+   * Total order consistent with {@link #equals(Object)}: date, then properties key, then type.
+   */
+  private static final Comparator<Holiday> BY_DATE_PROPERTIES_KEY_AND_TYPE = Comparator
+    .comparing(Holiday::getDate)
+    .thenComparing(Holiday::getPropertiesKey)
+    .thenComparing(Holiday::getType);
+
   /**
    * The calculated hashcode cached for performance.
    */
@@ -171,12 +180,14 @@ public final class Holiday implements Comparable<Holiday> {
    * Compares this holiday to another holiday.
    * <p>
    * The comparison is primarily based on the date, from earliest to latest by using the LocalDate comparator.
+   * Holidays on the same date are ordered by their properties key and then by their type,
+   * so that the ordering is consistent with {@link #equals(Object)}.
    *
    * @param other the other holiday to compare to, not null
    * @return the comparator value, negative if less, positive if greater
    */
   @Override
   public int compareTo(final Holiday other) {
-    return this.getDate().compareTo(other.getDate());
+    return BY_DATE_PROPERTIES_KEY_AND_TYPE.compare(this, other);
   }
 }

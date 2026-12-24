@@ -8,6 +8,8 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 import static de.focus_shift.jollyday.core.HolidayType.OBSERVANCE;
 import static de.focus_shift.jollyday.core.HolidayType.PUBLIC_HOLIDAY;
@@ -42,6 +44,34 @@ class HolidayTest {
     final Holiday firstDayOfYear = new Holiday(LocalDate.of(2015, Month.JANUARY, 1), null, PUBLIC_HOLIDAY);
     final Holiday newYear = new Holiday(LocalDate.of(2015, Month.JANUARY, 1), null, PUBLIC_HOLIDAY);
     assertThat(firstDayOfYear).isEqualByComparingTo(newYear);
+  }
+
+  @Test
+  void ensureToCompareHolidaysOnTheSameDateByPropertiesKey() {
+    final Holiday allSaints = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), "ALL_SAINTS", PUBLIC_HOLIDAY);
+    final Holiday nationalDay = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), "NATIONAL_DAY", PUBLIC_HOLIDAY);
+    assertThat(allSaints).isLessThan(nationalDay);
+  }
+
+  @Test
+  void ensureToCompareHolidaysOnTheSameDateWithTheSamePropertiesKeyByType() {
+    final Holiday publicHoliday = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), "ALL_SAINTS", PUBLIC_HOLIDAY);
+    final Holiday observance = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), "ALL_SAINTS", OBSERVANCE);
+    assertThat(publicHoliday).isLessThan(observance);
+  }
+
+  @Test
+  void ensureToCompareHolidaysByObservedDateLikeEquals() {
+    final Holiday observedOnMonday = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), LocalDate.of(2015, Month.NOVEMBER, 2), "ALL_SAINTS", PUBLIC_HOLIDAY);
+    final Holiday onMonday = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 2), "ALL_SAINTS", PUBLIC_HOLIDAY);
+    assertThat(observedOnMonday).isEqualTo(onMonday).isEqualByComparingTo(onMonday);
+  }
+
+  @Test
+  void ensureToKeepHolidaysOnTheSameDateInASortedSet() {
+    final Holiday allSaints = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), "ALL_SAINTS", PUBLIC_HOLIDAY);
+    final Holiday nationalDay = new Holiday(LocalDate.of(2015, Month.NOVEMBER, 1), "NATIONAL_DAY", PUBLIC_HOLIDAY);
+    assertThat(new TreeSet<>(Set.of(nationalDay, allSaints))).containsExactly(allSaints, nationalDay);
   }
 
   @Test
