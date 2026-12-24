@@ -1,11 +1,18 @@
 package de.focus_shift.jollyday.tests.country;
 
+import de.focus_shift.jollyday.core.Holiday;
+import de.focus_shift.jollyday.core.HolidayManager;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
+import java.time.LocalDate;
 import java.time.Year;
+import java.util.Properties;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.UNITED_STATES;
 import static de.focus_shift.jollyday.core.HolidayType.OBSERVANCE;
+import static de.focus_shift.jollyday.core.ManagerParameters.create;
 import static de.focus_shift.jollyday.core.spi.Occurrence.FIRST;
 import static de.focus_shift.jollyday.core.spi.Occurrence.FOURTH;
 import static de.focus_shift.jollyday.core.spi.Occurrence.LAST;
@@ -33,6 +40,7 @@ import static java.time.Month.MAY;
 import static java.time.Month.NOVEMBER;
 import static java.time.Month.OCTOBER;
 import static java.time.Month.SEPTEMBER;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayUSTest {
 
@@ -1229,5 +1237,39 @@ class HolidayUSTest {
         .validFrom(Year.of(2019))
         .inSubdivision("dc")
       .check();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    // 11 November is a Saturday in 2023 and 2028, a Sunday in 2018 and 2029, a Monday in 2024
+    "ma, 2023-11-11", "ma, 2028-11-11", "ma, 2018-11-12", "ma, 2029-11-12", "ma, 2024-11-11",
+    "ny, 2023-11-11", "ny, 2028-11-11", "ny, 2018-11-12", "ny, 2029-11-12", "ny, 2024-11-11",
+    "ri, 2023-11-13", "ri, 2028-11-13", "ri, 2018-11-12", "ri, 2029-11-12", "ri, 2024-11-11",
+    "ca, 2023-11-10", "ca, 2029-11-12"
+  })
+  void ensuresVeteransDayIsObservedOnceByTheRuleOfTheState(final String state, final LocalDate expected) {
+    final Properties jaxb = new Properties();
+    jaxb.setProperty("configuration.service.impl", "de.focus_shift.jollyday.jaxb.JaxbConfigurationService");
+
+    for (final HolidayManager manager : new HolidayManager[]{
+      HolidayManager.getInstance(create(UNITED_STATES)),
+      HolidayManager.getInstance(create(UNITED_STATES, jaxb))
+    }) {
+      assertThat(manager.getHolidays(Year.of(expected.getYear()), state))
+        .filteredOn(holiday -> holiday.getPropertiesKey().equals("VETERANS_DAY"))
+        .extracting(Holiday::getDate)
+        .containsExactly(expected);
+    }
+  }
+
+  @Test
+  void ensuresVeteransDayOfSubdivisionsWithinStatesAndOfTheFederalCalendar() {
+    final HolidayManager manager = HolidayManager.getInstance(create(UNITED_STATES));
+
+    assertThat(manager.isHoliday(LocalDate.of(2023, NOVEMBER, 10))).isTrue();
+    assertThat(manager.isHoliday(LocalDate.of(2023, NOVEMBER, 10), "ny", "nyc")).isFalse();
+    assertThat(manager.isHoliday(LocalDate.of(2023, NOVEMBER, 11), "ny", "nyc")).isTrue();
+    assertThat(manager.isHoliday(LocalDate.of(2023, NOVEMBER, 10), "ma", "sc")).isFalse();
+    assertThat(manager.isHoliday(LocalDate.of(2023, NOVEMBER, 11), "ma", "sc")).isTrue();
   }
 }

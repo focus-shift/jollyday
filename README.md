@@ -189,6 +189,9 @@ The file is validated against this schema, so unknown elements or attributes and
     </SubConfigurations>
   </Configuration>
   ```
+
+A subdivision inherits the holidays of its parent. If it observes one of them differently, add a `Fixed` holiday with the
+same `descriptionPropertiesKey` and `replacesInherited="true"` to the subdivision.
 </details>
 
 ### Configuration

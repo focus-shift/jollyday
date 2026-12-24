@@ -6,6 +6,8 @@ import de.focus_shift.jollyday.core.HolidayManager;
 import de.focus_shift.jollyday.core.HolidayType;
 import de.focus_shift.jollyday.core.caching.Cache;
 import de.focus_shift.jollyday.core.parser.HolidayParser;
+import de.focus_shift.jollyday.core.parser.predicates.ValidLimitation;
+import de.focus_shift.jollyday.core.spi.FixedHolidayConfiguration;
 import de.focus_shift.jollyday.core.spi.HolidayCalendarConfiguration;
 import de.focus_shift.jollyday.core.spi.HolidayConfigurations;
 import org.jspecify.annotations.NonNull;
@@ -197,6 +199,7 @@ public class DefaultHolidayManager extends HolidayManager {
       LOG.debug("Adding holidays for {}", configuration.description());
     }
 
+    removeReplacedHolidays(year, holidaySet, configuration.holidays());
     parseHolidays(year, holidaySet, configuration.holidays());
 
     if (args != null && args.length > 0) {
@@ -207,6 +210,20 @@ public class DefaultHolidayManager extends HolidayManager {
         .forEach(config -> getHolidays(year, config, holidaySet, copyOfRange(args, 1, args.length))
         );
     }
+  }
+
+  /**
+   * Removes the inherited holidays that are replaced by a holiday of the provided configuration.
+   *
+   * @param year       the year to get the holidays for
+   * @param holidaySet the holidays inherited from the parent configurations
+   * @param config     the holiday configuration
+   */
+  private void removeReplacedHolidays(@NonNull final Year year, @NonNull final Set<Holiday> holidaySet, @NonNull final HolidayConfigurations config) {
+    config.fixed().stream()
+      .filter(FixedHolidayConfiguration::replacesInherited)
+      .filter(new ValidLimitation(year))
+      .forEach(replacement -> holidaySet.removeIf(holiday -> holiday.getPropertiesKey().equals(replacement.descriptionPropertiesKey())));
   }
 
   /**
