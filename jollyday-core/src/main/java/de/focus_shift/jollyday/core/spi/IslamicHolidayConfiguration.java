@@ -58,6 +58,17 @@ public interface IslamicHolidayConfiguration extends Described, Limited, Movable
    */
   @NonNull IslamicHolidayType type();
 
+  /**
+   * Number of days to move the calculated date by, for countries that observe the holiday
+   * before or after the calculated date because of local moon sighting.
+   * A positive value moves the holiday later, a negative value earlier.
+   *
+   * @return the offset in days, {@code 0} by default
+   */
+  default int offset() {
+    return 0;
+  }
+
   @Override
   default @NonNull String descriptionPropertiesKeyPrefix() {
     return "islamic";

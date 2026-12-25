@@ -176,6 +176,7 @@
     <xsd:complexContent>
       <xsd:extension base="MoveableHoliday">
         <xsd:attribute name="type" use="required" type="IslamicHolidayType"/>
+        <xsd:attribute name="offset" type="xsd:int" default="0"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>

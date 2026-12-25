@@ -7,6 +7,9 @@ public class IslamicHoliday extends MoveableHoliday {
   @JacksonXmlProperty(localName = "type", isAttribute = true)
   protected IslamicHolidayType type;
 
+  @JacksonXmlProperty(localName = "offset", isAttribute = true)
+  protected int offset;
+
   /**
    * Gets the value of the type property.
    *
@@ -25,6 +28,24 @@ public class IslamicHoliday extends MoveableHoliday {
    */
   public void setType(IslamicHolidayType value) {
     this.type = value;
+  }
+
+  /**
+   * Gets the value of the offset property.
+   *
+   * @return the offset in days
+   */
+  public int getOffset() {
+    return offset;
+  }
+
+  /**
+   * Sets the value of the offset property.
+   *
+   * @param value the offset in days
+   */
+  public void setOffset(int value) {
+    this.offset = value;
   }
 
 }
