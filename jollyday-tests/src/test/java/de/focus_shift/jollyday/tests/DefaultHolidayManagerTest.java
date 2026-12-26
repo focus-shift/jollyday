@@ -189,6 +189,18 @@ class DefaultHolidayManagerTest {
   }
 
   @Test
+  void ensureReplacingHolidayOfASubdivisionIsOnlyUsedWhileItIsValid() {
+    final HolidayManager sut = HolidayManager.getInstance(create("test_replace"));
+
+    assertThat(sut.getHolidays(Year.of(1999), "sub"))
+      .containsOnly(new Holiday(LocalDate.of(1999, JANUARY, 1), "NEW_YEAR", PUBLIC_HOLIDAY));
+    assertThat(sut.getHolidays(Year.of(2000), "sub"))
+      .containsOnly(new Holiday(LocalDate.of(2000, JANUARY, 2), "NEW_YEAR", PUBLIC_HOLIDAY));
+    assertThat(sut.getHolidays(Year.of(2000)))
+      .containsOnly(new Holiday(LocalDate.of(2000, JANUARY, 1), "NEW_YEAR", PUBLIC_HOLIDAY));
+  }
+
+  @Test
   void ensureToRetrieveHolidaysByType() {
     final HolidayManager sut = HolidayManager.getInstance(create("test"));
     final Set<Holiday> holidays = sut.getHolidays(Year.of(2010), OBSERVANCE);
