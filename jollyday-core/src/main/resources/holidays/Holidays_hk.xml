@@ -231,6 +231,42 @@
       <!-- actually: The fourth day of Lunar New Year -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
+    <Fixed month="JANUARY" day="29" validFrom="2025" validTo="2025" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="WEDNESDAY"/>
+    </Fixed>
+    <Fixed month="JANUARY" day="30" validFrom="2025" validTo="2025" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="JANUARY" day="31" validFrom="2025" validTo="2025" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="17" validFrom="2026" validTo="2026" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="WEDNESDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="18" validFrom="2026" validTo="2026" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="19" validFrom="2026" validTo="2026" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="6" validFrom="2027" validTo="2027" descriptionPropertiesKey="LUNAR_NEW_YEARS_DAY">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="WEDNESDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="7" validFrom="2027" validTo="2027" descriptionPropertiesKey="SECOND_DAY_OF_LUNAR_NEW_YEAR">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="FEBRUARY" day="8" validFrom="2027" validTo="2027" descriptionPropertiesKey="THIRD_DAY_OF_LUNAR_NEW_YEAR">
+      <!-- actually: The fourth day of Lunar New Year -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
 
     <!-- according to Wikipedia: -->
     <!-- the first day of the fifth solar term (also called Qingming) of the traditional Chinese lunisolar calendar -->
@@ -275,7 +311,15 @@
       <!-- actually: The day following Ching Ming Festival -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="APRIL" day="4" validFrom="2024" descriptionPropertiesKey="CHING_MING_FESTIVAL">
+    <Fixed month="APRIL" day="4" validFrom="2024" validTo="2025" descriptionPropertiesKey="CHING_MING_FESTIVAL">
+      <!-- actually: The day following Ching Ming Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="APRIL" day="5" validFrom="2026" validTo="2027" descriptionPropertiesKey="CHING_MING_FESTIVAL">
+      <!-- actually: The day following Ching Ming Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="APRIL" day="4" validFrom="2028" descriptionPropertiesKey="CHING_MING_FESTIVAL">
       <!-- actually: The day following Ching Ming Festival -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
@@ -359,6 +403,18 @@
       <!-- actually: The day following the Birthday of the Buddha -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
+    <Fixed month="MAY" day="5" validFrom="2025" validTo="2025" descriptionPropertiesKey="BIRTHDAY_OF_THE_BUDDHA">
+      <!-- actually: The day following the Birthday of the Buddha -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="24" validFrom="2026" validTo="2026" descriptionPropertiesKey="BIRTHDAY_OF_THE_BUDDHA">
+      <!-- actually: The day following the Birthday of the Buddha -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="13" validFrom="2027" validTo="2027" descriptionPropertiesKey="BIRTHDAY_OF_THE_BUDDHA">
+      <!-- actually: The day following the Birthday of the Buddha -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
 
     <!-- accroding to Wikipedia: -->
     <!-- 5th day of the 5th month (Lunar calendar) -->
@@ -431,6 +487,18 @@
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
     <Fixed month="JUNE" day="10" validFrom="2024" validTo="2024" descriptionPropertiesKey="TUEN_NG_FESTIVAL">
+      <!-- actually: The day following Tuen Ng Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="31" validFrom="2025" validTo="2025" descriptionPropertiesKey="TUEN_NG_FESTIVAL">
+      <!-- actually: The day following Tuen Ng Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="JUNE" day="19" validFrom="2026" validTo="2026" descriptionPropertiesKey="TUEN_NG_FESTIVAL">
+      <!-- actually: The day following Tuen Ng Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="JUNE" day="9" validFrom="2027" validTo="2027" descriptionPropertiesKey="TUEN_NG_FESTIVAL">
       <!-- actually: The day following Tuen Ng Festival -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
@@ -520,6 +588,18 @@
       <!-- actually: The second day following the Chinese Mid-Autumn Festival -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
+    <Fixed month="OCTOBER" day="7" validFrom="2025" validTo="2025" descriptionPropertiesKey="DAY_FOLLOWING_CHINESE_MID_AUTUMN">
+      <!-- actually: The second day following the Chinese Mid-Autumn Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="SEPTEMBER" day="26" validFrom="2026" validTo="2026" descriptionPropertiesKey="DAY_FOLLOWING_CHINESE_MID_AUTUMN">
+      <!-- actually: The second day following the Chinese Mid-Autumn Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="SEPTEMBER" day="16" validFrom="2027" validTo="2027" descriptionPropertiesKey="DAY_FOLLOWING_CHINESE_MID_AUTUMN">
+      <!-- actually: The second day following the Chinese Mid-Autumn Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
 
     <!-- according to Wikipedia: -->
     <!-- 9th day of the 9th month (Lunar calendar) -->
@@ -595,6 +675,18 @@
       <!-- actually: The day following Chung Yeung Festival -->
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
+    <Fixed month="OCTOBER" day="29" validFrom="2025" validTo="2025" descriptionPropertiesKey="CHUNG_YEUNG_FESTIVAL">
+      <!-- actually: The day following Chung Yeung Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="OCTOBER" day="18" validFrom="2026" validTo="2026" descriptionPropertiesKey="CHUNG_YEUNG_FESTIVAL">
+      <!-- actually: The day following Chung Yeung Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="OCTOBER" day="8" validFrom="2027" validTo="2027" descriptionPropertiesKey="CHUNG_YEUNG_FESTIVAL">
+      <!-- actually: The day following Chung Yeung Festival -->
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
 
     <Fixed month="OCTOBER" day="1" validTo="2011" descriptionPropertiesKey="NATIONAL_DAY">
       <!-- actually: The day following National Day -->
@@ -629,7 +721,12 @@
     <!-- as the day following Ching Ming Festival and Easter Monday fall on the same day,
     the next following day that is not itself a general holiday will be observed as an additional general holiday. -->
     <ChristianHoliday type="EASTER_TUESDAY" validFrom="2021" validTo="2021" descriptionPropertiesKey="DAY_FOLLOWING_EASTER_MONDAY"/>
-    <ChristianHoliday type="EASTER_MONDAY" validFrom="2022"/>
+    <ChristianHoliday type="EASTER_MONDAY" validFrom="2022" validTo="2025"/>
+    <!-- https://www.info.gov.hk/gia/general/202505/16/P2025051300353.htm -->
+    <!-- as the day following Ching Ming Festival and Easter Monday fall on the same day,
+    the next following day that is not itself a general holiday will be observed as an additional general holiday. -->
+    <ChristianHoliday type="EASTER_TUESDAY" validFrom="2026" validTo="2026" descriptionPropertiesKey="DAY_FOLLOWING_EASTER_MONDAY"/>
+    <ChristianHoliday type="EASTER_MONDAY" validFrom="2027"/>
   </Holidays>
 
   <Sources>
