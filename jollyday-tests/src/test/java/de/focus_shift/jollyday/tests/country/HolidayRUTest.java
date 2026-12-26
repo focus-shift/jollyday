@@ -36,30 +36,39 @@ class HolidayRUTest {
   void ensuresHolidays() {
     assertFor(RUSSIA)
       .hasFixedHoliday("NEW_YEAR", JANUARY, 1)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 2)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 3)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 4)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 5)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 6)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("CHRISTMAS", JANUARY, 7)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 8)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("NEW_YEAR", JANUARY, 9)
+        .validTo(Year.of(2012))
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY).and()
       .hasFixedHoliday("DEFENDER_FATHERLAND", FEBRUARY, 23)
@@ -85,6 +94,38 @@ class HolidayRUTest {
         .canBeMovedFrom(SATURDAY, MONDAY)
         .canBeMovedFrom(SUNDAY, MONDAY)
       .check();
+  }
+
+  /**
+   * Since 2013 the New Year holidays are 1 to 8 January, and a day off within them no
+   * longer moves to the next working day. The government moves two of these days off per
+   * year to other dates, which was 9 January in 2015 and 2026.
+   */
+  @Test
+  void ensuresNewYearHolidaysSince2013() {
+    assertFor(RUSSIA)
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 1).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 2).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 3).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 4).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 5).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 6).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("CHRISTMAS", JANUARY, 7).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 8).validFrom(Year.of(2013)).and()
+      .hasFixedHoliday("NEW_YEAR", JANUARY, 9)
+        .notValidBetween(Year.of(2013), Year.of(2014))
+        .validBetween(Year.of(2015), Year.of(2015))
+        .notValidBetween(Year.of(2016), Year.of(2025))
+        .validBetween(Year.of(2026), Year.of(2026))
+        .notValidBetween(Year.of(2027), Year.of(2500))
+      .check();
+
+    // the first working day of the year, a Monday in both
+    final HolidayManager holidayManager = HolidayManager.getInstance(create(RUSSIA));
+    assertThat(holidayManager.getHolidays(Year.of(2026))).extracting(Holiday::getDate)
+      .doesNotContain(LocalDate.of(2026, JANUARY, 12));
+    assertThat(holidayManager.getHolidays(Year.of(2027))).extracting(Holiday::getDate)
+      .doesNotContain(LocalDate.of(2027, JANUARY, 11));
   }
 
   /**

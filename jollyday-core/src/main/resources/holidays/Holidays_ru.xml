@@ -5,46 +5,58 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
-    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="1" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="2" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="2" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="3" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="3" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="4" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="4" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="5" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="5" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="6" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="6" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="7" descriptionPropertiesKey="CHRISTMAS">
+    <Fixed month="JANUARY" day="7" validTo="2012" descriptionPropertiesKey="CHRISTMAS">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="8" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="8" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="9" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="9" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
-    <Fixed month="JANUARY" day="10" descriptionPropertiesKey="NEW_YEAR">
+    <Fixed month="JANUARY" day="10" validTo="2012" descriptionPropertiesKey="NEW_YEAR">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
+    <!-- Federal Law No. 35-FZ of 2012: 1 to 8 January, and a day off within them no longer moves to the next working day -->
+    <Fixed month="JANUARY" day="1" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="2" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="3" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="4" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="5" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="6" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="7" validFrom="2013" descriptionPropertiesKey="CHRISTMAS"/>
+    <Fixed month="JANUARY" day="8" validFrom="2013" descriptionPropertiesKey="NEW_YEAR"/>
+    <!-- in these years the government moved the day off of Saturday, 3 January, to 9 January -->
+    <Fixed month="JANUARY" day="9" validFrom="2015" validTo="2015" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="9" validFrom="2026" validTo="2026" descriptionPropertiesKey="NEW_YEAR"/>
     <Fixed month="FEBRUARY" day="23" descriptionPropertiesKey="DEFENDER_FATHERLAND">
       <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
@@ -73,6 +85,10 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Russia</Source>
+    <Source of="New Year holidays from 2013, Labour Code, Article 112">https://legalacts.ru/kodeks/TK-RF/chast-iii/razdel-v/glava-18/statja-112/</Source>
+    <Source of="Federal Law No. 35-FZ of 23 April 2012">https://www.garant.ru/hotlaw/federal/394506/</Source>
+    <Source of="Day off on 9 January 2015">https://www.garant.ru/news/562495/</Source>
+    <Source of="Day off on 9 January 2026">https://legalacts.ru/doc/postanovlenie-pravitelstva-rf-ot-24092025-n-1466-o-perenose/</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:RU</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:RU</Source>
   </Sources>
