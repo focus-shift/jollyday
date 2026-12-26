@@ -5,15 +5,15 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
-    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
     <Fixed month="JANUARY" day="7" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="MARCH" day="2" descriptionPropertiesKey="VICTORY_ADWA"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
     <Fixed month="MAY" day="5" descriptionPropertiesKey="VICTORY"/>
-    <Fixed month="MAY" day="28" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <!-- not in the list of Proclamation No. 1334/2024, in force since 14 August 2024 -->
+    <Fixed month="MAY" day="28" validTo="2024" descriptionPropertiesKey="NATIONAL_DAY"/>
     <ChristianHoliday type="EASTER" chronology="JULIAN"/>
     <ChristianHoliday type="GOOD_FRIDAY" chronology="JULIAN"/>
-    <IslamicHoliday type="RAMADAN"/>
+    <IslamicHoliday type="RAMADAN" localizedType="OBSERVANCE"/>
     <IslamicHoliday type="MAWLID_AN_NABI"/>
     <IslamicHoliday type="ID_AL_FITR"/>
     <IslamicHoliday type="ID_UL_ADHA"/>
@@ -23,6 +23,7 @@
   </Holidays>
 
   <Sources>
+    <Source>https://ethiodata.et/wp-content/uploads/2026/05/Proclamation-to-Determine-Public-Holidays-and-Celebration-of-Public-Holidays-Proclamation-No.1334_2024.pdf</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Ethiopia</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:ET</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:ET</Source>
