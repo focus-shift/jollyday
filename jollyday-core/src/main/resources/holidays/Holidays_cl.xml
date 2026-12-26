@@ -91,6 +91,15 @@
     <Fixed month="JUNE" day="20" validFrom="2024" validTo="2024" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
     <Fixed month="JUNE" day="20" validFrom="2025" validTo="2025" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
     <Fixed month="JUNE" day="21" validFrom="2026" validTo="2026" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="21" validFrom="2027" validTo="2027" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="20" validFrom="2028" validTo="2028" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="20" validFrom="2029" validTo="2029" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="21" validFrom="2030" validTo="2030" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="21" validFrom="2031" validTo="2031" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="20" validFrom="2032" validTo="2032" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="20" validFrom="2033" validTo="2033" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="21" validFrom="2034" validTo="2034" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
+    <Fixed month="JUNE" day="21" validFrom="2035" validTo="2035" descriptionPropertiesKey="INDIGENOUS_PEOPLES_DAY"/>
 
     <ChristianHoliday type="EASTER"/>
     <ChristianHoliday type="GOOD_FRIDAY"/>
