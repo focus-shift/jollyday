@@ -9,8 +9,12 @@
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
     <Fixed month="JANUARY" day="27" descriptionPropertiesKey="ST_DEVOTA"/>
-    <Fixed month="MAY" day="1" descriptionPropertiesKey="MAY_DAY"/>
-    <Fixed month="AUGUST" day="15" descriptionPropertiesKey="ASSUMPTION_DAY"/>
+    <Fixed month="MAY" day="1" descriptionPropertiesKey="MAY_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="AUGUST" day="15" descriptionPropertiesKey="ASSUMPTION_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
     <Fixed month="NOVEMBER" day="1" descriptionPropertiesKey="ALL_SAINTS">
       <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
     </Fixed>
@@ -29,6 +33,7 @@
 
   <Sources>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Monaco</Source>
+    <Source of="Loi n° 798 du 18 février 1966 portant fixation des jours fériés légaux, Art. 1">https://legimonaco.mc/tnc/loi/1966/02-18-798/</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:MC</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:MC</Source>
   </Sources>
