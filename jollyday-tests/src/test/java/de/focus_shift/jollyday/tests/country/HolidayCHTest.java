@@ -1,12 +1,18 @@
 package de.focus_shift.jollyday.tests.country;
 
+import de.focus_shift.jollyday.core.Holiday;
+import de.focus_shift.jollyday.core.HolidayManager;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
+import java.time.LocalDate;
 import java.time.Year;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.SWITZERLAND;
 import static de.focus_shift.jollyday.core.HolidayType.BANK_HOLIDAY;
 import static de.focus_shift.jollyday.core.HolidayType.OBSERVANCE;
+import static de.focus_shift.jollyday.core.ManagerParameters.create;
 import static de.focus_shift.jollyday.tests.CalendarCheckerApi.assertFor;
 import static java.time.Month.AUGUST;
 import static java.time.Month.DECEMBER;
@@ -16,6 +22,7 @@ import static java.time.Month.MARCH;
 import static java.time.Month.MAY;
 import static java.time.Month.NOVEMBER;
 import static java.time.Month.SEPTEMBER;
+import static org.assertj.core.api.Assertions.assertThat;
 
 
 class HolidayCHTest {
@@ -267,5 +274,22 @@ class HolidayCHTest {
       .hasChristianHoliday("WHIT_MONDAY").inSubdivision("zh")
 
       .check();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "2012, 2012-04-12",
+    "2015, 2015-04-09",
+    "2025, 2025-04-03",
+    "2026, 2026-04-09",
+    "2027, 2027-04-01"
+  })
+  void ensuresNaefelsTripIsNotInHolyWeek(final int year, final LocalDate expected) {
+    final HolidayManager holidayManager = HolidayManager.getInstance(create(SWITZERLAND));
+
+    assertThat(holidayManager.getHolidays(Year.of(year), "gl"))
+      .filteredOn(holiday -> "NAEFELS_TRIP".equals(holiday.getPropertiesKey()))
+      .extracting(Holiday::getDate)
+      .containsExactly(expected);
   }
 }

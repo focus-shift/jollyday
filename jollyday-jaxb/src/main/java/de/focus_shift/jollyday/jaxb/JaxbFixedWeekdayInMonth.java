@@ -39,6 +39,11 @@ class JaxbFixedWeekdayInMonth implements FixedWeekdayInMonthHolidayConfiguration
   }
 
   @Override
+  public boolean skipHolyWeek() {
+    return fixedWeekdayInMonth.isSkipHolyWeek();
+  }
+
+  @Override
   public @NonNull String descriptionPropertiesKey() {
     return fixedWeekdayInMonth.getDescriptionPropertiesKey();
   }
