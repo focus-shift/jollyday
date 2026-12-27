@@ -5,12 +5,39 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
-    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="JANUARY" day="2" descriptionPropertiesKey="NEW_YEAR">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
     <Fixed month="JANUARY" day="6" descriptionPropertiesKey="CHRISTMAS_EVE"/>
     <Fixed month="JANUARY" day="7" descriptionPropertiesKey="CHRISTMAS"/>
-    <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
-    <Fixed month="MAY" day="21" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
-    <Fixed month="JULY" day="13" descriptionPropertiesKey="STATEHOOD"/>
+    <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="2" descriptionPropertiesKey="LABOUR_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="21" descriptionPropertiesKey="INDEPENDENCE_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="MAY" day="22" descriptionPropertiesKey="INDEPENDENCE_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="JULY" day="13" descriptionPropertiesKey="STATEHOOD">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="JULY" day="14" descriptionPropertiesKey="STATEHOOD">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
+    <Fixed month="NOVEMBER" day="13" validFrom="2022" validTo="2022" descriptionPropertiesKey="CULTURE_DAY"/>
+    <Fixed month="NOVEMBER" day="13" validFrom="2023" descriptionPropertiesKey="CULTURE_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="TUESDAY"/>
+    </Fixed>
+    <Fixed month="NOVEMBER" day="14" validFrom="2023" descriptionPropertiesKey="CULTURE_DAY">
+      <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+    </Fixed>
     <ChristianHoliday type="EASTER" chronology="JULIAN"/>
     <ChristianHoliday type="GOOD_FRIDAY" chronology="JULIAN"/>
     <ChristianHoliday type="EASTER_MONDAY" chronology="JULIAN"/>
@@ -20,7 +47,8 @@
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Montenegro</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:ME</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:ME</Source>
-    <Source of="Zakon o državnim i drugim praznicima, Sl. list RCG 27/07">https://metrologija.me/wp-content/uploads/zakonodavstvo/ostalo/Zakon-o-drzavnim-i-drugim-praznicima.pdf</Source>
+    <Source of="Zakon o državnim i drugim praznicima, consolidated up to Sl. list CG 30/23">https://metrologija.me/wp-content/uploads/zakonodavstvo/ostalo/Zakon-o-drzavnim-i-drugim-praznicima.pdf</Source>
+    <Source of="Njegošev dan, a single day in 2022">https://www.gov.me/clanak/saopstenje-povodom-netacnih-navoda-u-medijima-2</Source>
   </Sources>
 
   <!-- The statute runs to seven articles and contains no municipality provision at all.
