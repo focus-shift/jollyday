@@ -4,10 +4,12 @@ import de.focus_shift.jollyday.core.ManagerParameter;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 public abstract class BaseManagerParameter implements ManagerParameter {
 
@@ -39,7 +41,25 @@ public abstract class BaseManagerParameter implements ManagerParameter {
    * @return the sorted properties as string
    */
   protected @NonNull String propertiesCacheKey() {
-    return new TreeMap<>(properties.get()).toString();
+    final TreeMap<String, String> sorted = new TreeMap<>();
+    for (Map.Entry<Object, Object> entry : properties.get().entrySet()) {
+      sorted.put(String.valueOf(entry.getKey()), String.valueOf(entry.getValue()));
+    }
+    return sorted.entrySet().stream()
+      .map(entry -> escapeCacheKeyPart(entry.getKey()) + "=" + escapeCacheKeyPart(entry.getValue()))
+      .collect(Collectors.joining(", ", "{", "}"));
+  }
+
+  private static String escapeCacheKeyPart(final String value) {
+    final StringBuilder sb = new StringBuilder(value.length());
+    for (int i = 0; i < value.length(); i++) {
+      final char c = value.charAt(i);
+      switch (c) {
+        case '\\', '=', ',', '{', '}' -> sb.append('\\').append(c);
+        default -> sb.append(c);
+      }
+    }
+    return sb.toString();
   }
 
   @Override

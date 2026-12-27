@@ -161,6 +161,41 @@ class BaseManagerParameterTest {
       .withMessageContaining("configuration.service.impl");
   }
 
+  @Test
+  void ensureDifferentPropertiesWithDelimitersProduceDistinctCacheKeys() {
+    final Properties single = new Properties();
+    single.setProperty("policy.label", "winter, policy.region=north");
+
+    final Properties split = new Properties();
+    split.setProperty("policy.label", "winter");
+    split.setProperty("policy.region", "north");
+
+    assertThat(new TestBaseManagerParameter(single).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(split).propertiesCacheKey());
+
+    final Properties equalsInKey = new Properties();
+    equalsInKey.setProperty("a=b", "c");
+    final Properties equalsInValue = new Properties();
+    equalsInValue.setProperty("a", "b=c");
+
+    assertThat(new TestBaseManagerParameter(equalsInKey).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(equalsInValue).propertiesCacheKey());
+
+    final Properties escapedBackslash = new Properties();
+    escapedBackslash.setProperty("a", "x\\,y");
+    final Properties literalComma = new Properties();
+    literalComma.setProperty("a", "x\\");
+    literalComma.setProperty("y", "");
+
+    assertThat(new TestBaseManagerParameter(escapedBackslash).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(literalComma).propertiesCacheKey());
+
+    final Properties bracesInValue = new Properties();
+    bracesInValue.setProperty("a", "{b}");
+    assertThat(new TestBaseManagerParameter(bracesInValue).propertiesCacheKey())
+      .isEqualTo("{a=\\{b\\}}");
+  }
+
   private static class TestBaseManagerParameter extends BaseManagerParameter {
 
     TestBaseManagerParameter(Properties properties) {
