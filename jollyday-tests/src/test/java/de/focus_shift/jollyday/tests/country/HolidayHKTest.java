@@ -1,7 +1,11 @@
 package de.focus_shift.jollyday.tests.country;
 
+import de.focus_shift.jollyday.core.Holiday;
+import de.focus_shift.jollyday.core.HolidayManager;
+import de.focus_shift.jollyday.core.ManagerParameters;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.time.Year;
 
 import static de.focus_shift.jollyday.core.HolidayCalendar.HONG_KONG;
@@ -18,9 +22,11 @@ import static java.time.Month.FEBRUARY;
 import static java.time.Month.JANUARY;
 import static java.time.Month.JULY;
 import static java.time.Month.JUNE;
+import static java.time.Month.MARCH;
 import static java.time.Month.MAY;
 import static java.time.Month.OCTOBER;
 import static java.time.Month.SEPTEMBER;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class HolidayHKTest {
 
@@ -248,6 +254,42 @@ class HolidayHKTest {
         .validBetween(Year.of(2024), Year.of(2024))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
+      .hasFixedHoliday("LUNAR_NEW_YEARS_DAY", JANUARY, 29)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, WEDNESDAY)
+      .and()
+      .hasFixedHoliday("SECOND_DAY_OF_LUNAR_NEW_YEAR", JANUARY, 30)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, TUESDAY)
+      .and()
+      .hasFixedHoliday("THIRD_DAY_OF_LUNAR_NEW_YEAR", JANUARY, 31)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("LUNAR_NEW_YEARS_DAY", FEBRUARY, 17)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, WEDNESDAY)
+      .and()
+      .hasFixedHoliday("SECOND_DAY_OF_LUNAR_NEW_YEAR", FEBRUARY, 18)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, TUESDAY)
+      .and()
+      .hasFixedHoliday("THIRD_DAY_OF_LUNAR_NEW_YEAR", FEBRUARY, 19)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("LUNAR_NEW_YEARS_DAY", FEBRUARY, 6)
+        .validBetween(Year.of(2027), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, WEDNESDAY)
+      .and()
+      .hasFixedHoliday("SECOND_DAY_OF_LUNAR_NEW_YEAR", FEBRUARY, 7)
+        .validBetween(Year.of(2027), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, TUESDAY)
+      .and()
+      .hasFixedHoliday("THIRD_DAY_OF_LUNAR_NEW_YEAR", FEBRUARY, 8)
+        .validBetween(Year.of(2027), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
       .hasFixedHoliday("CHING_MING_FESTIVAL", APRIL, 5)
         .validTo(Year.of(2007))
         .canBeMovedFrom(SUNDAY, MONDAY)
@@ -288,7 +330,15 @@ class HolidayHKTest {
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("CHING_MING_FESTIVAL", APRIL, 4)
-        .validFrom(Year.of(2024))
+        .validBetween(Year.of(2024), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("CHING_MING_FESTIVAL", APRIL, 5)
+        .validBetween(Year.of(2026), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("CHING_MING_FESTIVAL", APRIL, 4)
+        .validFrom(Year.of(2028))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("LABOUR_DAY", MAY, 1)
@@ -366,6 +416,18 @@ class HolidayHKTest {
         .validBetween(Year.of(2024), Year.of(2024))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
+      .hasFixedHoliday("BIRTHDAY_OF_THE_BUDDHA", MAY, 5)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("BIRTHDAY_OF_THE_BUDDHA", MAY, 24)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("BIRTHDAY_OF_THE_BUDDHA", MAY, 13)
+        .validBetween(Year.of(2027), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
       .hasFixedHoliday("TUEN_NG_FESTIVAL", JUNE, 19)
         .validBetween(Year.of(2007), Year.of(2007))
         .canBeMovedFrom(SUNDAY, MONDAY)
@@ -436,6 +498,18 @@ class HolidayHKTest {
       .and()
       .hasFixedHoliday("TUEN_NG_FESTIVAL", JUNE, 10)
         .validBetween(Year.of(2024), Year.of(2024))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("TUEN_NG_FESTIVAL", MAY, 31)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("TUEN_NG_FESTIVAL", JUNE, 19)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("TUEN_NG_FESTIVAL", JUNE, 9)
+        .validBetween(Year.of(2027), Year.of(2027))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
       .hasFixedHoliday("HONG_KONG_SPECIAL_REGION", JULY, 1)
@@ -516,6 +590,18 @@ class HolidayHKTest {
         .validBetween(Year.of(2024), Year.of(2024))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
+      .hasFixedHoliday("DAY_FOLLOWING_CHINESE_MID_AUTUMN", OCTOBER, 7)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("DAY_FOLLOWING_CHINESE_MID_AUTUMN", SEPTEMBER, 26)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("DAY_FOLLOWING_CHINESE_MID_AUTUMN", SEPTEMBER, 16)
+        .validBetween(Year.of(2027), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
       .hasFixedHoliday("CHUNG_YEUNG_FESTIVAL", OCTOBER, 19)
         .validBetween(Year.of(2007), Year.of(2007))
         .canBeMovedFrom(SUNDAY, MONDAY)
@@ -588,6 +674,18 @@ class HolidayHKTest {
         .validBetween(Year.of(2024), Year.of(2024))
         .canBeMovedFrom(SUNDAY, MONDAY)
       .and()
+      .hasFixedHoliday("CHUNG_YEUNG_FESTIVAL", OCTOBER, 29)
+        .validBetween(Year.of(2025), Year.of(2025))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("CHUNG_YEUNG_FESTIVAL", OCTOBER, 18)
+        .validBetween(Year.of(2026), Year.of(2026))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
+      .hasFixedHoliday("CHUNG_YEUNG_FESTIVAL", OCTOBER, 8)
+        .validBetween(Year.of(2027), Year.of(2027))
+        .canBeMovedFrom(SUNDAY, MONDAY)
+      .and()
       .hasFixedHoliday("NATIONAL_DAY", OCTOBER, 1)
         .validTo(Year.of(2011))
         .canBeMovedFrom(SUNDAY, MONDAY)
@@ -628,7 +726,45 @@ class HolidayHKTest {
         .validBetween(Year.of(2021), Year.of(2021))
       .and()
       .hasChristianHoliday("EASTER_MONDAY")
-        .validFrom(Year.of(2022))
+        .validBetween(Year.of(2022), Year.of(2025))
+      .and()
+      .hasChristianHoliday("DAY_FOLLOWING_EASTER_MONDAY", true)
+        .validBetween(Year.of(2026), Year.of(2026))
+      .and()
+      .hasChristianHoliday("EASTER_MONDAY")
+        .validFrom(Year.of(2027))
       .check();
+  }
+
+  @Test
+  void ensuresGeneralHolidays2025To2027() {
+    final HolidayManager instance = HolidayManager.getInstance(ManagerParameters.create(HONG_KONG));
+
+    // https://www.info.gov.hk/gia/general/202405/03/P2024043000417.htm
+    assertThat(instance.getHolidays(Year.of(2025))).extracting(Holiday::getDate).containsExactlyInAnyOrder(
+      LocalDate.of(2025, JANUARY, 1), LocalDate.of(2025, JANUARY, 29), LocalDate.of(2025, JANUARY, 30),
+      LocalDate.of(2025, JANUARY, 31), LocalDate.of(2025, APRIL, 4), LocalDate.of(2025, APRIL, 18),
+      LocalDate.of(2025, APRIL, 19), LocalDate.of(2025, APRIL, 21), LocalDate.of(2025, MAY, 1),
+      LocalDate.of(2025, MAY, 5), LocalDate.of(2025, MAY, 31), LocalDate.of(2025, JULY, 1),
+      LocalDate.of(2025, OCTOBER, 1), LocalDate.of(2025, OCTOBER, 7), LocalDate.of(2025, OCTOBER, 29),
+      LocalDate.of(2025, DECEMBER, 25), LocalDate.of(2025, DECEMBER, 26));
+
+    // https://www.info.gov.hk/gia/general/202505/16/P2025051300353.htm
+    assertThat(instance.getHolidays(Year.of(2026))).extracting(Holiday::getDate).containsExactlyInAnyOrder(
+      LocalDate.of(2026, JANUARY, 1), LocalDate.of(2026, FEBRUARY, 17), LocalDate.of(2026, FEBRUARY, 18),
+      LocalDate.of(2026, FEBRUARY, 19), LocalDate.of(2026, APRIL, 3), LocalDate.of(2026, APRIL, 4),
+      LocalDate.of(2026, APRIL, 6), LocalDate.of(2026, APRIL, 7), LocalDate.of(2026, MAY, 1),
+      LocalDate.of(2026, MAY, 25), LocalDate.of(2026, JUNE, 19), LocalDate.of(2026, JULY, 1),
+      LocalDate.of(2026, SEPTEMBER, 26), LocalDate.of(2026, OCTOBER, 1), LocalDate.of(2026, OCTOBER, 19),
+      LocalDate.of(2026, DECEMBER, 25), LocalDate.of(2026, DECEMBER, 26));
+
+    // https://www.labour.gov.hk/eng/news/latest_holidays2027.htm (statutory holidays, without Good Friday and the day after it)
+    assertThat(instance.getHolidays(Year.of(2027))).extracting(Holiday::getDate).containsExactlyInAnyOrder(
+      LocalDate.of(2027, JANUARY, 1), LocalDate.of(2027, FEBRUARY, 6), LocalDate.of(2027, FEBRUARY, 8),
+      LocalDate.of(2027, FEBRUARY, 9), LocalDate.of(2027, MARCH, 26), LocalDate.of(2027, MARCH, 27),
+      LocalDate.of(2027, MARCH, 29), LocalDate.of(2027, APRIL, 5), LocalDate.of(2027, MAY, 1),
+      LocalDate.of(2027, MAY, 13), LocalDate.of(2027, JUNE, 9), LocalDate.of(2027, JULY, 1),
+      LocalDate.of(2027, SEPTEMBER, 16), LocalDate.of(2027, OCTOBER, 1), LocalDate.of(2027, OCTOBER, 8),
+      LocalDate.of(2027, DECEMBER, 25), LocalDate.of(2027, DECEMBER, 27));
   }
 }
