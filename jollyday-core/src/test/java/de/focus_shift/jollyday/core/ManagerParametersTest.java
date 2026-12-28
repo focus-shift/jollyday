@@ -37,6 +37,17 @@ class ManagerParametersTest {
   }
 
   @Test
+  void ensureTrailingBackslashesInPropertyKeysDoNotCauseCacheKeyCollisions() {
+    final Properties equalsInValue = new Properties();
+    equalsInValue.setProperty("a\\", "b=c");
+    final Properties equalsInKey = new Properties();
+    equalsInKey.setProperty("a=b\\", "c");
+
+    assertThat(ManagerParameters.create("de", equalsInValue).createCacheKey())
+      .isNotEqualTo(ManagerParameters.create("de", equalsInKey).createCacheKey());
+  }
+
+  @Test
   void ensureToCreateCalendarPartManagerParameterDefaultLocaleWithCalendarPart() {
 
     Locale.setDefault(Locale.GERMANY);
