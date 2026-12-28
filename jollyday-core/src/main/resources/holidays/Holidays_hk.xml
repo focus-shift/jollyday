@@ -731,6 +731,10 @@
 
   <Sources>
     <Source>https://www.gov.hk/en/about/abouthk/holiday/</Source>
+    <Source of="General holidays for 2025">https://www.info.gov.hk/gia/general/202405/03/P2024043000417.htm</Source>
+    <Source of="General holidays for 2026">https://www.info.gov.hk/gia/general/202505/16/P2025051300353.htm</Source>
+    <Source of="General holidays for 2027">https://www.gov.hk/en/about/abouthk/holiday/2027.htm</Source>
+    <Source of="Statutory holidays for 2027">https://www.labour.gov.hk/eng/news/latest_holidays2027.htm</Source>
     <Source>https://www.elegislation.gov.hk/hk/cap149!en-zh-Hant-HK.pdf</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Hong_Kong</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:HK</Source>
