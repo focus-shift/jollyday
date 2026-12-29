@@ -8,14 +8,20 @@
     <Fixed month="JANUARY" day="1" validFrom="1993" descriptionPropertiesKey="FOUNDATION"/>
     <Fixed month="JANUARY" day="6" descriptionPropertiesKey="EPIPHANY"/>
     <Fixed month="MAY" day="1" validFrom="1886" descriptionPropertiesKey="LABOUR_DAY"/>
-    <Fixed month="MAY" day="8" descriptionPropertiesKey="VICTORY"/>
+    <!-- 8 May and 15 September are no days off in 2026 (§ 4b of act 241/1993) -->
+    <Fixed month="MAY" day="8" validTo="2025" descriptionPropertiesKey="VICTORY"/>
+    <Fixed month="MAY" day="8" validFrom="2026" validTo="2026" descriptionPropertiesKey="VICTORY" localizedType="OBSERVANCE"/>
+    <Fixed month="MAY" day="8" validFrom="2027" descriptionPropertiesKey="VICTORY"/>
     <Fixed month="JULY" day="5" descriptionPropertiesKey="CYRUS_METHODIUS"/>
     <Fixed month="AUGUST" day="29" descriptionPropertiesKey="NATIONAL_UPRISING"/>
     <Fixed month="SEPTEMBER" day="1" validTo="2024" descriptionPropertiesKey="CONSTITUTION_DAY"/>
     <Fixed month="SEPTEMBER" day="1" validFrom="2025" descriptionPropertiesKey="CONSTITUTION_DAY" localizedType="OBSERVANCE"/>
-    <Fixed month="SEPTEMBER" day="15" descriptionPropertiesKey="VIRGIN_MARY"/>
+    <Fixed month="SEPTEMBER" day="15" validTo="2025" descriptionPropertiesKey="VIRGIN_MARY"/>
+    <Fixed month="SEPTEMBER" day="15" validFrom="2026" validTo="2026" descriptionPropertiesKey="VIRGIN_MARY" localizedType="OBSERVANCE"/>
+    <Fixed month="SEPTEMBER" day="15" validFrom="2027" descriptionPropertiesKey="VIRGIN_MARY"/>
     <Fixed month="NOVEMBER" day="1" descriptionPropertiesKey="ALL_SAINTS"/>
-    <Fixed month="NOVEMBER" day="17" descriptionPropertiesKey="FREEDOM_DEMOCRACY"/>
+    <Fixed month="NOVEMBER" day="17" validTo="2024" descriptionPropertiesKey="FREEDOM_DEMOCRACY"/>
+    <Fixed month="NOVEMBER" day="17" validFrom="2025" descriptionPropertiesKey="FREEDOM_DEMOCRACY" localizedType="OBSERVANCE"/>
     <Fixed month="DECEMBER" day="24" descriptionPropertiesKey="CHRISTMAS_EVE"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="STEPHENS"/>
@@ -26,6 +32,7 @@
 
   <Sources>
     <Source>https://mzv.sk/en/web/en/slovakia/public-holidays</Source>
+    <Source>https://static.slov-lex.sk/static/SK/ZZ/1993/241/20261029.html</Source>
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Slovakia</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:SK</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:SK</Source>
