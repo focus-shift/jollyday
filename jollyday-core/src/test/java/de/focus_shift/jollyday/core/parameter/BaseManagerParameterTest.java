@@ -162,7 +162,7 @@ class BaseManagerParameterTest {
   }
 
   @Test
-  void ensureDifferentPropertiesWithDelimitersProduceDistinctCacheKeys() {
+  void ensureDelimitersInValueDoNotCauseCacheKeyCollisions() {
     final Properties single = new Properties();
     single.setProperty("policy.label", "winter, policy.region=north");
 
@@ -172,7 +172,10 @@ class BaseManagerParameterTest {
 
     assertThat(new TestBaseManagerParameter(single).propertiesCacheKey())
       .isNotEqualTo(new TestBaseManagerParameter(split).propertiesCacheKey());
+  }
 
+  @Test
+  void ensureEqualsSignsInKeyAndValueDoNotCauseCacheKeyCollisions() {
     final Properties equalsInKey = new Properties();
     equalsInKey.setProperty("a=b", "c");
     final Properties equalsInValue = new Properties();
@@ -180,16 +183,23 @@ class BaseManagerParameterTest {
 
     assertThat(new TestBaseManagerParameter(equalsInKey).propertiesCacheKey())
       .isNotEqualTo(new TestBaseManagerParameter(equalsInValue).propertiesCacheKey());
+  }
 
-    final Properties escapedBackslash = new Properties();
-    escapedBackslash.setProperty("a", "x\\,y");
-    final Properties literalComma = new Properties();
-    literalComma.setProperty("a", "x\\");
-    literalComma.setProperty("y", "");
+  @Test
+  void ensureCommasInKeyAndValueDoNotCauseCacheKeyCollisions() {
+    final Properties commaInValue = new Properties();
+    commaInValue.setProperty("a", "1, b");
+    commaInValue.setProperty("c", "2");
+    final Properties commaInKey = new Properties();
+    commaInKey.setProperty("a", "1");
+    commaInKey.setProperty("b, c", "2");
 
-    assertThat(new TestBaseManagerParameter(escapedBackslash).propertiesCacheKey())
-      .isNotEqualTo(new TestBaseManagerParameter(literalComma).propertiesCacheKey());
+    assertThat(new TestBaseManagerParameter(commaInValue).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(commaInKey).propertiesCacheKey());
+  }
 
+  @Test
+  void ensureBracesAreEscapedInCacheKey() {
     final Properties bracesInValue = new Properties();
     bracesInValue.setProperty("a", "{b}");
     assertThat(new TestBaseManagerParameter(bracesInValue).propertiesCacheKey())

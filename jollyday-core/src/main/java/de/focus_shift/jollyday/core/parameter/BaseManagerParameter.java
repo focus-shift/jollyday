@@ -37,12 +37,15 @@ public abstract class BaseManagerParameter implements ManagerParameter {
 
   /**
    * The properties in a stable order, so that managers created with different properties are cached separately.
+   * <p>
+   * The characters {@code \ = , { }} in names and values are escaped with a backslash. Otherwise, different properties
+   * could result in the same key, e.g. one value {@code "1, b=2"} and two properties with the values {@code "1"} and {@code "2"}.
    *
    * @return the sorted properties as string
    */
   protected @NonNull String propertiesCacheKey() {
     final TreeMap<String, String> sorted = new TreeMap<>();
-    for (Map.Entry<Object, Object> entry : properties.get().entrySet()) {
+    for (final Map.Entry<Object, Object> entry : properties.get().entrySet()) {
       sorted.put(String.valueOf(entry.getKey()), String.valueOf(entry.getValue()));
     }
     return sorted.entrySet().stream()
