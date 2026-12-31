@@ -6,14 +6,23 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
+    <Fixed month="JANUARY" day="2" descriptionPropertiesKey="NEW_YEAR"/>
     <Fixed month="JANUARY" day="7" descriptionPropertiesKey="CHRISTMAS"/>
     <Fixed month="MARCH" day="8" descriptionPropertiesKey="INTERNATIONAL_WOMAN"/>
+    <Fixed month="MARCH" day="15" validFrom="2027" descriptionPropertiesKey="CONSTITUTION_DAY"/>
+    <Fixed month="MARCH" day="21" validFrom="2010" descriptionPropertiesKey="SPRING_DAY"/>
     <Fixed month="MARCH" day="22" descriptionPropertiesKey="SPRING_DAY"/>
+    <Fixed month="MARCH" day="23" validFrom="2010" descriptionPropertiesKey="SPRING_DAY"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
+    <Fixed month="MAY" day="7" validFrom="2013" descriptionPropertiesKey="DEFENDER_FATHERLAND"/>
     <Fixed month="MAY" day="9" descriptionPropertiesKey="VICTORY"/>
-    <Fixed month="JULY" day="6" descriptionPropertiesKey="REPUBLIC_DAY"/>
-    <Fixed month="AUGUST" day="30" descriptionPropertiesKey="CONSTITUTION_DAY"/>
+    <Fixed month="JULY" day="6" validFrom="2008" descriptionPropertiesKey="CITY_DAY"/>
+    <Fixed month="AUGUST" day="30" validTo="2025" descriptionPropertiesKey="CONSTITUTION_DAY"/>
+    <Fixed month="OCTOBER" day="25" validFrom="1995" validTo="2008" descriptionPropertiesKey="REPUBLIC_DAY"/>
+    <Fixed month="OCTOBER" day="25" validFrom="2022" descriptionPropertiesKey="REPUBLIC_DAY"/>
+    <Fixed month="DECEMBER" day="1" validFrom="2012" validTo="2021" descriptionPropertiesKey="PRESIDENTS_DAY"/>
     <Fixed month="DECEMBER" day="16" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
+    <Fixed month="DECEMBER" day="17" validFrom="2001" validTo="2021" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
     <IslamicHoliday type="ID_UL_ADHA"/>
   </Holidays>
 
@@ -21,6 +30,12 @@
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Kazakhstan</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:KZ</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:KZ</Source>
+    <Source of="Закон Республики Казахстан О праздниках, № 267-II">https://adilet.zan.kz/rus/docs/Z010000267_</Source>
+    <Source of="Decree 2534 of 18.10.1995 on holidays">https://old.adilet.zan.kz/rus/docs/U950002534_</Source>
+    <Source of="Law 47-IV of 25.06.2008 adding Capital Day">https://old.adilet.zan.kz/rus/docs/Z080000047_</Source>
+    <Source of="Law 152-IV of 22.04.2009 extending Nauryz and removing Republic Day">https://old.adilet.zan.kz/rus/docs/Z090000152_</Source>
+    <Source of="Holidays and working calendar 2026">https://cdb.kz/sistema/novosti/proizvodstvennyy_kalendar_i_balans_rabochego_vremeni_na_2026_god/</Source>
+    <Source of="Law 306-VIII of 11.06.2026 moving Constitution Day">https://cdb.kz/sistema/novosti/prazdnovanie_dnya_konstitutsii_pereneseno_na_15_marta/</Source>
   </Sources>
 
 </Configuration>
