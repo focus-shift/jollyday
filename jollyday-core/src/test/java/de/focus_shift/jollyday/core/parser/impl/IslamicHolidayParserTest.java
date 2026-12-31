@@ -66,6 +66,7 @@ class IslamicHolidayParserTest {
          "2022-07-09",  // ID_UL_ADHA
          "2022-07-10",  // ID_UL_ADHA_2
          "2022-07-11",  // ID_UL_ADHA_3
+         "2022-07-12",  // ID_UL_ADHA_4
          "2022-07-17",   // ID_AL_GHADIR
          "2022-09-14",  // GRAND_MAGAL_OF_TOUBA
          "2022-09-27",  // QAUMEE_DHUVAS
