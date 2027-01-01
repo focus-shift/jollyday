@@ -5,12 +5,14 @@
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                 xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
-    <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="JANUARY" day="11" descriptionPropertiesKey="ACCESSION_DAY"/>
-    <Fixed month="JULY" day="23" descriptionPropertiesKey="RENAISSANCE_DAY"/>
-    <Fixed month="OCTOBER" day="17" descriptionPropertiesKey="WOMENS_DAY"/>
-    <Fixed month="NOVEMBER" day="20" descriptionPropertiesKey="NATIONAL_DAY"/>
-    <Fixed month="NOVEMBER" day="21" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="JANUARY" day="11" validFrom="2023" descriptionPropertiesKey="ACCESSION_DAY"/>
+    <Fixed month="JULY" day="23" validFrom="2006" validTo="2019" descriptionPropertiesKey="RENAISSANCE_DAY"/>
+    <Fixed month="OCTOBER" day="17" validFrom="2009" localizedType="OBSERVANCE" descriptionPropertiesKey="WOMENS_DAY"/>
+    <Fixed month="NOVEMBER" day="18" validFrom="1972" validTo="2023" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="NOVEMBER" day="19" validFrom="1972" validTo="2023" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <!-- In force since 2025, but already announced as the days off in 2024 -->
+    <Fixed month="NOVEMBER" day="20" validFrom="2024" descriptionPropertiesKey="NATIONAL_DAY"/>
+    <Fixed month="NOVEMBER" day="21" validFrom="2024" descriptionPropertiesKey="NATIONAL_DAY"/>
     <IslamicHoliday type="NEWYEAR"/>
     <IslamicHoliday type="MAWLID_AN_NABI"/>
     <IslamicHoliday type="LAILAT_AL_MIRAJ"/>
@@ -28,6 +30,14 @@
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Oman</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:OM</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:OM</Source>
+    <Source of="Royal Decrees of 1972 on public holidays">https://www.atheer.om/2025/12/29/095245/</Source>
+    <Source of="Royal Decree 56/91">https://decree.om/1991/rd19910056/</Source>
+    <Source of="Royal Decree 76/96">https://decree.om/1996/rd19960076/</Source>
+    <Source of="Royal Decree 27/2006">https://decree.om/2006/rd20060027/</Source>
+    <Source of="Royal Decree 56/2020">https://decree.om/2020/rd20200056/</Source>
+    <Source of="Royal Decree 88/2022">https://decree.om/2022/rd20220088/</Source>
+    <Source of="National Day holiday 2024">https://gulfnews.com/world/gulf/oman/oman-declares-november-20-21-as-official-holiday-for-54th-national-day-1.1731406273756</Source>
+    <Source of="Royal Decree 15/2025">https://decree.om/2025/rd20250015/</Source>
   </Sources>
 
   <SubConfigurations hierarchy="bj" description="Al Batinah South">
