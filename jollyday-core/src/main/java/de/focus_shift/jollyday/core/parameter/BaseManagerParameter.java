@@ -4,10 +4,12 @@ import de.focus_shift.jollyday.core.ManagerParameter;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 public abstract class BaseManagerParameter implements ManagerParameter {
 
@@ -35,11 +37,32 @@ public abstract class BaseManagerParameter implements ManagerParameter {
 
   /**
    * The properties in a stable order, so that managers created with different properties are cached separately.
+   * <p>
+   * The characters {@code \ = , { }} in names and values are escaped with a backslash. Otherwise, different properties
+   * could result in the same key, e.g. one value {@code "1, b=2"} and two properties with the values {@code "1"} and {@code "2"}.
    *
    * @return the sorted properties as string
    */
   protected @NonNull String propertiesCacheKey() {
-    return new TreeMap<>(properties.get()).toString();
+    final TreeMap<String, String> sorted = new TreeMap<>();
+    for (final Map.Entry<Object, Object> entry : properties.get().entrySet()) {
+      sorted.put(String.valueOf(entry.getKey()), String.valueOf(entry.getValue()));
+    }
+    return sorted.entrySet().stream()
+      .map(entry -> escapeCacheKeyPart(entry.getKey()) + "=" + escapeCacheKeyPart(entry.getValue()))
+      .collect(Collectors.joining(", ", "{", "}"));
+  }
+
+  private static String escapeCacheKeyPart(final String value) {
+    final StringBuilder sb = new StringBuilder(value.length());
+    for (int i = 0; i < value.length(); i++) {
+      final char c = value.charAt(i);
+      switch (c) {
+        case '\\', '=', ',', '{', '}' -> sb.append('\\').append(c);
+        default -> sb.append(c);
+      }
+    }
+    return sb.toString();
   }
 
   @Override

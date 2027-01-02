@@ -161,6 +161,51 @@ class BaseManagerParameterTest {
       .withMessageContaining("configuration.service.impl");
   }
 
+  @Test
+  void ensureDelimitersInValueDoNotCauseCacheKeyCollisions() {
+    final Properties single = new Properties();
+    single.setProperty("policy.label", "winter, policy.region=north");
+
+    final Properties split = new Properties();
+    split.setProperty("policy.label", "winter");
+    split.setProperty("policy.region", "north");
+
+    assertThat(new TestBaseManagerParameter(single).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(split).propertiesCacheKey());
+  }
+
+  @Test
+  void ensureEqualsSignsInKeyAndValueDoNotCauseCacheKeyCollisions() {
+    final Properties equalsInKey = new Properties();
+    equalsInKey.setProperty("a=b", "c");
+    final Properties equalsInValue = new Properties();
+    equalsInValue.setProperty("a", "b=c");
+
+    assertThat(new TestBaseManagerParameter(equalsInKey).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(equalsInValue).propertiesCacheKey());
+  }
+
+  @Test
+  void ensureCommasInKeyAndValueDoNotCauseCacheKeyCollisions() {
+    final Properties commaInValue = new Properties();
+    commaInValue.setProperty("a", "1, b");
+    commaInValue.setProperty("c", "2");
+    final Properties commaInKey = new Properties();
+    commaInKey.setProperty("a", "1");
+    commaInKey.setProperty("b, c", "2");
+
+    assertThat(new TestBaseManagerParameter(commaInValue).propertiesCacheKey())
+      .isNotEqualTo(new TestBaseManagerParameter(commaInKey).propertiesCacheKey());
+  }
+
+  @Test
+  void ensureBracesAreEscapedInCacheKey() {
+    final Properties bracesInValue = new Properties();
+    bracesInValue.setProperty("a", "{b}");
+    assertThat(new TestBaseManagerParameter(bracesInValue).propertiesCacheKey())
+      .isEqualTo("{a=\\{b\\}}");
+  }
+
   private static class TestBaseManagerParameter extends BaseManagerParameter {
 
     TestBaseManagerParameter(Properties properties) {
