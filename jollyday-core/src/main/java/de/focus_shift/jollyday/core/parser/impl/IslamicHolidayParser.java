@@ -78,6 +78,8 @@ public class IslamicHolidayParser implements HolidayParser {
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(12, 11, HIJRAH, 0).apply(year);
           case ID_UL_ADHA_3 ->
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(12, 12, HIJRAH, 0).apply(year);
+          case ID_UL_ADHA_4 ->
+            new CalculateRelativeDatesFromChronologyWithinGregorianYear(12, 13, HIJRAH, 0).apply(year);
           case ID_AL_GHADIR ->
             new CalculateRelativeDatesFromChronologyWithinGregorianYear(12, 18, HIJRAH, 0).apply(year);
           case QAUMEE_DHUVAS ->

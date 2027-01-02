@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration hierarchy="test_adha" description="Fourth day of Eid al-Adha"
+               xmlns="https://focus_shift.de/jollyday/schema/holiday">
+  <Holidays>
+    <IslamicHoliday type="ID_UL_ADHA_4"/>
+  </Holidays>
+</Configuration>

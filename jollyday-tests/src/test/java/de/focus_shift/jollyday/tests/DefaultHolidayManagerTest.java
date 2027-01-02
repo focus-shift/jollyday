@@ -16,6 +16,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -126,6 +127,24 @@ class DefaultHolidayManagerTest {
     assertThat(defaultManager).isExactlyInstanceOf(DefaultHolidayManager.class);
     assertThat(japaneseManager).isExactlyInstanceOf(JapaneseBridgingHolidayManager.class);
     assertThat(HolidayManager.getInstance(create("test", properties))).isSameAs(japaneseManager);
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {
+    "de.focus_shift.jollyday.jackson.JacksonConfigurationService",
+    "de.focus_shift.jollyday.jaxb.JaxbConfigurationService"
+  })
+  void ensureFourthDayOfEidAlAdhaIsReadFromXml(final String service) {
+    final Properties properties = new Properties();
+    properties.setProperty(ManagerParameter.CONFIGURATION_SERVICE_IMPL, service);
+    final HolidayManager manager = HolidayManager.getInstance(create("test_adha", properties));
+
+    assertThat(manager.getConfigurationService().getClass().getName()).isEqualTo(service);
+    assertThat(manager.getHolidays(Year.of(2022))).singleElement().satisfies(holiday -> {
+      assertThat(holiday.getDate()).isEqualTo(LocalDate.of(2022, JULY, 12));
+      assertThat(holiday.getPropertiesKey()).isEqualTo("islamic.ID_UL_ADHA_4");
+      assertThat(holiday.getDescription(Locale.ENGLISH)).isEqualTo("Eid ul-Adha day 4");
+    });
   }
 
   @Test
