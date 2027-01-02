@@ -10,6 +10,8 @@ public class FixedWeekdayInMonth extends MoveableHoliday {
   protected Weekday weekday;
   @JacksonXmlProperty(localName = "month", isAttribute = true)
   protected Month month;
+  @JacksonXmlProperty(localName = "skipHolyWeek", isAttribute = true)
+  protected boolean skipHolyWeek;
 
   /**
    * Gets the value of the which property.
@@ -69,6 +71,24 @@ public class FixedWeekdayInMonth extends MoveableHoliday {
    */
   public void setMonth(Month value) {
     this.month = value;
+  }
+
+  /**
+   * Gets the value of the skipHolyWeek property.
+   *
+   * @return true if the holiday is not held in Holy Week
+   */
+  public boolean isSkipHolyWeek() {
+    return skipHolyWeek;
+  }
+
+  /**
+   * Sets the value of the skipHolyWeek property.
+   *
+   * @param value true if the holiday is not held in Holy Week
+   */
+  public void setSkipHolyWeek(boolean value) {
+    this.skipHolyWeek = value;
   }
 
 }

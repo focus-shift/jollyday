@@ -121,6 +121,7 @@
         <xsd:attribute name="which" use="required" type="Which"/>
         <xsd:attribute name="weekday" use="required" type="Weekday"/>
         <xsd:attribute name="month" use="required" type="Month"/>
+        <xsd:attribute name="skipHolyWeek" type="xsd:boolean" default="false"/>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>

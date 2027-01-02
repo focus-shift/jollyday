@@ -41,4 +41,14 @@ public interface FixedWeekdayInMonthHolidayConfiguration extends Described, Limi
    */
   @NonNull Occurrence which();
 
+  /**
+   * Describes whether the holiday takes place one week later if it would fall in Holy Week, from Palm Sunday to Holy
+   * Saturday of the Gregorian Easter.
+   *
+   * @return true if the holiday is not held in Holy Week
+   */
+  default boolean skipHolyWeek() {
+    return false;
+  }
+
 }

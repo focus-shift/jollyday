@@ -60,6 +60,16 @@ class JacksonFixedWeekdayInMonth implements FixedWeekdayInMonthHolidayConfigurat
    * @return {@inheritDoc}
    */
   @Override
+  public boolean skipHolyWeek() {
+    return fixedWeekdayInMonth.isSkipHolyWeek();
+  }
+
+  /**
+   * {@inheritDoc}
+   *
+   * @return {@inheritDoc}
+   */
+  @Override
   public @NonNull String descriptionPropertiesKey() {
     return fixedWeekdayInMonth.getDescriptionPropertiesKey();
   }

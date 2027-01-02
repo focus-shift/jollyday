@@ -117,7 +117,7 @@
     <Holidays>
       <Fixed month="NOVEMBER" day="1" descriptionPropertiesKey="ALL_SAINTS"/>
       <Fixed month="DECEMBER" day="26" descriptionPropertiesKey="STEPHENS"/>
-      <FixedWeekday which="FIRST" weekday="THURSDAY" month="APRIL" descriptionPropertiesKey="NAEFELS_TRIP"/>
+      <FixedWeekday which="FIRST" weekday="THURSDAY" month="APRIL" skipHolyWeek="true" descriptionPropertiesKey="NAEFELS_TRIP"/>
       <ChristianHoliday type="GOOD_FRIDAY"/>
       <ChristianHoliday type="EASTER_MONDAY"/>
       <ChristianHoliday type="WHIT_MONDAY"/>
