@@ -36,6 +36,16 @@ class JaxbIslamicHoliday implements IslamicHolidayConfiguration {
    * @return {@inheritDoc}
    */
   @Override
+  public int offset() {
+    return islamicHoliday.getOffset();
+  }
+
+  /**
+   * {@inheritDoc}
+   *
+   * @return {@inheritDoc}
+   */
+  @Override
   public @NonNull String descriptionPropertiesKey() {
     return islamicHoliday.getDescriptionPropertiesKey() == null
       ? descriptionPropertiesKeyPrefix() + descriptionPropertiesKeyPrefixSeparator() + type()

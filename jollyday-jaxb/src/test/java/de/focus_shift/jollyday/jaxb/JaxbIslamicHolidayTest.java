@@ -22,6 +22,7 @@ class JaxbIslamicHolidayTest {
         islamicHoliday.setLocalizedType(HolidayType.BANK_HOLIDAY);
         islamicHoliday.setValidFrom(2015);
         islamicHoliday.setValidTo(2025);
+        islamicHoliday.setOffset(1);
 
         final JaxbIslamicHoliday jaxbIslamicHoliday = new JaxbIslamicHoliday(islamicHoliday);
         assertThat(jaxbIslamicHoliday.type()).isEqualTo(IslamicHolidayType.ID_UL_ADHA);
@@ -30,6 +31,7 @@ class JaxbIslamicHolidayTest {
         assertThat(jaxbIslamicHoliday.holidayType()).isEqualTo(de.focus_shift.jollyday.core.HolidayType.BANK_HOLIDAY);
         assertThat(jaxbIslamicHoliday.validFrom()).hasValue(Year.of(2015));
         assertThat(jaxbIslamicHoliday.validTo()).hasValue(Year.of(2025));
+        assertThat(jaxbIslamicHoliday.offset()).isEqualTo(1);
         assertThat(jaxbIslamicHoliday.conditions()).isEmpty();
     }
 
@@ -45,6 +47,7 @@ class JaxbIslamicHolidayTest {
         assertThat(jaxbIslamicHoliday.holidayType()).isEqualTo(de.focus_shift.jollyday.core.HolidayType.PUBLIC_HOLIDAY);
         assertThat(jaxbIslamicHoliday.validFrom()).isEmpty();
         assertThat(jaxbIslamicHoliday.validTo()).isEmpty();
+        assertThat(jaxbIslamicHoliday.offset()).isZero();
         assertThat(jaxbIslamicHoliday.conditions()).isEmpty();
     }
 }

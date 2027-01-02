@@ -24,6 +24,7 @@ class JacksonIslamicHolidayTest {
         islamicHoliday.setLocalizedType(HolidayType.BANK_HOLIDAY);
         islamicHoliday.setValidFrom(2015);
         islamicHoliday.setValidTo(2025);
+        islamicHoliday.setOffset(1);
 
         final MovingCondition movingCondition = new MovingCondition();
         islamicHoliday.setMovingCondition(Collections.singletonList(movingCondition));
@@ -35,6 +36,7 @@ class JacksonIslamicHolidayTest {
         assertThat(jacksonIslamicHoliday.holidayType()).isEqualTo(de.focus_shift.jollyday.core.HolidayType.BANK_HOLIDAY);
         assertThat(jacksonIslamicHoliday.validFrom()).hasValue(Year.of(2015));
         assertThat(jacksonIslamicHoliday.validTo()).hasValue(Year.of(2025));
+        assertThat(jacksonIslamicHoliday.offset()).isEqualTo(1);
         assertThat(jacksonIslamicHoliday.conditions()).hasSize(1);
     }
 
@@ -51,6 +53,7 @@ class JacksonIslamicHolidayTest {
         assertThat(jacksonIslamicHoliday.holidayType()).isEqualTo(de.focus_shift.jollyday.core.HolidayType.PUBLIC_HOLIDAY);
         assertThat(jacksonIslamicHoliday.validFrom()).isEmpty();
         assertThat(jacksonIslamicHoliday.validTo()).isEmpty();
+        assertThat(jacksonIslamicHoliday.offset()).isZero();
         assertThat(jacksonIslamicHoliday.conditions()).isEmpty();
     }
 }

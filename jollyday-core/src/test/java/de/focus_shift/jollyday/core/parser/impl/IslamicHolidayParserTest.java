@@ -26,9 +26,11 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+import static de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration.IslamicHolidayType.ASCHURA;
 import static de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration.IslamicHolidayType.ID_UL_ADHA_2;
 import static de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration.IslamicHolidayType.JUMUATUL_WIDA;
 import static de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration.IslamicHolidayType.MAWLID_AN_NABI;
+import static de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration.IslamicHolidayType.NEWYEAR;
 import static de.focus_shift.jollyday.core.spi.IslamicHolidayConfiguration.IslamicHolidayType.RAMADAN_END;
 import static de.focus_shift.jollyday.core.spi.Limited.YearCycle.EVERY_YEAR;
 import static java.time.DayOfWeek.FRIDAY;
@@ -165,6 +167,66 @@ class IslamicHolidayParserTest {
   }
 
   @Nested
+  class OffsetTests {
+
+    @Test
+    void ensureThatAnOffsetOfZeroKeepsTheCalculatedDate() {
+      final IslamicHolidayParser sut = new IslamicHolidayParser();
+      when(holidays.islamicHolidays()).thenReturn(List.of(getIslamicHoliday(ASCHURA, 0)));
+
+      assertThat(sut.parse(Year.of(2025), holidays))
+        .extracting(Holiday::getDate)
+        .containsExactly(LocalDate.of(2025, Month.JULY, 5));
+    }
+
+    @Test
+    void ensureThatAPositiveOffsetMovesTheHolidayLater() {
+      // India and Pakistan observed Muharram/Ashura 2025 on 6 July
+      final IslamicHolidayParser sut = new IslamicHolidayParser();
+      when(holidays.islamicHolidays()).thenReturn(List.of(getIslamicHoliday(ASCHURA, 1)));
+
+      assertThat(sut.parse(Year.of(2025), holidays))
+        .extracting(Holiday::getDate)
+        .containsExactly(LocalDate.of(2025, Month.JULY, 6));
+    }
+
+    @Test
+    void ensureThatANegativeOffsetMovesTheHolidayEarlier() {
+      final IslamicHolidayParser sut = new IslamicHolidayParser();
+      when(holidays.islamicHolidays()).thenReturn(List.of(getIslamicHoliday(MAWLID_AN_NABI, -1)));
+
+      assertThat(sut.parse(Year.of(2026), holidays))
+        .extracting(Holiday::getDate)
+        .containsExactly(LocalDate.of(2026, Month.AUGUST, 24));
+    }
+
+    @Test
+    void ensureThatAnOffsetCanMoveTheHolidayIntoTheNextYear() {
+      // 1 Muharram 1430 is 29 December 2008, three days later is 1 January 2009
+      final IslamicHolidayParser sut = new IslamicHolidayParser();
+      when(holidays.islamicHolidays()).thenReturn(List.of(getIslamicHoliday(NEWYEAR, 3)));
+
+      assertThat(sut.parse(Year.of(2008), holidays))
+        .extracting(Holiday::getDate)
+        .containsExactly(LocalDate.of(2008, Month.JANUARY, 13));
+      assertThat(sut.parse(Year.of(2009), holidays))
+        .extracting(Holiday::getDate)
+        .contains(LocalDate.of(2009, Month.JANUARY, 1));
+    }
+
+    @Test
+    void ensureThatTheOffsetMovesJumuatulWidaWithTheEndOfRamadan() {
+      // Ramadan 1454 ends on 2033-01-02 (Sunday); one day later its last Friday is still 2032-12-31
+      final IslamicHolidayParser sut = new IslamicHolidayParser();
+      when(holidays.islamicHolidays()).thenReturn(List.of(getIslamicHoliday(JUMUATUL_WIDA, 1)));
+
+      assertThat(sut.parse(Year.of(2032), holidays))
+        .extracting(Holiday::getDate)
+        .contains(LocalDate.of(2032, Month.DECEMBER, 31));
+    }
+  }
+
+  @Nested
   class JuumatulWidaTests {
 
     @Test
@@ -239,7 +301,26 @@ class IslamicHolidayParserTest {
     final Year validFrom,
     final Year validTo
   ) {
+    return getIslamicHoliday(type, movingCondition, validFrom, validTo, 0);
+  }
+
+  private static IslamicHolidayConfiguration getIslamicHoliday(final IslamicHolidayType type, final int offset) {
+    return getIslamicHoliday(type, null, null, null, offset);
+  }
+
+  private static IslamicHolidayConfiguration getIslamicHoliday(
+    final IslamicHolidayType type,
+    final Movable.MovingCondition movingCondition,
+    final Year validFrom,
+    final Year validTo,
+    final int offset
+  ) {
     return new IslamicHolidayConfiguration() {
+
+      @Override
+      public int offset() {
+        return offset;
+      }
 
       @Override
       public @NonNull List<MovingCondition> conditions() {

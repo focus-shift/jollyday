@@ -106,6 +106,14 @@ For Islamic calendar-based holidays:
 <IslamicHoliday type="MAWLID_AN_NABI"/>
 ```
 
+Where a country observes an Islamic holiday on another day than the calculated date (for example
+after local moon sighting), move it with `offset` in days (negative moves it earlier). It works
+for every type and can be limited to years with `validFrom` and `validTo`:
+
+```xml
+<IslamicHoliday type="ASCHURA" offset="1" validFrom="2023"/>
+```
+
 ### Relative to Fixed Date
 
 For holidays calculated relative to a fixed date:
