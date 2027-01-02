@@ -143,6 +143,27 @@ class DefaultHolidayManagerTest {
   }
 
   @Test
+  void findsNewYearObservedInThePreviousDecember() {
+    final HolidayManager sut = HolidayManager.getInstance(create(UNITED_STATES));
+    final LocalDate friday = LocalDate.of(2021, DECEMBER, 31);
+    assertThat(sut.isHoliday(friday)).isTrue();
+    assertThat(sut.isHoliday(friday, PUBLIC_HOLIDAY, "ia")).isTrue();
+    assertThat(sut.isHoliday(friday, OBSERVANCE, "ia")).isTrue();
+    assertThat(sut.isHoliday(friday, OBSERVANCE)).isFalse();
+    assertThat(sut.getHolidays(friday, friday)).extracting(Holiday::getActualDate)
+      .containsExactly(LocalDate.of(2022, JANUARY, 1));
+  }
+
+  @Test
+  void findsFestivalDayObservedInTheFollowingJanuary() {
+    final HolidayManager sut = HolidayManager.getInstance(create(HolidayCalendar.MONTSERRAT));
+    final LocalDate monday = LocalDate.of(2023, JANUARY, 2);
+    assertThat(sut.isHoliday(monday)).isTrue();
+    assertThat(sut.getHolidays(monday, monday, PUBLIC_HOLIDAY)).extracting(Holiday::getActualDate)
+      .containsExactly(LocalDate.of(2022, DECEMBER, 31));
+  }
+
+  @Test
   void ensureToThrowIllegalStateExceptionIfCountryIsMissing() {
     final ManagerParameter parameter = create("NoCountry");
     assertThatThrownBy(() -> HolidayManager.getInstance(parameter))
