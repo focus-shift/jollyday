@@ -6,10 +6,10 @@
                xsi:schemaLocation="https://focus_shift.de/jollyday/schema/holiday https://focus_shift.de/jollyday/schema/holiday/holiday.xsd">
   <Holidays>
     <Fixed month="JANUARY" day="1" descriptionPropertiesKey="NEW_YEAR"/>
-    <Fixed month="JANUARY" day="20" descriptionPropertiesKey="ARMED_FORCES_DAY"/>
-    <Fixed month="MARCH" day="26" descriptionPropertiesKey="MARTYRS_DAY"/>
+    <Fixed month="JANUARY" day="20" validFrom="1965" descriptionPropertiesKey="ARMED_FORCES_DAY"/>
+    <Fixed month="MARCH" day="26" validFrom="1992" descriptionPropertiesKey="MARTYRS_DAY"/>
     <Fixed month="MAY" day="1" descriptionPropertiesKey="LABOUR_DAY"/>
-    <Fixed month="MAY" day="25" descriptionPropertiesKey="AFRICA_DAY"/>
+    <Fixed month="MAY" day="25" validFrom="1965" descriptionPropertiesKey="AFRICA_DAY"/>
     <Fixed month="SEPTEMBER" day="22" descriptionPropertiesKey="INDEPENDENCE_DAY"/>
     <Fixed month="DECEMBER" day="25" descriptionPropertiesKey="CHRISTMAS"/>
 
@@ -17,7 +17,6 @@
 
     <IslamicHoliday type="ASCHURA"/>
     <IslamicHoliday type="MAWLID_AN_NABI"/>
-    <IslamicHoliday type="LAILAT_AL_MIRAJ"/>
     <IslamicHoliday type="LAILAT_AL_QADR"/>
     <IslamicHoliday type="ID_AL_FITR"/>
     <IslamicHoliday type="ID_UL_ADHA"/>
@@ -27,5 +26,10 @@
     <Source>https://en.wikipedia.org/wiki/Public_holidays_in_Mali</Source>
     <Source of="ISO 3166">https://www.iso.org/obp/ui/#iso:code:3166:ML</Source>
     <Source of="ISO 3166-2">https://en.wikipedia.org/wiki/ISO_3166-2:ML</Source>
+    <Source of="Law 64-28 of 15.07.1964 adding January 20 and May 25">https://sgg-mali.ml/JO/1964/mali-jo-1964-183.pdf</Source>
+    <Source of="Ordinance 92-016 of 25.03.1992 adding March 26">https://sgg-mali.ml/JO/1992/mali-jo-1992-08.pdf</Source>
+    <Source of="Loi n° 05-040 relative aux fêtes légales en République du Mali">https://sgg-mali.ml/JO/2005/mali-jo-2005-25.pdf</Source>
+    <Source of="Communiqué giving Ashura 2026 off">https://bamada.net/communique-officiel-la-journee-du-vendredi-26-juin-2026-declaree-chomee-et-payee-pour-lachoura</Source>
+    <Source of="Communiqué giving Laylat al-Qadr 2026 off">https://bamada.net/mali-le-lundi-16-mars-2026-declare-ferie-et-chome-a-loccasion-de-laylat-al-qadr</Source>
   </Sources>
 </Configuration>
