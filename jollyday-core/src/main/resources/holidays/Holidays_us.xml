@@ -260,6 +260,9 @@
   <SubConfigurations hierarchy="ma" description="Massachusetts">
     <Holidays>
       <Fixed month="FEBRUARY" day="22" validFrom="1879" validTo="1967" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
+      <Fixed month="NOVEMBER" day="11" validFrom="1938" replacesInherited="true" descriptionPropertiesKey="VETERANS_DAY">
+        <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+      </Fixed>
       <FixedWeekday which="THIRD" weekday="MONDAY" month="FEBRUARY" validFrom="1968" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
       <FixedWeekday which="THIRD" weekday="MONDAY" month="APRIL" descriptionPropertiesKey="PATRIOT"/>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="OCTOBER" validFrom="1934" descriptionPropertiesKey="COLUMBUS_DAY"/>
@@ -391,10 +394,18 @@
     <Holidays>
       <Fixed month="FEBRUARY" day="22" validFrom="1879" validTo="1967" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
       <Fixed month="FEBRUARY" day="12" descriptionPropertiesKey="LINCOLN" localizedType="OBSERVANCE"/>
+      <Fixed month="NOVEMBER" day="11" validFrom="1938" replacesInherited="true" descriptionPropertiesKey="VETERANS_DAY">
+        <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+      </Fixed>
       <FixedWeekday which="THIRD" weekday="MONDAY" month="FEBRUARY" validFrom="1968" descriptionPropertiesKey="WASHINGTONS_BIRTHDAY"/>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="OCTOBER" validFrom="1934" descriptionPropertiesKey="COLUMBUS_DAY"/>
       <ChristianHoliday type="EASTER_MONDAY" localizedType="OBSERVANCE"/>
     </Holidays>
+
+    <Sources>
+      <Source of="Veterans Day (General Construction Law s. 24)">https://www.nysenate.gov/legislation/laws/GCN/24</Source>
+      <Source of="Veterans Day on a Saturday (4 NYCRR 21.1)">https://www.law.cornell.edu/regulations/new-york/4-NYCRR-21.1</Source>
+    </Sources>
     <SubConfigurations hierarchy="nyc" description="New York City">
       <Holidays>
         <FixedWeekday which="FIRST" weekday="THURSDAY" month="JUNE" descriptionPropertiesKey="BROOKLY_QUEENS"/>
@@ -475,9 +486,17 @@
 
   <SubConfigurations hierarchy="ri" description="Rhode Island">
     <Holidays>
+      <Fixed month="NOVEMBER" day="11" validFrom="1938" replacesInherited="true" descriptionPropertiesKey="VETERANS_DAY">
+        <MovingCondition substitute="SATURDAY" with="NEXT" weekday="MONDAY"/>
+        <MovingCondition substitute="SUNDAY" with="NEXT" weekday="MONDAY"/>
+      </Fixed>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="AUGUST" descriptionPropertiesKey="VICTORY" localizedType="OBSERVANCE"/>
       <FixedWeekday which="SECOND" weekday="MONDAY" month="OCTOBER" validFrom="1934" descriptionPropertiesKey="COLUMBUS_DAY"/>
     </Holidays>
+
+    <Sources>
+      <Source of="Veterans Day (R.I. Gen. Laws 25-1-1)">http://webserver.rilegislature.gov/Statutes/TITLE25/25-1/25-1-1.htm</Source>
+    </Sources>
   </SubConfigurations>
 
   <SubConfigurations hierarchy="sc" description="South Carolina">

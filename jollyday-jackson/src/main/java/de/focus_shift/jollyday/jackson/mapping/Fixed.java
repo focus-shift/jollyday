@@ -8,6 +8,8 @@ public class Fixed extends MoveableHoliday {
   protected Month month;
   @JacksonXmlProperty(localName = "day", isAttribute = true)
   protected Integer day;
+  @JacksonXmlProperty(localName = "replacesInherited", isAttribute = true)
+  protected boolean replacesInherited;
 
   /**
    * Gets the value of the month property.
@@ -47,6 +49,24 @@ public class Fixed extends MoveableHoliday {
    */
   public void setDay(Integer value) {
     this.day = value;
+  }
+
+  /**
+   * Gets the value of the replacesInherited property.
+   *
+   * @return whether the inherited holidays are replaced
+   */
+  public boolean isReplacesInherited() {
+    return replacesInherited;
+  }
+
+  /**
+   * Sets the value of the replacesInherited property.
+   *
+   * @param value whether the inherited holidays are replaced
+   */
+  public void setReplacesInherited(boolean value) {
+    this.replacesInherited = value;
   }
 
 }

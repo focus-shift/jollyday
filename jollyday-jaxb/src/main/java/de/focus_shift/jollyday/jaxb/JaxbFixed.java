@@ -38,6 +38,16 @@ class JaxbFixed implements FixedHolidayConfiguration {
    * @return {@inheritDoc}
    */
   @Override
+  public boolean replacesInherited() {
+    return fixed.isReplacesInherited();
+  }
+
+  /**
+   * {@inheritDoc}
+   *
+   * @return {@inheritDoc}
+   */
+  @Override
   public @NonNull String descriptionPropertiesKey() {
     return fixed.getDescriptionPropertiesKey();
   }

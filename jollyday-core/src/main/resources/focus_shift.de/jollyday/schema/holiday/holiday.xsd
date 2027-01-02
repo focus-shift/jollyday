@@ -103,6 +103,14 @@
             </xsd:restriction>
           </xsd:simpleType>
         </xsd:attribute>
+        <xsd:attribute name="replacesInherited" type="xsd:boolean" default="false">
+          <xsd:annotation>
+            <xsd:documentation>
+              In a subdivision, drop the holidays with the same descriptionPropertiesKey that are inherited from the
+              parent configurations, in the years this holiday is valid.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:attribute>
       </xsd:extension>
     </xsd:complexContent>
   </xsd:complexType>
