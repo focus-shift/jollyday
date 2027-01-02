@@ -2,7 +2,11 @@ package de.focus_shift.jollyday.core.configuration;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 import static de.focus_shift.jollyday.core.configuration.URLConfigurationProvider.CONFIG_URLS_PROPERTY;
@@ -55,6 +59,37 @@ class URLConfigurationProviderTest {
     final Properties props = sut.getProperties();
     assertThat(props.getProperty("manager.impl.url")).isEqualTo("UrlConfigurationProviderOverloaded.url");
     assertThat(props.getProperty("manager.impl")).isEqualTo("UrlConfigurationProviderOverloaded");
+    System.clearProperty(CONFIG_URLS_PROPERTY);
+  }
+
+  @Test
+  void ensuresToReadTheUrlsAgainOnlyWhenThePropertyChanges(@TempDir final Path tempDir) throws IOException {
+    final Path first = Files.writeString(tempDir.resolve("first.properties"), "manager.impl=First");
+    final Path second = Files.writeString(tempDir.resolve("second.properties"), "manager.impl=Second");
+
+    System.setProperty(CONFIG_URLS_PROPERTY, first.toUri().toString());
+    assertThat(sut.getProperties().getProperty("manager.impl")).isEqualTo("First");
+
+    Files.delete(first);
+    assertThat(sut.getProperties().getProperty("manager.impl")).isEqualTo("First");
+
+    System.setProperty(CONFIG_URLS_PROPERTY, second.toUri().toString());
+    assertThat(sut.getProperties().getProperty("manager.impl")).isEqualTo("Second");
+
+    System.clearProperty(CONFIG_URLS_PROPERTY);
+    assertThat(sut.getProperties()).isEmpty();
+  }
+
+  @Test
+  void ensuresToReadTheUrlsAgainAfterAFailedRead(@TempDir final Path tempDir) throws IOException {
+    final Path file = tempDir.resolve("later.properties");
+
+    System.setProperty(CONFIG_URLS_PROPERTY, file.toUri().toString());
+    assertThrows(IllegalStateException.class, () -> sut.getProperties());
+
+    Files.writeString(file, "manager.impl=Later");
+    assertThat(sut.getProperties().getProperty("manager.impl")).isEqualTo("Later");
+
     System.clearProperty(CONFIG_URLS_PROPERTY);
   }
 }

@@ -7,6 +7,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static de.focus_shift.jollyday.core.configuration.ProviderClassesConfigurationProvider.CONFIG_PROVIDERS_PROPERTY;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -33,6 +34,22 @@ class ProviderClassesConfigurationProviderTest {
     assertThat(properties.getProperty("key")).isEqualTo(propertyValue);
 
     System.clearProperty(CONFIG_PROVIDERS_PROPERTY);
+  }
+
+  @Test
+  void ensuresToCreateTheProvidersOnlyOnceButAskThemOnEveryCall() {
+    CountingProvider.created.set(0);
+    CountingProvider.asked.set(0);
+    System.setProperty(CONFIG_PROVIDERS_PROPERTY, CountingProvider.class.getName());
+
+    sut.getProperties();
+    sut.getProperties();
+
+    assertThat(CountingProvider.created).hasValue(1);
+    assertThat(CountingProvider.asked).hasValue(2);
+
+    System.clearProperty(CONFIG_PROVIDERS_PROPERTY);
+    assertThat(sut.getProperties()).isEmpty();
   }
 
   @Test
@@ -73,6 +90,22 @@ class ProviderClassesConfigurationProviderTest {
     @Override
     public @NonNull Properties getProperties() {
       return properties;
+    }
+  }
+
+  static class CountingProvider implements ConfigurationProvider {
+
+    static final AtomicInteger created = new AtomicInteger();
+    static final AtomicInteger asked = new AtomicInteger();
+
+    CountingProvider() {
+      created.incrementAndGet();
+    }
+
+    @Override
+    public @NonNull Properties getProperties() {
+      asked.incrementAndGet();
+      return new Properties();
     }
   }
 }
